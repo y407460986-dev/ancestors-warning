@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Environment files (secrets never go in the repo)
+.env*
+
+# Test coverage output
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Note: .kiro/ and kickoff/ must stay tracked (Kiroween requires /.kiro at the repo root).

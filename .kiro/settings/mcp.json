@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "paddleocr": {
+      "command": "uvx",
+      "args": ["--python", "3.12", "--from", "paddleocr-mcp[local-cpu]", "paddleocr_mcp"],
+      "env": {
+        "PADDLEOCR_MCP_MODEL": "PP-OCRv6",
+        "PADDLEOCR_MCP_PPOCR_SOURCE": "local",
+        "PADDLEOCR_MCP_DEVICE": "cpu"
+      },
+      "disabled": true,
+      "autoApprove": []
+    }
+  }
+}

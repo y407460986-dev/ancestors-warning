@@ -1,0 +1,2407 @@
+[
+  {
+    "term": "consumption",
+    "variants": [
+      "phthisis",
+      "phthisis pulmonalis",
+      "pulmonary tuberculosis"
+    ],
+    "modernMeaning": [
+      "tuberculosis of the lungs, an infection caused by bacteria"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Tuberculosis spreads from person to person through the air. It is an infection, not something passed down in families."
+  },
+  {
+    "term": "la grippe",
+    "variants": [
+      "grippe",
+      "influenza"
+    ],
+    "modernMeaning": [
+      "influenza (flu), an infection caused by a virus"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "typhoid fever",
+    "variants": [
+      "typhoid",
+      "enteric fever"
+    ],
+    "modernMeaning": [
+      "typhoid fever, a bacterial infection spread by dirty food or water"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "diphtheria",
+    "variants": [
+      "membranous croup",
+      "diphtheritis"
+    ],
+    "modernMeaning": [
+      "diphtheria, a bacterial infection of the throat and airways"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "lockjaw",
+    "variants": [
+      "tetanus"
+    ],
+    "modernMeaning": [
+      "tetanus, an infection from bacteria that get into a wound"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "cholera infantum",
+    "variants": [
+      "summer complaint"
+    ],
+    "modernMeaning": [
+      "severe summer diarrhea in babies and young children, usually caused by an infection"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "pneumonia",
+    "variants": [
+      "lung fever",
+      "inflammation of the lungs"
+    ],
+    "modernMeaning": [
+      "pneumonia, an infection of the lungs"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Lung fever is an old name for pneumonia."
+  },
+  {
+    "term": "scarlet fever",
+    "variants": [
+      "scarlatina"
+    ],
+    "modernMeaning": [
+      "scarlet fever, a bacterial (strep) infection with a red rash"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "smallpox",
+    "variants": [
+      "variola",
+      "small-pox"
+    ],
+    "modernMeaning": [
+      "smallpox, a virus infection that has now been wiped out worldwide"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "scrofula",
+    "variants": [
+      "king's evil"
+    ],
+    "modernMeaning": [
+      "tuberculosis of the glands in the neck"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "accident",
+    "variants": [
+      "accidental injury",
+      "accidental death"
+    ],
+    "modernMeaning": [
+      "death or injury caused by an accident"
+    ],
+    "category": "injury",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 V01–X59 (accidents)."
+  },
+  {
+    "term": "drowning",
+    "variants": [
+      "accidental drowning",
+      "drowned"
+    ],
+    "modernMeaning": [
+      "death in water (drowning)"
+    ],
+    "category": "injury",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 W65–W74 (accidental drowning and submersion)."
+  },
+  {
+    "term": "apoplexy",
+    "variants": [
+      "apoplectic stroke",
+      "cerebral apoplexy",
+      "paralytic stroke",
+      "stroke"
+    ],
+    "modernMeaning": [
+      "stroke: sudden loss of brain function from a burst or blocked blood vessel in the brain"
+    ],
+    "category": "stroke",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Old records also used apoplexy for other sudden deaths, so it was not always a stroke."
+  },
+  {
+    "term": "cerebral hemorrhage",
+    "variants": [
+      "cerebral haemorrhage",
+      "intracerebral haemorrhage",
+      "intracerebral hemorrhage"
+    ],
+    "modernMeaning": [
+      "bleeding inside the brain, a type of stroke"
+    ],
+    "category": "stroke",
+    "heritability": "unclear",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 I61 (intracerebral haemorrhage)."
+  },
+  {
+    "term": "softening of the brain",
+    "variants": [
+      "cerebral softening"
+    ],
+    "modernMeaning": [
+      "damage to brain tissue, often from a stroke or from dementia"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Old records used this name for several different brain conditions."
+  },
+  {
+    "term": "dropsy",
+    "variants": [
+      "hydrops",
+      "anasarca"
+    ],
+    "modernMeaning": [
+      "swelling caused by fluid building up in the body"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Dropsy is a sign, not a disease. It was usually caused by heart, kidney or liver failure, which the record often does not say."
+  },
+  {
+    "term": "bright's disease",
+    "variants": [],
+    "modernMeaning": [
+      "long-lasting kidney disease (nephritis)"
+    ],
+    "category": "kidney-disease",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "nephritis",
+    "variants": [
+      "chronic nephritis",
+      "acute nephritis"
+    ],
+    "modernMeaning": [
+      "inflammation of the kidneys (kidney disease)"
+    ],
+    "category": "kidney-disease",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "angina pectoris",
+    "variants": [],
+    "modernMeaning": [
+      "chest pain caused by narrowed heart arteries (coronary heart disease)"
+    ],
+    "category": "coronary-heart-disease",
+    "heritability": "may_run_in_families",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 I20 (angina pectoris)."
+  },
+  {
+    "term": "coronary thrombosis",
+    "variants": [
+      "coronary occlusion",
+      "myocardial infarction",
+      "heart attack",
+      "acute myocardial infarction"
+    ],
+    "modernMeaning": [
+      "heart attack: a heart artery blocked by a blood clot"
+    ],
+    "category": "coronary-heart-disease",
+    "heritability": "may_run_in_families",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 I21 (acute myocardial infarction) and I24.0 (coronary thrombosis not resulting in myocardial infarction)."
+  },
+  {
+    "term": "carcinoma of colon",
+    "variants": [
+      "cancer of colon",
+      "cancer of bowels",
+      "carcinoma of sigmoid",
+      "cancer of sigmoid",
+      "cancer of large intestine",
+      "carcinoma of caecum"
+    ],
+    "modernMeaning": [
+      "colorectal cancer: cancer of the large bowel"
+    ],
+    "category": "colorectal-cancer",
+    "heritability": "may_run_in_families",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 C18 (malignant neoplasm of colon)."
+  },
+  {
+    "term": "carcinoma of rectum",
+    "variants": [
+      "cancer of rectum"
+    ],
+    "modernMeaning": [
+      "cancer of the rectum, the last part of the large bowel"
+    ],
+    "category": "colorectal-cancer",
+    "heritability": "may_run_in_families",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 C20 (malignant neoplasm of rectum)."
+  },
+  {
+    "term": "carcinoma of breast",
+    "variants": [
+      "cancer of breast"
+    ],
+    "modernMeaning": [
+      "breast cancer"
+    ],
+    "category": "breast-cancer",
+    "heritability": "may_run_in_families",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 C50 (malignant neoplasm of breast)."
+  },
+  {
+    "term": "carcinoma of ovary",
+    "variants": [
+      "cancer of ovary"
+    ],
+    "modernMeaning": [
+      "ovarian cancer"
+    ],
+    "category": "ovarian-cancer",
+    "heritability": "may_run_in_families",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 C56 (malignant neoplasm of ovary)."
+  },
+  {
+    "term": "carcinoma of corpus uteri",
+    "variants": [
+      "cancer of body of uterus",
+      "carcinoma of endometrium",
+      "cancer of endometrium"
+    ],
+    "modernMeaning": [
+      "cancer of the womb lining (endometrial cancer)"
+    ],
+    "category": "endometrial-cancer",
+    "heritability": "may_run_in_families",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 C54 (malignant neoplasm of corpus uteri)."
+  },
+  {
+    "term": "cancer of uterus",
+    "variants": [
+      "cancer of womb",
+      "carcinoma of uterus"
+    ],
+    "modernMeaning": [
+      "cancer of the womb, part not stated"
+    ],
+    "category": "other-cancer",
+    "heritability": "unclear",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "In old records this may mean cancer of the cervix (the neck of the womb) rather than the womb lining, so it is not counted as endometrial cancer. ICD-10 C55 (malignant neoplasm of uterus, part unspecified)."
+  },
+  {
+    "term": "carcinoma",
+    "variants": [
+      "cancer"
+    ],
+    "modernMeaning": [
+      "cancer, with the part of the body not stated"
+    ],
+    "category": "other-cancer",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Check the certificate for the body part: a more specific entry may apply."
+  },
+  {
+    "term": "diabetes mellitus",
+    "variants": [
+      "diabetes",
+      "sugar diabetes"
+    ],
+    "modernMeaning": [
+      "diabetes: too much sugar in the blood"
+    ],
+    "category": "diabetes",
+    "heritability": "may_run_in_families",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 E10–E14 (diabetes mellitus). Not the same as diabetes insipidus."
+  },
+  {
+    "term": "sudden heart failure",
+    "variants": [
+      "sudden cardiac death"
+    ],
+    "modernMeaning": [
+      "sudden death from a heart cause"
+    ],
+    "category": "sudden-cardiac-death",
+    "heritability": "may_run_in_families",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 I46.1 (sudden cardiac death, so described). Old certificates sometimes wrote this for any sudden death, so the heart may not have been the cause."
+  },
+  {
+    "term": "heart failure",
+    "variants": [
+      "cardiac failure",
+      "cardiac insufficiency",
+      "congestive heart failure"
+    ],
+    "modernMeaning": [
+      "the heart cannot pump blood as well as it should"
+    ],
+    "category": "heart-failure",
+    "heritability": "unclear",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 I50 (heart failure)."
+  },
+  {
+    "term": "senility",
+    "variants": [
+      "old age",
+      "senile debility",
+      "senile decay"
+    ],
+    "modernMeaning": [
+      "old age, with no specific illness recorded"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 R54 (senility)."
+  },
+  {
+    "term": "erysipelas",
+    "variants": [
+      "st anthony's fire"
+    ],
+    "modernMeaning": [
+      "erysipelas, a bacterial skin infection with red swelling"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "puerperal fever",
+    "variants": [
+      "childbed fever",
+      "puerperal septicaemia",
+      "puerperal septicemia"
+    ],
+    "modernMeaning": [
+      "an infection of the womb after giving birth"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "whooping cough",
+    "variants": [
+      "pertussis",
+      "hooping cough",
+      "chincough"
+    ],
+    "modernMeaning": [
+      "whooping cough (pertussis), a bacterial infection of the airways"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "measles",
+    "variants": [
+      "rubeola",
+      "morbilli"
+    ],
+    "modernMeaning": [
+      "measles, a virus infection with a rash"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "ague",
+    "variants": [
+      "intermittent fever",
+      "malaria",
+      "malarial fever"
+    ],
+    "modernMeaning": [
+      "malaria: a fever that comes and goes, spread by mosquitoes"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Ague was also used for other fevers with chills."
+  },
+  {
+    "term": "yellow fever",
+    "variants": [],
+    "modernMeaning": [
+      "yellow fever, a virus infection spread by mosquitoes"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "typhus fever",
+    "variants": [
+      "typhus",
+      "ship fever",
+      "jail fever",
+      "camp fever"
+    ],
+    "modernMeaning": [
+      "typhus, an infection spread by lice"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "asiatic cholera",
+    "variants": [
+      "cholera",
+      "epidemic cholera"
+    ],
+    "modernMeaning": [
+      "cholera, a bacterial gut infection spread by dirty water"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "cholera morbus",
+    "variants": [],
+    "modernMeaning": [
+      "sudden, severe vomiting and diarrhea, usually from bad food or an infection"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "croup",
+    "variants": [],
+    "modernMeaning": [
+      "croup: swelling of the windpipe in children, usually from a virus"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Some old records wrote croup for diphtheria (membranous croup)."
+  },
+  {
+    "term": "cerebrospinal meningitis",
+    "variants": [
+      "cerebro-spinal meningitis",
+      "cerebrospinal fever",
+      "spotted fever",
+      "meningitis"
+    ],
+    "modernMeaning": [
+      "meningitis: an infection of the lining around the brain and spinal cord"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Spotted fever could also mean typhus or tick fever, which are infections too."
+  },
+  {
+    "term": "septicaemia",
+    "variants": [
+      "septicemia",
+      "blood poisoning",
+      "pyaemia",
+      "pyemia"
+    ],
+    "modernMeaning": [
+      "blood poisoning (sepsis): an infection that has spread into the blood"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "quinsy",
+    "variants": [
+      "peritonsillar abscess"
+    ],
+    "modernMeaning": [
+      "a pus-filled infection beside a tonsil"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "dysentery",
+    "variants": [
+      "bloody flux",
+      "flux"
+    ],
+    "modernMeaning": [
+      "dysentery: a bowel infection with bloody diarrhea"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "tabes mesenterica",
+    "variants": [],
+    "modernMeaning": [
+      "tuberculosis of the glands inside the belly, mostly in children"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "pott's disease",
+    "variants": [
+      "tuberculosis of spine"
+    ],
+    "modernMeaning": [
+      "tuberculosis of the spine"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "hydrophobia",
+    "variants": [
+      "rabies"
+    ],
+    "modernMeaning": [
+      "rabies, a virus infection from an animal bite"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "syphilis",
+    "variants": [
+      "lues",
+      "lues venerea"
+    ],
+    "modernMeaning": [
+      "syphilis, an infection spread by sexual contact"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "A baby can catch syphilis from the mother before birth. That is an infection, not something inherited."
+  },
+  {
+    "term": "general paresis",
+    "variants": [
+      "general paralysis of the insane",
+      "general paralysis"
+    ],
+    "modernMeaning": [
+      "brain damage caused by a syphilis infection many years earlier"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "locomotor ataxia",
+    "variants": [
+      "tabes dorsalis"
+    ],
+    "modernMeaning": [
+      "nerve damage caused by a syphilis infection many years earlier"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "chicken pox",
+    "variants": [
+      "chickenpox",
+      "varicella"
+    ],
+    "modernMeaning": [
+      "chickenpox, a virus infection with an itchy rash"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "trismus nascentium",
+    "variants": [
+      "tetanus neonatorum"
+    ],
+    "modernMeaning": [
+      "tetanus in a newborn baby, from an infection of the cut cord"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "tuberculosis",
+    "variants": [
+      "tubercular disease",
+      "tuberculous disease"
+    ],
+    "modernMeaning": [
+      "tuberculosis, an infection caused by bacteria"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "The abbreviation T.B. is looked up here."
+  },
+  {
+    "term": "gastroenteritis",
+    "variants": [
+      "gastro-enteritis"
+    ],
+    "modernMeaning": [
+      "inflammation of the stomach and bowels, usually from an infection"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "food poisoning",
+    "variants": [
+      "ptomaine poisoning"
+    ],
+    "modernMeaning": [
+      "illness from eating spoiled or germ-laden food"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "bronchopneumonia",
+    "variants": [
+      "broncho-pneumonia",
+      "capillary bronchitis",
+      "lobular pneumonia"
+    ],
+    "modernMeaning": [
+      "a kind of pneumonia (lung infection) that spreads in patches"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "infantile paralysis",
+    "variants": [
+      "poliomyelitis",
+      "anterior poliomyelitis",
+      "polio"
+    ],
+    "modernMeaning": [
+      "polio, a virus infection that can cause paralysis"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "abscess",
+    "variants": [],
+    "modernMeaning": [
+      "a pocket of pus from an infection"
+    ],
+    "category": "infection",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "sunstroke",
+    "variants": [
+      "heatstroke",
+      "heat stroke",
+      "insolation",
+      "coup de soleil"
+    ],
+    "modernMeaning": [
+      "heat stroke: serious illness from too much heat or sun"
+    ],
+    "category": "injury",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "burns",
+    "variants": [
+      "burn",
+      "scald",
+      "scalds"
+    ],
+    "modernMeaning": [
+      "burns or scalds (injuries from fire or heat)"
+    ],
+    "category": "injury",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "exposure to cold",
+    "variants": [
+      "freezing",
+      "frostbite",
+      "frost-bite",
+      "hypothermia"
+    ],
+    "modernMeaning": [
+      "dangerously low body temperature from cold (hypothermia)"
+    ],
+    "category": "injury",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "suffocation",
+    "variants": [
+      "smothering"
+    ],
+    "modernMeaning": [
+      "death from lack of air"
+    ],
+    "category": "injury",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "gunshot wound",
+    "variants": [
+      "gun-shot wound"
+    ],
+    "modernMeaning": [
+      "an injury from a gun"
+    ],
+    "category": "injury",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "fracture of the skull",
+    "variants": [
+      "skull fracture",
+      "fractured skull"
+    ],
+    "modernMeaning": [
+      "a broken skull, from an injury"
+    ],
+    "category": "injury",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "poisoning",
+    "variants": [
+      "accidental poisoning"
+    ],
+    "modernMeaning": [
+      "poisoning by a harmful substance"
+    ],
+    "category": "injury",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "lightning",
+    "variants": [
+      "struck by lightning",
+      "lightning stroke"
+    ],
+    "modernMeaning": [
+      "being struck by lightning"
+    ],
+    "category": "injury",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "automobile accident",
+    "variants": [
+      "motor accident",
+      "motor vehicle accident",
+      "car accident"
+    ],
+    "modernMeaning": [
+      "a road accident involving a car or other motor vehicle"
+    ],
+    "category": "injury",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 V01–V99 (transport accidents)."
+  },
+  {
+    "term": "railroad accident",
+    "variants": [
+      "railway accident",
+      "train accident"
+    ],
+    "modernMeaning": [
+      "an accident involving a train"
+    ],
+    "category": "injury",
+    "heritability": "not_a_family_risk",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 V01–V99 (transport accidents)."
+  },
+  {
+    "term": "hemiplegia",
+    "variants": [
+      "hemiplegy"
+    ],
+    "modernMeaning": [
+      "paralysis of one side of the body, usually after a stroke"
+    ],
+    "category": "stroke",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "cerebral embolism",
+    "variants": [
+      "embolism of brain"
+    ],
+    "modernMeaning": [
+      "a stroke caused by a clot that travelled to the brain"
+    ],
+    "category": "stroke",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "cerebral thrombosis",
+    "variants": [
+      "thrombosis of brain"
+    ],
+    "modernMeaning": [
+      "a stroke caused by a blood clot forming in a brain artery"
+    ],
+    "category": "stroke",
+    "heritability": "unclear",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 I63.3 (cerebral infarction due to thrombosis of cerebral arteries)."
+  },
+  {
+    "term": "paralysis",
+    "variants": [
+      "palsy"
+    ],
+    "modernMeaning": [
+      "paralysis: loss of the power to move part of the body"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Often written after a stroke, but paralysis had many causes."
+  },
+  {
+    "term": "paralysis agitans",
+    "variants": [
+      "shaking palsy"
+    ],
+    "modernMeaning": [
+      "Parkinson's disease: shaking and stiffness"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "epilepsy",
+    "variants": [
+      "falling sickness"
+    ],
+    "modernMeaning": [
+      "epilepsy: repeated seizures (fits)"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "convulsions",
+    "variants": [
+      "fits",
+      "infantile convulsions"
+    ],
+    "modernMeaning": [
+      "fits (seizures), a sign of many different illnesses"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "hydrocephalus",
+    "variants": [
+      "water on the brain",
+      "dropsy of the brain",
+      "hydrocephaly"
+    ],
+    "modernMeaning": [
+      "fluid building up in and around the brain"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "In children, dropsy of the brain often meant tuberculous meningitis, which is an infection."
+  },
+  {
+    "term": "senile dementia",
+    "variants": [
+      "dementia"
+    ],
+    "modernMeaning": [
+      "dementia: loss of memory and thinking in old age"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "brain fever",
+    "variants": [],
+    "modernMeaning": [
+      "an old name for an illness with fever and confusion, often meningitis"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Too vague to tell whether it was an infection."
+  },
+  {
+    "term": "heart disease",
+    "variants": [
+      "disease of the heart",
+      "organic heart disease",
+      "cardiac disease"
+    ],
+    "modernMeaning": [
+      "heart disease, type not stated"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Too vague to tell which heart problem it was."
+  },
+  {
+    "term": "valvular disease of the heart",
+    "variants": [
+      "valvular heart disease",
+      "mitral regurgitation",
+      "mitral insufficiency",
+      "mitral stenosis",
+      "aortic regurgitation"
+    ],
+    "modernMeaning": [
+      "a problem with a heart valve, often after rheumatic fever"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "endocarditis",
+    "variants": [],
+    "modernMeaning": [
+      "inflammation of the inner lining or valves of the heart, from an infection or rheumatic fever"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "myocarditis",
+    "variants": [],
+    "modernMeaning": [
+      "inflammation or weakness of the heart muscle"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Old records often used myocarditis for a worn-out heart muscle in older people, not only for inflammation."
+  },
+  {
+    "term": "dilatation of the heart",
+    "variants": [
+      "cardiac dilatation",
+      "dilated heart"
+    ],
+    "modernMeaning": [
+      "an enlarged, weakened heart"
+    ],
+    "category": "heart-failure",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "fatty degeneration of the heart",
+    "variants": [
+      "fatty heart"
+    ],
+    "modernMeaning": [
+      "an old name for a weak heart; the actual heart disease is not known"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "cardiac asthma",
+    "variants": [],
+    "modernMeaning": [
+      "breathlessness caused by heart failure"
+    ],
+    "category": "heart-failure",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "arteriosclerosis",
+    "variants": [
+      "atheroma",
+      "hardening of the arteries",
+      "atherosclerosis"
+    ],
+    "modernMeaning": [
+      "hardening and narrowing of the arteries"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "aneurism",
+    "variants": [
+      "aneurysm"
+    ],
+    "modernMeaning": [
+      "a bulge in a weakened artery that can burst"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "rheumatic fever",
+    "variants": [
+      "acute rheumatism",
+      "inflammatory rheumatism"
+    ],
+    "modernMeaning": [
+      "rheumatic fever: an illness after a strep throat infection that can damage the heart"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "rheumatism",
+    "variants": [],
+    "modernMeaning": [
+      "pain in the joints or muscles, often arthritis"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "uraemia",
+    "variants": [
+      "uremia",
+      "uremic poisoning"
+    ],
+    "modernMeaning": [
+      "waste building up in the blood because the kidneys have failed"
+    ],
+    "category": "kidney-disease",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "cirrhosis of the liver",
+    "variants": [
+      "cirrhosis",
+      "hobnail liver",
+      "gin-drinker's liver",
+      "hepatic cirrhosis"
+    ],
+    "modernMeaning": [
+      "scarring of the liver"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "jaundice",
+    "variants": [
+      "icterus"
+    ],
+    "modernMeaning": [
+      "yellow skin and eyes, a sign of liver or blood problems"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "asthma",
+    "variants": [],
+    "modernMeaning": [
+      "asthma: narrowed airways that make breathing hard"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "emphysema",
+    "variants": [],
+    "modernMeaning": [
+      "damaged air sacs in the lungs that make breathing hard"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "bronchitis",
+    "variants": [
+      "chronic bronchitis"
+    ],
+    "modernMeaning": [
+      "inflammation of the airways of the lungs"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "pleurisy",
+    "variants": [
+      "pleuritis"
+    ],
+    "modernMeaning": [
+      "inflammation of the lining around the lungs, often from an infection"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "congestion of the lungs",
+    "variants": [
+      "pulmonary congestion"
+    ],
+    "modernMeaning": [
+      "fluid or blood in the lungs, from pneumonia or a weak heart"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "hydrothorax",
+    "variants": [
+      "dropsy of the chest"
+    ],
+    "modernMeaning": [
+      "fluid around the lungs"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "ascites",
+    "variants": [
+      "dropsy of the belly"
+    ],
+    "modernMeaning": [
+      "fluid building up in the belly"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "peritonitis",
+    "variants": [],
+    "modernMeaning": [
+      "inflammation of the lining of the belly, usually from an infection or a burst organ"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "appendicitis",
+    "variants": [
+      "perityphlitis",
+      "typhlitis"
+    ],
+    "modernMeaning": [
+      "inflammation of the appendix"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "enteritis",
+    "variants": [
+      "inflammation of the bowels"
+    ],
+    "modernMeaning": [
+      "inflammation of the bowels, usually from an infection"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "hernia",
+    "variants": [
+      "strangulated hernia"
+    ],
+    "modernMeaning": [
+      "hernia: part of the bowel pushing through a weak spot in the belly wall"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "gangrene",
+    "variants": [
+      "mortification"
+    ],
+    "modernMeaning": [
+      "death of body tissue, from poor blood supply or infection"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "carcinoma of stomach",
+    "variants": [
+      "cancer of stomach"
+    ],
+    "modernMeaning": [
+      "stomach cancer"
+    ],
+    "category": "other-cancer",
+    "heritability": "unclear",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 C16 (malignant neoplasm of stomach)."
+  },
+  {
+    "term": "carcinoma of liver",
+    "variants": [
+      "cancer of liver"
+    ],
+    "modernMeaning": [
+      "cancer in the liver"
+    ],
+    "category": "other-cancer",
+    "heritability": "unclear",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 C22 (malignant neoplasm of liver and intrahepatic bile ducts). In old records, cancer found in the liver had often spread there from somewhere else."
+  },
+  {
+    "term": "carcinoma of oesophagus",
+    "variants": [
+      "cancer of oesophagus",
+      "carcinoma of esophagus",
+      "cancer of esophagus"
+    ],
+    "modernMeaning": [
+      "cancer of the food pipe (oesophagus)"
+    ],
+    "category": "other-cancer",
+    "heritability": "unclear",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 C15 (malignant neoplasm of oesophagus)."
+  },
+  {
+    "term": "carcinoma of pancreas",
+    "variants": [
+      "cancer of pancreas"
+    ],
+    "modernMeaning": [
+      "cancer of the pancreas"
+    ],
+    "category": "other-cancer",
+    "heritability": "unclear",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 C25 (malignant neoplasm of pancreas)."
+  },
+  {
+    "term": "carcinoma of prostate",
+    "variants": [
+      "cancer of prostate"
+    ],
+    "modernMeaning": [
+      "prostate cancer"
+    ],
+    "category": "other-cancer",
+    "heritability": "unclear",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 C61 (malignant neoplasm of prostate)."
+  },
+  {
+    "term": "carcinoma of cervix",
+    "variants": [
+      "cancer of cervix",
+      "carcinoma of cervix uteri",
+      "cancer of cervix uteri"
+    ],
+    "modernMeaning": [
+      "cancer of the cervix (the neck of the womb)"
+    ],
+    "category": "other-cancer",
+    "heritability": "unclear",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 C53 (malignant neoplasm of cervix uteri)."
+  },
+  {
+    "term": "carcinoma of small intestine",
+    "variants": [
+      "cancer of small intestine",
+      "cancer of small bowel",
+      "carcinoma of duodenum"
+    ],
+    "modernMeaning": [
+      "cancer of the small bowel"
+    ],
+    "category": "small-bowel-cancer",
+    "heritability": "may_run_in_families",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 C17 (malignant neoplasm of small intestine)."
+  },
+  {
+    "term": "carcinoma of renal pelvis",
+    "variants": [
+      "cancer of renal pelvis"
+    ],
+    "modernMeaning": [
+      "cancer of the renal pelvis (where urine collects inside the kidney)"
+    ],
+    "category": "renal-pelvis-cancer",
+    "heritability": "may_run_in_families",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 C65 (malignant neoplasm of renal pelvis)."
+  },
+  {
+    "term": "carcinoma of ureter",
+    "variants": [
+      "cancer of ureter"
+    ],
+    "modernMeaning": [
+      "cancer of the ureter (the tube from the kidney to the bladder)"
+    ],
+    "category": "ureter-cancer",
+    "heritability": "may_run_in_families",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 C66 (malignant neoplasm of ureter)."
+  },
+  {
+    "term": "carcinoma of lung",
+    "variants": [
+      "cancer of lung",
+      "carcinoma of bronchus"
+    ],
+    "modernMeaning": [
+      "lung cancer"
+    ],
+    "category": "other-cancer",
+    "heritability": "unclear",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 C34 (malignant neoplasm of bronchus and lung)."
+  },
+  {
+    "term": "sarcoma",
+    "variants": [],
+    "modernMeaning": [
+      "sarcoma, a cancer of bone, muscle or other supporting tissue"
+    ],
+    "category": "other-cancer",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "leukaemia",
+    "variants": [
+      "leukemia",
+      "leucocythaemia",
+      "leucocythemia"
+    ],
+    "modernMeaning": [
+      "leukemia, a cancer of the blood"
+    ],
+    "category": "other-cancer",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "scirrhus",
+    "variants": [
+      "scirrhous cancer",
+      "scirrhous carcinoma"
+    ],
+    "modernMeaning": [
+      "a hard kind of cancer, often in the breast or stomach"
+    ],
+    "category": "other-cancer",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Where it grew is not stated, so it is not counted as breast cancer."
+  },
+  {
+    "term": "epithelioma",
+    "variants": [],
+    "modernMeaning": [
+      "a cancer of the skin or of the lining of an organ"
+    ],
+    "category": "other-cancer",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "pernicious anaemia",
+    "variants": [
+      "pernicious anemia"
+    ],
+    "modernMeaning": [
+      "a kind of anemia (too few red blood cells) caused by lack of vitamin B12"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "anaemia",
+    "variants": [
+      "anemia"
+    ],
+    "modernMeaning": [
+      "anemia: too few red blood cells"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "chlorosis",
+    "variants": [
+      "green sickness"
+    ],
+    "modernMeaning": [
+      "an old name for anemia in young women, usually from lack of iron"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "haemophilia",
+    "variants": [
+      "hemophilia"
+    ],
+    "modernMeaning": [
+      "hemophilia, an inherited condition in which blood does not clot well"
+    ],
+    "category": "other",
+    "heritability": "may_run_in_families",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "diabetes insipidus",
+    "variants": [],
+    "modernMeaning": [
+      "a rare condition with great thirst and lots of urine; not the same as sugar diabetes"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Not diabetes mellitus."
+  },
+  {
+    "term": "goitre",
+    "variants": [
+      "goiter",
+      "bronchocele"
+    ],
+    "modernMeaning": [
+      "a swollen thyroid gland in the neck"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "gout",
+    "variants": [
+      "podagra"
+    ],
+    "modernMeaning": [
+      "gout: painful, swollen joints from too much uric acid"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "alcoholism",
+    "variants": [],
+    "modernMeaning": [
+      "long-term heavy drinking of alcohol"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "puerperal convulsions",
+    "variants": [
+      "puerperal eclampsia",
+      "eclampsia"
+    ],
+    "modernMeaning": [
+      "seizures during or after pregnancy, from very high blood pressure (eclampsia)"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "phlegmasia alba dolens",
+    "variants": [
+      "milk leg"
+    ],
+    "modernMeaning": [
+      "a blood clot in a leg vein after giving birth"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "premature birth",
+    "variants": [
+      "prematurity"
+    ],
+    "modernMeaning": [
+      "being born too early"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 P07 (disorders related to short gestation and low birth weight)."
+  },
+  {
+    "term": "stillbirth",
+    "variants": [
+      "stillborn"
+    ],
+    "modernMeaning": [
+      "a baby that died before birth"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Version 2019",
+      "author": "World Health Organization",
+      "year": 2019,
+      "url": "https://icd.who.int/browse10/2019/en"
+    },
+    "notes": "ICD-10 P95 (fetal death of unspecified cause)."
+  },
+  {
+    "term": "marasmus",
+    "variants": [],
+    "modernMeaning": [
+      "severe wasting and weight loss, mostly in babies, from poor feeding or illness"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "teething",
+    "variants": [
+      "dentition"
+    ],
+    "modernMeaning": [
+      "teething"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    },
+    "notes": "Old records blamed teething for deaths of babies that were usually caused by infections or diarrhea."
+  },
+  {
+    "term": "inanition",
+    "variants": [
+      "starvation"
+    ],
+    "modernMeaning": [
+      "weakness from lack of food"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  },
+  {
+    "term": "debility",
+    "variants": [
+      "general debility"
+    ],
+    "modernMeaning": [
+      "weakness, with no specific illness recorded"
+    ],
+    "category": "other",
+    "heritability": "unclear",
+    "source": {
+      "title": "A Dictionary of Medical Science (23rd edition)",
+      "author": "Robley Dunglison; revised by Thomas L. Stedman",
+      "year": 1903,
+      "url": "https://archive.org/details/dictionaryofmedi1903dung"
+    }
+  }
+]

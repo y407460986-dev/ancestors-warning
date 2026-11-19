@@ -1,0 +1,30 @@
+---
+inclusion: always
+---
+
+# Project structure
+
+```
+/                      repo root (Kiroween requires /.kiro here — never gitignore it)
+├─ .kiro/              steering, specs, hooks, settings (mcp.json)
+├─ kickoff/            project brief and eval label template (planning docs)
+├─ src/
+│  ├─ core/            pure TypeScript, no React or browser-API imports
+│  │  ├─ graph/        people, parent links, relationship degree, cycle checks, export/import
+│  │  ├─ glossary/     archaic-term lookup (variants, normalization)
+│  │  ├─ rules/        R0–R6, each in its own file with a `citation` object
+│  │  └─ certificate/  map OCR lines → certificate fields (printed-label anchors + geometry)
+│  ├─ data/
+│  │  └─ archaic-terms.json   glossary entries (each with a source)
+│  ├─ ocr/             Web Worker wrapping PaddleOCR.js (model config, progress, crop re-read)
+│  ├─ ui/              React components and pages
+│  ├─ content/         all user-facing copy (so hooks can review it)
+│  └─ storage/         IndexedDB (Dexie) wrapper
+├─ public/models/      PaddleOCR ONNX model archives (.tar), served as static files
+├─ vercel.json         static hosting config incl. COOP/COEP headers
+├─ eval/               labelled certificates (public domain), eval scripts, results
+├─ demo/               fictional family data + synthetic certificate templates (watermarked FICTIONAL)
+└─ tests/              cross-module tests if needed (unit tests sit next to code as *.test.ts)
+```
+
+Naming: files `kebab-case.ts`, React components `PascalCase.tsx`, tests `*.test.ts`, property tests `*.property.test.ts`.
