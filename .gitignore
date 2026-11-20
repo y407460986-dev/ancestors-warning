@@ -11,6 +11,12 @@ dist/
 # Test coverage output
 coverage/
 
+# OCR files prepared before dev/build (scripts/fetch-models.mjs, scripts/copy-ort-assets.mjs).
+# public/models/.gitkeep stays tracked.
+public/models/*.tar
+public/models/*.part
+public/ort/
+
 # Logs
 *.log
 npm-debug.log*

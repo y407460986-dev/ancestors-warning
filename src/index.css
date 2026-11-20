@@ -1,1 +1,74 @@
 @import 'tailwindcss';
+
+/*
+ * Visual style (.kiro/steering/visual-style.md): a family record page found in an attic.
+ * Parchment and iron-gall ink by day; candle-light (warm dark brown, cream text) at night.
+ * Faded red marks what needs checking; a cool "ghost" accent marks what the reader found.
+ * All pairs below meet WCAG 2.2 AA contrast for normal text. System serif fonts only: no web fonts are loaded,
+ * because every request must stay on this site.
+ */
+:root {
+  --page: #f4ead3;
+  --card: #fbf5e6;
+  --ink: #2a1f16;
+  --ink-soft: #5b4a39;
+  --rule: #b9a27d;
+  --warning: #93302a;
+  --warning-soft: #f3dcd3;
+  --ghost: #3f6474;
+  --ghost-soft: #dce8eb;
+  --focus: #1f4f63;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #221810;
+    --card: #2d2117;
+    --ink: #f3e6c8;
+    --ink-soft: #d7c4a0;
+    --rule: #6e5a41;
+    --warning: #f0a596;
+    --warning-soft: #4a2620;
+    --ghost: #9fc3d1;
+    --ghost-soft: #23343b;
+    --focus: #f6d58c;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-ghost: var(--ghost);
+  --color-ghost-soft: var(--ghost-soft);
+  --color-focus: var(--focus);
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-body: Georgia, Cambria, 'Times New Roman', serif;
+}
+
+html {
+  background-color: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
