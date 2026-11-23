@@ -1,7 +1,9 @@
 import { Suspense, lazy, useCallback, useState } from 'react';
+import type { ConditionGroup } from './core/insights';
 import type { FamilyRecord } from './core/record';
 import type { Finding } from './core/rules';
 import { appShellCopy } from './content/app-shell';
+import { familyInsightsCopy as insightsCopy } from './content/family-insights';
 import { familyRecordCopy as copy } from './content/family-record';
 import { familyTreeCopy as treeCopy } from './content/family-tree';
 import { createFictionalFamily, isFictionalFamily } from './demo/fictional-family';
@@ -17,16 +19,22 @@ import { useFamilyRecord } from './ui/use-family-record';
 const ReaderView = lazy(() => import('./ui/ReaderView'));
 const FamilyTreeView = lazy(() => import('./ui/FamilyTreeView').then((module) => ({ default: module.FamilyTreeView })));
 const FamilyRecordPage = lazy(() => import('./ui/FamilyRecordPage').then((module) => ({ default: module.FamilyRecordPage })));
+// Step 08 U7: the two new views load on demand too.
+const ElderQuestionsView = lazy(() =>
+  import('./ui/ElderQuestionsView').then((module) => ({ default: module.ElderQuestionsView })),
+);
+const LettersView = lazy(() => import('./ui/LettersView').then((module) => ({ default: module.LettersView })));
 
-type NavView = 'family' | 'tree' | 'reader' | 'questions';
-/** The Family Record Page is a view without a nav button. */
-type View = NavView | 'record';
+type NavView = 'family' | 'tree' | 'reader' | 'questions' | 'elders';
+/** The Family Record Page and the letters to relatives are views without a nav button. */
+type View = NavView | 'record' | 'letters';
 
 const NAV: ReadonlyArray<{ view: NavView; label: string }> = [
   { view: 'family', label: copy.nav.family },
   { view: 'tree', label: treeCopy.nav },
   { view: 'reader', label: copy.nav.reader },
   { view: 'questions', label: copy.nav.questions },
+  { view: 'elders', label: insightsCopy.nav },
 ];
 
 /** The short loading line shown while a view loaded on demand arrives. */
@@ -51,12 +59,14 @@ export default function App() {
   const [message, setMessage] = useState<string | null>(null);
   const [highlight, setHighlight] = useState<TreeHighlight | null>(null);
   const [recordReturn, setRecordReturn] = useState<NavView>('tree');
+  const [treeGroup, setTreeGroup] = useState<ConditionGroup | null>(null);
 
-  /** A view picked from the nav: clears the message and the highlight. */
+  /** A view picked from the nav: clears the message, the highlight and the tree's colour group. */
   const go = useCallback((next: NavView) => {
     setView(next);
     setMessage(null);
     setHighlight(null);
+    setTreeGroup(null);
     if (next === 'reader') setReaderMounted(true);
   }, []);
 
@@ -80,6 +90,11 @@ export default function App() {
   const openRecord = useCallback((from: NavView) => {
     setRecordReturn(from);
     setView('record');
+    window.scrollTo({ top: 0 });
+  }, []);
+
+  const openLetters = useCallback(() => {
+    setView('letters');
     window.scrollTo({ top: 0 });
   }, []);
 
@@ -163,6 +178,8 @@ export default function App() {
               onStopHighlighting={() => setHighlight(null)}
               onGoToFamily={() => go('family')}
               onOpenRecord={() => openRecord('tree')}
+              group={treeGroup}
+              onGroupChange={setTreeGroup}
             />
           </Suspense>
         )}
@@ -172,7 +189,24 @@ export default function App() {
             onGoToFamily={() => go('family')}
             onShowInTree={showInTree}
             onOpenRecord={() => openRecord('questions')}
+            onOpenLetters={openLetters}
           />
+        )}
+        {view === 'elders' && !recordViews && (
+          <Suspense fallback={<ViewLoading text={treeCopy.viewLoading} />}>
+            <ElderQuestionsView family={store.record.family} onGoToFamily={() => go('family')} />
+          </Suspense>
+        )}
+        {view === 'letters' && !recordViews && (
+          <Suspense fallback={<ViewLoading text={treeCopy.viewLoading} />}>
+            <LettersView
+              record={store.record}
+              onBack={() => {
+                setView('questions');
+                window.scrollTo({ top: 0 });
+              }}
+            />
+          </Suspense>
         )}
         {view === 'record' && !recordViews && (
           <Suspense fallback={<ViewLoading text={treeCopy.viewLoading} />}>

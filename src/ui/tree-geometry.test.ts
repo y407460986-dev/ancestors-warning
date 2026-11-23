@@ -53,6 +53,25 @@ describe('treeGeometry', () => {
     ]);
   });
 
+  it('moves rows down for taller cards and keeps the connectors on the card edges (Step 08)', () => {
+    const layout: TreeLayout = {
+      rows: [['a', 'b'], ['c']],
+      position: { a: { row: 0, x: -0.5 }, b: { row: 0, x: 0.5 }, c: { row: 1, x: 0 } },
+      unions: [{ parentIds: ['a', 'b'], childIds: ['c'] }],
+      others: [],
+    };
+    const g = treeGeometry(layout, 260);
+    expect(g.height).toBe(12 + 260 + 56 + 260 + 12);
+    expect(g.boxes.get('a')).toEqual({ left: 12, top: 12, centerX: 108, bottom: 272 });
+    expect(g.boxes.get('c')).toEqual({ left: 120, top: 328, centerX: 216, bottom: 588 });
+    expect(g.segments).toEqual([
+      { x1: 204, y1: 142, x2: 228, y2: 142 }, // between the parents, at half the card height
+      { x1: 216, y1: 142, x2: 216, y2: 300 },
+      { x1: 216, y1: 300, x2: 216, y2: 328 }, // ends on the child's top edge
+    ]);
+    expect(treeGeometry(layout, Number.NaN)).toEqual(treeGeometry(layout));
+  });
+
   it('is empty for an empty layout', () => {
     expect(treeGeometry({ rows: [], position: {}, unions: [], others: [] })).toEqual({
       width: 0,

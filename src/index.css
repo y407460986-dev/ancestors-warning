@@ -18,6 +18,15 @@
   --ghost: #3f6474;
   --ghost-soft: #dce8eb;
   --focus: #1f4f63;
+  /*
+   * Step 08 tree colours by illness, inks of an old register: wine, plum, ochre, sage, warm grey. Each is at least
+   * 4.9:1 on the card colour, so the marks are easy to see; chip text itself is always ink (or soft ink).
+   */
+  --group-heart: #8a2846;
+  --group-cancer: #5b3f86;
+  --group-diabetes: #8a6414;
+  --group-not-inherited: #3f6b4a;
+  --group-other: #6b6259;
   color-scheme: light;
 }
 
@@ -33,6 +42,12 @@
     --ghost: #9fc3d1;
     --ghost-soft: #23343b;
     --focus: #f6d58c;
+    /* Candle-light versions of the tree colours, each at least 7:1 on the dark card colour. */
+    --group-heart: #e79bb1;
+    --group-cancer: #c3a8eb;
+    --group-diabetes: #e3bd5f;
+    --group-not-inherited: #9fcf9f;
+    --group-other: #c9bfb2;
     color-scheme: dark;
   }
 }
@@ -48,6 +63,11 @@
   --color-ghost: var(--ghost);
   --color-ghost-soft: var(--ghost-soft);
   --color-focus: var(--focus);
+  --color-group-heart: var(--group-heart);
+  --color-group-cancer: var(--group-cancer);
+  --color-group-diabetes: var(--group-diabetes);
+  --color-group-not-inherited: var(--group-not-inherited);
+  --color-group-other: var(--group-other);
   --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --font-body: Georgia, Cambria, 'Times New Roman', serif;
 }
@@ -200,6 +220,39 @@ dialog::backdrop {
   page-break-inside: avoid;
 }
 
+/*
+ * Step 08 "Ask your elders": on paper each question loses its card frame and is followed by three ruled lines for
+ * the answer, 2rem apart: the top and bottom border of a CSS-only `::after` box, then the question's own bottom
+ * border. Borders print even when the browser leaves out backgrounds.
+ */
+.elder-question {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Step 08 letters: a sheet of writing paper lifted off the page, and no page break inside a question. */
+.letter-paper {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 2rem 1.25rem;
+  background-color: var(--card);
+  box-shadow:
+    0 1px 0 var(--rule),
+    0 10px 24px rgb(42 31 22 / 0.14);
+}
+
+@media (min-width: 640px) {
+  .letter-paper {
+    padding: 3rem 3.5rem;
+  }
+}
+
+.letter-item {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
 @media print {
   /* Dark ink on white, whatever the screen's colour scheme. */
   :root {
@@ -218,6 +271,38 @@ dialog::backdrop {
   html,
   body {
     background-color: #ffffff;
+  }
+
+  .elder-question {
+    border: 0;
+    border-bottom: 1px solid var(--ink-soft);
+    border-radius: 0;
+    padding: 0 0 2rem;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .elder-question::after {
+    content: '';
+    display: block;
+    height: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--ink-soft);
+    border-bottom: 1px solid var(--ink-soft);
+  }
+
+  .letter-paper {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    background-color: #ffffff;
+  }
+
+  /* "Print all letters": each letter starts on a new page. */
+  .letter-page-break {
+    break-before: page;
+    page-break-before: always;
   }
 }
 

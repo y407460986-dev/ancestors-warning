@@ -2,7 +2,10 @@
 import type { PersonId } from '../core/graph';
 import type { TreeLayout, TreePosition } from '../core/tree';
 
-/** Card size and spacing. Cards have a fixed size so the connector lines meet them exactly (design.md D4). */
+/**
+ * Card size and spacing. All cards of a tree share one size so the connector lines meet them exactly (Step 07 D4);
+ * `height` is the smallest card height, and Step 08 lets the whole tree's cards grow together (family-insights D3).
+ */
 export const CARD = { width: 192, height: 196, gapX: 24, gapY: 56, pad: 12 } as const;
 
 export interface TreeBox {
@@ -26,10 +29,10 @@ export interface TreeGeometry {
   segments: Segment[];
 }
 
-function boxAt({ row, x }: TreePosition, widest: number): TreeBox {
+function boxAt({ row, x }: TreePosition, widest: number, height: number): TreeBox {
   const left = CARD.pad + ((widest - 1) / 2 + x) * (CARD.width + CARD.gapX);
-  const top = CARD.pad + row * (CARD.height + CARD.gapY);
-  return { left, top, centerX: left + CARD.width / 2, bottom: top + CARD.height };
+  const top = CARD.pad + row * (height + CARD.gapY);
+  return { left, top, centerX: left + CARD.width / 2, bottom: top + height };
 }
 
 /**
@@ -37,13 +40,15 @@ function boxAt({ row, x }: TreePosition, widest: number): TreeBox {
  * parents in one row are joined by a line, a line drops from their middle (or from under the only parent) to a bar
  * half a gap above the highest child row, and a line drops from the bar to each child; parents in different rows
  * get a straight line from each parent to each child.
+ * `cardHeight` is one height for every card of the tree (Step 08: cards grow to fit their illness chips).
  */
-export function treeGeometry(layout: TreeLayout): TreeGeometry {
+export function treeGeometry(layout: TreeLayout, cardHeight: number = CARD.height): TreeGeometry {
+  const height = Number.isFinite(cardHeight) && cardHeight > 0 ? cardHeight : CARD.height;
   const widest = Math.max(0, ...layout.rows.map((row) => row.length));
   const boxes = new Map<PersonId, TreeBox>();
   for (const row of layout.rows) {
     for (const id of row) {
-      if (Object.hasOwn(layout.position, id)) boxes.set(id, boxAt(layout.position[id] as TreePosition, widest));
+      if (Object.hasOwn(layout.position, id)) boxes.set(id, boxAt(layout.position[id] as TreePosition, widest, height));
     }
   }
   const segments: Segment[] = [];
@@ -65,7 +70,7 @@ export function treeGeometry(layout: TreeLayout): TreeGeometry {
       const sorted = [...parents].sort((a, b) => a.left - b.left);
       const first = sorted[0] as TreeBox;
       const last = sorted[sorted.length - 1] as TreeBox;
-      const middleY = first.top + CARD.height / 2;
+      const middleY = first.top + height / 2;
       segments.push({ x1: first.left + CARD.width, y1: middleY, x2: last.left, y2: middleY });
       dropX = (first.centerX + last.centerX) / 2;
       dropY = middleY;
@@ -85,7 +90,7 @@ export function treeGeometry(layout: TreeLayout): TreeGeometry {
   const rows = layout.rows.length;
   return {
     width: widest === 0 ? 0 : 2 * CARD.pad + widest * CARD.width + (widest - 1) * CARD.gapX,
-    height: rows === 0 ? 0 : 2 * CARD.pad + rows * CARD.height + (rows - 1) * CARD.gapY,
+    height: rows === 0 ? 0 : 2 * CARD.pad + rows * height + (rows - 1) * CARD.gapY,
     boxes,
     segments,
   };

@@ -14,6 +14,7 @@ inclusion: always
 │  │  ├─ glossary/     archaic-term lookup (variants, normalization)
 │  │  ├─ rules/        R0–R6, each in its own file with a `citation` object
 │  │  ├─ tree/         family tree layout (rows, order, parent groups) and Family Record Page generations
+│  │  ├─ insights/     questions for elders, letters to relatives, "when to ask" timeline, illness groups
 │  │  └─ certificate/  map OCR lines → certificate fields (printed-label anchors + geometry)
 │  ├─ data/
 │  │  └─ archaic-terms.json   glossary entries (each with a source)

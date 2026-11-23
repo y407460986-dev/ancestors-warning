@@ -26,3 +26,6 @@ npm-debug.log*
 Thumbs.db
 
 # Note: .kiro/ and kickoff/ must stay tracked (Kiroween requires /.kiro at the repo root).
+
+# Vercel CLI project link and build output (created by `vercel link`).
+.vercel

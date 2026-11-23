@@ -8,7 +8,7 @@ inclusion: always
 - **Web app:** Vite + React + Tailwind CSS. Family tree rendering: our own pure layout in `src/core/tree/`, drawn with HTML and SVG (no chart library). Keep UI components thin; business logic lives in `src/core/`.
 - **No backend.** The app is a static site. Nothing the user adds ever leaves their browser.
 - **OCR in the browser:** the official PaddleOCR.js SDK (`@paddleocr/paddleocr-js`) on ONNX Runtime Web, running in a Web Worker.
-  - Backend `"auto"`: WebGPU when available, otherwise WASM. Threaded WASM/WebGPU need COOP/COEP headers → set them in `vercel.json`.
+  - Backend: always WASM (since Step 05b; WebGPU hung on a common Intel GPU and was slower). Threaded WASM needs COOP/COEP headers → set them in `vercel.json`.
   - Models are self-hosted under `public/models/` as plain `.tar` archives (`inference.onnx` + `inference.yml`; `.tar.gz` does not work). Start with PP-OCRv5 mobile detection + an English/Latin recognition model. The model choice is a config value so the eval harness can compare variants (mobile vs server, v5 vs v6).
   - OCR output is lines `{ poly, text, score }`. Field locating is our own pure TypeScript in `src/core/certificate/` (printed-label anchors + geometry), plus "draw a box to re-read" on a crop.
   - Show a progress indicator while models download (first visit) and while OCR runs.
