@@ -63,6 +63,27 @@ html {
   outline-offset: 2px;
 }
 
+/* Ancestors fade in like old photographs (visual-style.md); the reduced-motion rule below turns it off. */
+@keyframes old-photo {
+  from {
+    opacity: 0;
+    filter: sepia(1) contrast(0.8);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+.fade-in-photo {
+  animation: old-photo 900ms ease-out both;
+}
+
+/* The native <dialog> used for confirmations sits on a dimmed, candle-lit page. */
+dialog::backdrop {
+  background-color: rgb(20 12 6 / 0.6);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

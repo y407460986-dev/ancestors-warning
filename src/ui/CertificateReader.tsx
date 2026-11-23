@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { FIELD_KEYS, applyBoxReading, applyTypedText, cropRect, locateFields } from '../core/certificate';
 import type { Box, CertificateFields, FieldKey, OcrLine } from '../core/certificate';
 import { certificateReaderCopy as copy } from '../content/certificate-reader';
@@ -41,8 +42,23 @@ function cropToCanvas(bitmap: ImageBitmap, rect: Box): HTMLCanvasElement {
   return canvas;
 }
 
+/** A finished read, as the user has confirmed it so far: the 12 field texts and the image's name. */
+export interface CertificateReaderRead {
+  fields: Record<FieldKey, string>;
+  fileName: string;
+}
+
+interface CertificateReaderProps {
+  /** Shown under the answers once a read has finished (Step 06: "Add to my family"). Reset for each new read. */
+  renderActions?: (read: CertificateReaderRead) => ReactNode;
+}
+
+function fieldTexts(fields: CertificateFields): Record<FieldKey, string> {
+  return Object.fromEntries(FIELD_KEYS.map((key) => [key, fields[key].text])) as Record<FieldKey, string>;
+}
+
 /** The main screen: pick a certificate, read it on this device, check and fix each answer. */
-export function CertificateReader() {
+export function CertificateReader({ renderActions }: CertificateReaderProps = {}) {
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [image, setImage] = useState<LoadedImage | null>(null);
   const [lines, setLines] = useState<OcrLine[]>([]);
@@ -250,6 +266,11 @@ export function CertificateReader() {
                   />
                 ))}
               </ul>
+              {renderActions !== undefined && (
+                <div key={readCount} className="mt-6">
+                  {renderActions({ fields: fieldTexts(fields), fileName: image.name })}
+                </div>
+              )}
             </div>
           )}
         </div>
