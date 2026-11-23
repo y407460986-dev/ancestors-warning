@@ -5,7 +5,7 @@ inclusion: always
 # Tech stack and conventions
 
 - **Language:** TypeScript everywhere (strict mode). Node.js LTS.
-- **Web app:** Vite + React + Tailwind CSS. Family tree rendering: `family-chart` (MIT). Keep UI components thin; business logic lives in `src/core/`.
+- **Web app:** Vite + React + Tailwind CSS. Family tree rendering: our own pure layout in `src/core/tree/`, drawn with HTML and SVG (no chart library). Keep UI components thin; business logic lives in `src/core/`.
 - **No backend.** The app is a static site. Nothing the user adds ever leaves their browser.
 - **OCR in the browser:** the official PaddleOCR.js SDK (`@paddleocr/paddleocr-js`) on ONNX Runtime Web, running in a Web Worker.
   - Backend `"auto"`: WebGPU when available, otherwise WASM. Threaded WASM/WebGPU need COOP/COEP headers → set them in `vercel.json`.

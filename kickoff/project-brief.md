@@ -78,7 +78,7 @@ Old records (roughly pre-1950) are less reliable: rules that use them must show 
 
 ## 8. Architecture (proposal — refine in the specs)
 
-- **Web app:** Vite + React + TypeScript + Tailwind CSS. Family tree drawing with `family-chart` (MIT).
+- **Web app:** Vite + React + TypeScript + Tailwind CSS. Family tree drawing with our own pure layout (`src/core/tree`) rendered as HTML + SVG, so there is no chart dependency (decided in Step 07).
 - **Storage:** IndexedDB in the browser (e.g., Dexie). Export/import as JSON.
 - **No backend.** Static site on Vercel. Nothing the user adds leaves the browser.
 - **OCR:** the official PaddleOCR.js SDK (`@paddleocr/paddleocr-js`, ONNX Runtime Web) in a Web Worker; WebGPU when available, else WASM (COOP/COEP headers in `vercel.json`). Self-hosted model archives in `public/models/`; start with PP-OCRv5 mobile detection + English/Latin recognition; the model is a config value so we can compare variants. Output: lines with polygon, text and score.
@@ -133,4 +133,3 @@ Plus one real public-domain certificate to show PaddleOCR reading genuine 1910s 
 - PaddleOCR.js browser SDK: https://www.paddleocr.ai/latest/en/version3.x/inference_deployment/cross_platform/browser.html
 - PP-OCRv6: https://www.paddleocr.ai/latest/en/version3.x/algorithm/PP-OCRv6/PP-OCRv6.html
 - PaddleOCR MCP server: https://www.paddleocr.ai/latest/en/version3.x/integrations/mcp_server.html
-- family-chart (MIT): https://github.com/donatso/family-chart

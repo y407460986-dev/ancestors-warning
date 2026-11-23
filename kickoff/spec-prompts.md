@@ -80,7 +80,7 @@ Requirements in EARS form; follow #visual-style.md and #medical-safety.md. Fully
 ## Spec 6 — tree-and-record-page  (Day 8–9)
 
 ```
-Create a feature spec "tree-and-record-page": family tree view (family-chart), the "Questions to ask your doctor" panel (findings from risk-rules with citations and triggering relatives highlighted in the tree), a printable Family Record Page (old family-register design, print CSS), and JSON export / delete-everything buttons. Follow #visual-style.md, #medical-safety.md, #privacy.md.
+Create a feature spec "tree-and-record-page": family tree view (own pure layout in src/core/tree, HTML + SVG), the "Questions to ask your doctor" panel (findings from risk-rules with citations and triggering relatives highlighted in the tree), a printable Family Record Page (old family-register design, print CSS), and JSON export / delete-everything buttons. Follow #visual-style.md, #medical-safety.md, #privacy.md.
 ```
 
 ## Spec 7 — eval-harness  (Day 2 data, Day 9–10 code)

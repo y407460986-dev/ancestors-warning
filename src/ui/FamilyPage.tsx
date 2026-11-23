@@ -14,10 +14,12 @@ interface FamilyPageProps {
   deleteEverything: () => Promise<void>;
   message: string | null;
   onMessage: (message: string) => void;
+  /** Step 07 U5: stores the fictional example family (offered only while the record has no people). */
+  onShowExample: () => void;
 }
 
 /** "My family": the start form, or the people list with "Add a relative" and "Your data". */
-export function FamilyPage({ record, commit, deleteEverything, message, onMessage }: FamilyPageProps) {
+export function FamilyPage({ record, commit, deleteEverything, message, onMessage, onShowExample }: FamilyPageProps) {
   const family = record.family;
   const change = (next: Family, text: string) => {
     commit({ ...record, family: next });
@@ -41,7 +43,11 @@ export function FamilyPage({ record, commit, deleteEverything, message, onMessag
 
       {!hasMe(family) || family.meId === null ? (
         <div className="space-y-6">
-          <StartForm family={family} onStarted={(next, name) => change(next, copy.start.started(name))} />
+          <StartForm
+            family={family}
+            onStarted={(next, name) => change(next, copy.start.started(name))}
+            onShowExample={Object.keys(family.people).length === 0 ? onShowExample : undefined}
+          />
           {dataPanel}
         </div>
       ) : (

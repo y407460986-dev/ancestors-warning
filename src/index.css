@@ -84,6 +84,147 @@ dialog::backdrop {
   background-color: rgb(20 12 6 / 0.6);
 }
 
+/*
+ * The Family Record Page (Step 07): a 19th-century family register. CSS only: no images and no web fonts.
+ * A double ink frame with corner diamonds, a thin inner rule, ruled lines under every entry, small capitals.
+ * `box-decoration-break: clone` gives each printed page the whole frame where the browser supports it.
+ */
+.register {
+  position: relative;
+  border: 6px double var(--ink);
+  padding: 6px;
+  background-color: var(--card);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.register-inner {
+  position: relative;
+  border: 1px solid var(--ink);
+  padding: 2rem 1rem;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (min-width: 640px) {
+  .register-inner {
+    padding: 2.5rem 3rem;
+  }
+}
+
+.register::before,
+.register::after,
+.register-inner::before,
+.register-inner::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  background-color: var(--card);
+  transform: rotate(45deg);
+}
+
+/* Centred on the outer double border: 3px into it, 8px being half a diamond. The inner box sits 7px further in. */
+.register::before {
+  top: -11px;
+  left: -11px;
+}
+
+.register::after {
+  top: -11px;
+  right: -11px;
+}
+
+.register-inner::before {
+  bottom: -18px;
+  left: -18px;
+}
+
+.register-inner::after {
+  bottom: -18px;
+  right: -18px;
+}
+
+.register-title {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+}
+
+.register-heading {
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* An ornamental rule: a line with a diamond in its middle. */
+.register-rule {
+  position: relative;
+  width: 60%;
+  margin: 1.5rem auto;
+  border-top: 1px solid var(--ink);
+}
+
+.register-rule::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border: 1px solid var(--ink);
+  background-color: var(--card);
+  transform: rotate(45deg);
+}
+
+.register-fictional {
+  border: 2px dashed var(--warning);
+  padding: 0.5rem 1rem;
+  color: var(--warning);
+}
+
+/* Each part of an entry is written on its own ruled line, like the lines of a family Bible's record page. */
+.register-line {
+  min-height: 1.9rem;
+  padding: 0.3rem 0 0.15rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.register-entry,
+.register-question {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+@media print {
+  /* Dark ink on white, whatever the screen's colour scheme. */
+  :root {
+    --page: #ffffff;
+    --card: #ffffff;
+    --ink: #1c140c;
+    --ink-soft: #3d3126;
+    --rule: #8c7b66;
+    --warning: #7a231e;
+    --warning-soft: #ffffff;
+    --ghost: #2f4b57;
+    --ghost-soft: #ffffff;
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background-color: #ffffff;
+  }
+}
+
+@page {
+  margin: 14mm;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

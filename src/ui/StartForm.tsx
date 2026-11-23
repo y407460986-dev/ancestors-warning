@@ -3,18 +3,21 @@ import type { FormEvent } from 'react';
 import { addPerson, setMe } from '../core/graph';
 import type { Family } from '../core/graph';
 import { familyRecordCopy as copy } from '../content/family-record';
+import { familyTreeCopy as treeCopy } from '../content/family-tree';
 import { PersonFields } from './PersonFields';
 import { emptyPersonForm, readPersonForm } from './person-form';
 import type { PersonFormErrors, PersonFormState } from './person-form';
-import { alertClass, cardClass, primaryButton } from './ui-classes';
+import { alertClass, cardClass, primaryButton, secondaryButton } from './ui-classes';
 
 interface StartFormProps {
   family: Family;
   onStarted: (family: Family, name: string) => void;
+  /** Step 07 U5: offered only when the record has no people at all. */
+  onShowExample?: () => void;
 }
 
 /** U2: "Start with yourself": name (required), sex, birth year. The person is living and becomes "me". */
-export function StartForm({ family, onStarted }: StartFormProps) {
+export function StartForm({ family, onStarted, onShowExample }: StartFormProps) {
   const [form, setForm] = useState<PersonFormState>(() => emptyPersonForm({ living: true }));
   const [errors, setErrors] = useState<PersonFormErrors>({});
   const [problem, setProblem] = useState<string | null>(null);
@@ -59,6 +62,14 @@ export function StartForm({ family, onStarted }: StartFormProps) {
           {copy.start.submit}
         </button>
       </form>
+      {onShowExample !== undefined && (
+        <div className="mt-6 max-w-2xl border-t border-rule pt-4">
+          <p className="text-ink-soft">{treeCopy.example.offer}</p>
+          <button type="button" className={`mt-3 ${secondaryButton}`} onClick={onShowExample}>
+            {treeCopy.showExample}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

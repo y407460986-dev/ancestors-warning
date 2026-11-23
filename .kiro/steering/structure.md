@@ -13,9 +13,11 @@ inclusion: always
 │  │  ├─ graph/        people, parent links, relationship degree, cycle checks, export/import
 │  │  ├─ glossary/     archaic-term lookup (variants, normalization)
 │  │  ├─ rules/        R0–R6, each in its own file with a `citation` object
+│  │  ├─ tree/         family tree layout (rows, order, parent groups) and Family Record Page generations
 │  │  └─ certificate/  map OCR lines → certificate fields (printed-label anchors + geometry)
 │  ├─ data/
 │  │  └─ archaic-terms.json   glossary entries (each with a source)
+│  ├─ demo/            the fictional example family (plain data, every person invented)
 │  ├─ ocr/             Web Worker wrapping PaddleOCR.js (model config, progress, crop re-read)
 │  ├─ ui/              React components and pages
 │  ├─ content/         all user-facing copy (so hooks can review it)
