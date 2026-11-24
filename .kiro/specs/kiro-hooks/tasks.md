@@ -1,0 +1,66 @@
+# Implementation Plan
+The hooks are v2 hook files in `.kiro/hooks/`, created with Kiro's `createHook` tool. The two scripts are plain Node ESM that import only `node:` modules. No new dependencies. Only the K6 paths change, and nothing is committed.
+- [x] 1. Learn this Kiro version's hook format
+  - [x] 1.1 Read the version (`product.json`: 1.4.236) and the `createHook` file format; check the loader's schema in the bundled extension (`timeout` and `enabled` at hook level)
+    - _Requirements: 1.1, 1.5_
+  - [x] 1.2 With temporary probe hooks (deleted afterwards), record the stdin of `PreToolUse`, `PostFileSave` and `PostFileCreate`, the tool names, the file-path form and when `Stop` fires
+    - _Requirements: 1.4, 5.1, 12.1_
+- [x] 2. Write the guard `scripts/hooks/guard-paths.mjs` (R2)
+  - [x] 2.1 Implement `isProtectedPath` (five normalisation steps, segment and prefix rules)
+    - _Requirements: 10.1–10.3_
+  - [x] 2.2 Implement `targetPaths` (path keys in any case, list keys, `sourcePath`/`destinationPath`, never other keys)
+    - _Requirements: 11.1–11.3_
+  - [x] 2.3 Implement the command (stdin JSON, cwd as root, stderr and exit 2 when blocked, exit 0 otherwise) and the main-module check
+    - _Requirements: 12.1–12.5_
+  - [x] 2.4 Write `guard-paths.test.ts`: examples for both functions and the command on stdin
+    - _Requirements: 10–12, 13.2_
+  - [x] 2.5 Write property tests in `guard-paths.property.test.ts`
+    - **Property G1: Separators and letter case do not matter**
+    - **Property G2: Under the root means relative to the root**
+    - **Property G3: Protected folder names are protected anywhere**
+    - **Property G4: `.vercel` and `kickoff/acceptance` protect exactly their own trees**
+    - **Property G5: `targetPaths` returns exactly the target strings**
+    - **Validates: Requirements 1.4, 10.2, 10.3, 11.1–11.3**
+- [x] 3. Write the hygiene check `scripts/check-repo.mjs` (R1)
+  - [x] 3.1 Implement argument handling, the report lines, the summary and the exit codes
+    - _Requirements: 6.1–6.7_
+  - [x] 3.2 Implement the eight checks in order, with git found on `PATH` or in its Windows install folders
+    - _Requirements: 7.1–7.3, 8.1–8.3, 9.1–9.3_
+  - [x] 3.3 Write `check-repo.test.ts`: temporary git repos (template copied per case, run in parallel) for each check passing and failing, the usage errors, a missing folder and this repository
+    - **Property R1: The report always has the same shape**
+    - **Validates: Requirements 6–9, 13.2**
+- [x] 4. Package, copy test and steering
+  - [x] 4.1 Add `"license": "MIT"`, `check:copy` and `check:repo` to `package.json`, nothing else
+    - _Requirements: 13.3_
+  - [x] 4.2 Write `src/ui/app-shell-copy.test.ts` with `BANNED_PHRASES`; confirm `vitest run copy` runs one copy test per content file
+    - _Requirements: 13.4_
+  - [x] 4.3 Add `.kiro/hooks/` and the two scripts to the tree in `.kiro/steering/structure.md`
+    - _Requirements: 14.2_
+- [x] 5. Create the hooks with `createHook`
+  - [x] 5.1 Create H1–H7 with the contract's names, triggers, commands, prompts P1 and P2 and timeouts; file matchers that accept `/` and `\`; H7 matched to this version's write tools
+    - _Requirements: 1.1–1.5, 2.1, 2.2, 3.1–3.3, 4.1–4.3, 5.1–5.3_
+  - [x] 5.2 Add the hook-level `timeout` and `"enabled": true` that the loader reads; check all files with a script (JSON, names once, prompts word for word, matchers on sample paths and tool names)
+    - **Property H: Each hook is defined once, exactly as the contract says**
+    - _Requirements: 1.2–1.5_
+- [x] 6. Final checkpoint
+  - Run `npm run typecheck`, `npm test -- --run`, `npm run build` (no 500 kB warning), `npm run validate:glossary`, `npm run check:copy` and `npm run check:repo`
+  - Make each hook fire once (H7 by the blocked `kickoff/acceptance/guard-test.md`; H3/H4, H5 and H6 by byte-identical saves; H1 and H2 at the end of a turn) and record each in `design.md` → "Verification"
+  - Confirm `git status` lists only K6 paths and that the byte-identical saves left no diff
+  - Create the empty `STEP09_DONE` last
+  - _Requirements: 14.1–14.4, 15.1–15.3_
+- [x] 7. Step 09b: Vitest launcher (fixes C1)
+  - [x] 7.1 Write `scripts/run-vitest.mjs`: stored-path root, missing-entry message, `process.execPath` with the entry and the arguments unchanged, cwd root, same environment, inherited stdio, no shell, Vitest's exit code (1 with a message when it cannot start or ends by a signal)
+    - _Requirements: 16.1–16.6_
+  - [x] 7.2 Write `scripts/run-vitest.test.ts` with a stand-in Vitest (arguments, exit codes, stored-path cwd, environment, stdin, missing entry, signal outside Windows) and the real Vitest only with a file filter (no-match exit 1; on Windows from the lower-case repo path, directly and through `npm run check:copy`)
+    - **Property L1: Arguments and exit code pass through**
+    - **Property L2: Vitest always starts from the stored path**
+    - **Validates: Requirements 16.1–16.5, 16.8, 16.9**
+  - [x] 7.3 Set `test` and `check:copy` in `package.json` to the launcher; add `run-vitest.mjs` to the `scripts/` tree in `structure.md`; leave `.kiro/hooks/` unchanged
+    - _Requirements: 16.7, 16.10_
+  - [x] 7.4 Update the spec: Requirement 16, the "Step 09b: Vitest launcher" section, C1 and the open issue marked resolved
+    - _Requirements: 16.10_
+  - [x] 7.5 Checkpoint
+    - Run the six K7 commands; run `npm run check:copy` and `npm run typecheck && npm test -- --run src/core` from Node with the working folder `d:\kiroween`
+    - Make H4 fire with a byte-identical save of `src/content/app-shell.ts` and record its npm log (`verbose cwd`, `verbose exit`) under "Verification (Step 09b)"
+    - Confirm `git status` lists only K6 paths; create the empty `STEP09B_DONE` last
+    - _Requirements: 16.8, 16.10_

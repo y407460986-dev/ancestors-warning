@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Typecheck and core tests when the agent stops",
+      "trigger": "Stop",
+      "description": "H1 (Step 09): when the agent stops, run the TypeScript check and the src/core tests.",
+      "enabled": true,
+      "timeout": 300,
+      "action": {
+        "type": "command",
+        "command": "npm run typecheck && npm test -- --run src/core",
+        "timeout": 300
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Medical-safety review of copy",
+      "trigger": "PostFileSave",
+      "description": "H3 (Step 09): after the agent saves a .ts copy file in src/content/ (not a test), ask the agent to review it against medical-safety.md.",
+      "matcher": "(^|[\\\\/])src[\\\\/]content[\\\\/]([^\\\\/]+[\\\\/])*[^\\\\/.]+\\.ts$",
+      "enabled": true,
+      "action": {
+        "type": "agent",
+        "prompt": "Review the user-facing text you just changed in src/content/ against .kiro/steering/medical-safety.md. Check that it never diagnoses or predicts (no \"you have\", \"you will get\", risk percentages or guarantees), that every health statement is either a question to bring to a doctor or a sourced fact, that it uses plain words a non-expert can follow, and that no reassurance tells people they can skip seeing a doctor. If any wording breaks these rules, fix it in src/content/ and say what you changed. If nothing does, reply with exactly one line: Copy review: no problems found."
+      }
+    }
+  ]
+}

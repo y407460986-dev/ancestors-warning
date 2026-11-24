@@ -2,6 +2,7 @@
   "name": "ancestors-warning",
   "private": true,
   "version": "0.0.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "predev": "npm run prepare:ocr",
@@ -12,8 +13,10 @@
     "fetch-models": "node --disable-warning=ExperimentalWarning scripts/fetch-models.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest",
+    "test": "node scripts/run-vitest.mjs",
     "validate:glossary": "node --disable-warning=ExperimentalWarning scripts/validate-glossary.mjs",
+    "check:copy": "node scripts/run-vitest.mjs run copy",
+    "check:repo": "node scripts/check-repo.mjs",
     "eval": "node -e \"console.log('eval: placeholder, the eval-harness spec adds the real evaluation.')\""
   },
   "overrides": {

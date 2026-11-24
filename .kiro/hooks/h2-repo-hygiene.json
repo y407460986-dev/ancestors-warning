@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Repo hygiene when the agent stops",
+      "trigger": "Stop",
+      "description": "H2 (Step 09): when the agent stops, run scripts/check-repo.mjs (.kiro tracked and not ignored, licence, README disclaimer, no secrets, COOP/COEP headers).",
+      "enabled": true,
+      "action": {
+        "type": "command",
+        "command": "npm run check:repo"
+      }
+    }
+  ]
+}

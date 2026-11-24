@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Glossary check",
+      "trigger": "PostFileSave",
+      "description": "H5 (Step 09): after the agent saves src/data/archaic-terms.json, run the glossary validator.",
+      "matcher": "(^|[\\\\/])src[\\\\/]data[\\\\/]archaic-terms\\.json$",
+      "enabled": true,
+      "action": {
+        "type": "command",
+        "command": "npm run validate:glossary"
+      }
+    }
+  ]
+}

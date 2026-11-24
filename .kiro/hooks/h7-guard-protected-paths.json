@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Guard protected paths",
+      "trigger": "PreToolUse",
+      "description": "H7 (Step 09): before any tool that writes, creates, moves or deletes files, block writes to .claude/, .vercel/, kickoff/acceptance/ and kiroween-private (exit 2).",
+      "matcher": "^(fs_write|str_replace|smart_relocate|semantic_rename|createHook|execute_pwsh|control_pwsh_process|execute_bash|control_bash_process)$",
+      "enabled": true,
+      "action": {
+        "type": "command",
+        "command": "node scripts/hooks/guard-paths.mjs"
+      }
+    }
+  ]
+}

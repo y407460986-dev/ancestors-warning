@@ -1,0 +1,18 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Banned-phrase tests for copy",
+      "trigger": "PostFileSave",
+      "description": "H4 (Step 09): after the agent saves a .ts copy file in src/content/ (not a test), run the banned-phrase copy tests.",
+      "matcher": "(^|[\\\\/])src[\\\\/]content[\\\\/]([^\\\\/]+[\\\\/])*[^\\\\/.]+\\.ts$",
+      "enabled": true,
+      "timeout": 120,
+      "action": {
+        "type": "command",
+        "command": "npm run check:copy",
+        "timeout": 120
+      }
+    }
+  ]
+}

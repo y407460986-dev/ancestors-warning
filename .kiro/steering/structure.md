@@ -7,6 +7,7 @@ inclusion: always
 ```
 /                      repo root (Kiroween requires /.kiro here — never gitignore it)
 ├─ .kiro/              steering, specs, hooks, settings (mcp.json)
+│  └─ hooks/           agent hooks H1–H7 (one JSON file each, shown in the Agent Hooks panel)
 ├─ kickoff/            project brief and eval label template (planning docs)
 ├─ src/
 │  ├─ core/            pure TypeScript, no React or browser-API imports
@@ -27,6 +28,11 @@ inclusion: always
 ├─ vercel.json         static hosting config incl. COOP/COEP headers
 ├─ eval/               labelled certificates (public domain), eval scripts, results
 ├─ demo/               fictional family data + synthetic certificate templates (watermarked FICTIONAL)
+├─ scripts/            plain Node scripts (ESM, no dependencies)
+│  ├─ check-repo.mjs   repo hygiene check: `npm run check:repo` (hook H2)
+│  ├─ run-vitest.mjs   starts Vitest from the folder's real path: `npm test`, `npm run check:copy` (hooks H1, H4)
+│  └─ hooks/
+│     └─ guard-paths.mjs   blocks agent writes to protected paths (hook H7)
 └─ tests/              cross-module tests if needed (unit tests sit next to code as *.test.ts)
 ```
 

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Rule citation review",
+      "trigger": "PostFileSave",
+      "description": "H6 (Step 09): after the agent saves a rule file src/core/rules/r<digit>-*.ts (not a test), ask the agent to check thresholds against the citation.",
+      "matcher": "(^|[\\\\/])src[\\\\/]core[\\\\/]rules[\\\\/]r[0-9]-[^\\\\/.]*\\.ts$",
+      "enabled": true,
+      "action": {
+        "type": "agent",
+        "prompt": "A guideline rule in src/core/rules/ changed. Check that the rule still matches its source: every threshold in the code (ages, degrees, counts, scores) must equal the numbers in the comment at the top of the file and in its citation section; the citation must keep its title, organization, year, URL and section; and the question must still start with \"Ask your doctor\". Never change a threshold unless the user asked for it and named the source. Report each mismatch you find, or reply with exactly one line: Rule review: no problems found."
+      }
+    }
+  ]
+}
