@@ -7,20 +7,20 @@ import { layoutTree, registerGenerations } from '../core/tree';
 import { familyRecordCopy as copy } from '../content/family-record';
 import { familyTreeCopy as treeCopy } from '../content/family-tree';
 import { isFictionalFamily } from '../demo/fictional-family';
+import { illnessDetails } from './IllnessSummary';
 import { hasMe, kinshipLabelFor, yearsText } from './family-view';
 import { primaryButton, secondaryButton } from './ui-classes';
 
 interface FamilyRecordPageProps {
   record: FamilyRecord;
   onBack: () => void;
+  /** Step 12 C: the way back names its place ("Back to Family tree", "Back to Questions for your doctor"). */
+  backLabel?: string;
 }
 
+/** Step 12 C: an illness reads the same here as on the cards and in the tree's details. */
 function conditionLine(condition: Condition): string {
-  const parts = [condition.originalText];
-  if (condition.modernTerm !== undefined) parts.push(copy.conditions.modern(condition.modernTerm));
-  if (condition.ageAtDiagnosis !== undefined) parts.push(treeCopy.details.ageStarted(condition.ageAtDiagnosis));
-  if (condition.ageAtDeath !== undefined) parts.push(treeCopy.details.ageAtDeath(condition.ageAtDeath));
-  return parts.join(' · ');
+  return [condition.originalText, ...illnessDetails(condition)].join(' · ');
 }
 
 function RegisterEntry({ family, person }: { family: Family; person: Person }) {
@@ -43,7 +43,7 @@ function RegisterQuestion({ family, finding }: { family: Family; finding: Findin
   const { citation } = finding;
   return (
     <li className="register-question">
-      <p className="font-display text-lg leading-snug">{finding.question}</p>
+      <p className="text-lg leading-snug font-semibold">{finding.question}</p>
       <p className="mt-2 text-sm font-semibold">{copy.questions.becauseOf}</p>
       <ul className="list-disc pl-6 text-sm">
         {finding.relatives.map((relative) => {
@@ -76,7 +76,7 @@ function RegisterQuestion({ family, finding }: { family: Family; finding: Findin
 }
 
 /** U4: the printable Family Record Page, styled like a 19th-century family register. */
-export function FamilyRecordPage({ record, onBack }: FamilyRecordPageProps) {
+export function FamilyRecordPage({ record, onBack, backLabel = treeCopy.record.back }: FamilyRecordPageProps) {
   const family = record.family;
   const title = useRef<HTMLHeadingElement>(null);
   const generations = useMemo(() => registerGenerations(family, layoutTree(family)), [family]);
@@ -93,7 +93,7 @@ export function FamilyRecordPage({ record, onBack }: FamilyRecordPageProps) {
     <article aria-labelledby="record-title" className="mx-auto mt-8 max-w-4xl text-left">
       <div className="flex flex-wrap justify-between gap-3 print:hidden">
         <button type="button" className={secondaryButton} onClick={onBack}>
-          {treeCopy.record.back}
+          {backLabel}
         </button>
         <button type="button" className={primaryButton} onClick={() => window.print()}>
           {treeCopy.record.print}
@@ -104,7 +104,7 @@ export function FamilyRecordPage({ record, onBack }: FamilyRecordPageProps) {
         <div className="register-inner">
           {isFictionalFamily(record) && (
             <div className="register-fictional mx-auto mb-6 max-w-xl text-center">
-              <p className="font-display text-sm font-bold tracking-[0.3em]">{treeCopy.example.mark}</p>
+              <p className="text-sm font-bold tracking-[0.3em]">{treeCopy.example.mark}</p>
               <p className="mt-1 text-sm">{treeCopy.fictionalBanner}</p>
             </div>
           )}
@@ -148,7 +148,7 @@ export function FamilyRecordPage({ record, onBack }: FamilyRecordPageProps) {
             )}
             {notRisk.length > 0 && (
               <section aria-labelledby="register-not-risk" className="mt-8">
-                <h4 id="register-not-risk" className="register-heading font-display text-xl">
+                <h4 id="register-not-risk" className="register-heading text-xl font-semibold">
                   {copy.questions.notRiskHeading}
                 </h4>
                 <ul className="mt-3 space-y-6">

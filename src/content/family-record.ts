@@ -59,7 +59,7 @@ function listOf(names: unknown): string {
 }
 
 const GRAPH_ERRORS: Readonly<Record<GraphErrorCode, string>> = {
-  'unknown-person': 'One of the people in this change is no longer in your family record. Please close this form and try again.',
+  'unknown-person': 'That person is no longer in your family record. Please close this form and try again.',
   'duplicate-id': 'This was already recorded. Please close this form and try again.',
   'self-link': 'A person cannot be their own parent.',
   'duplicate-link': 'These two people are already linked as parent and child.',
@@ -68,8 +68,17 @@ const GRAPH_ERRORS: Readonly<Record<GraphErrorCode, string>> = {
   cycle: 'This would make someone their own ancestor. Please check who is the parent and who is the child.',
   'parent-not-older': 'A parent must be born before their child. Please check the birth years.',
   'invalid-json': 'This is not a family record file.',
-  'invalid-schema': 'Some details are missing or not in the expected form. Please check them and try again.',
+  'invalid-schema': 'Some details are missing. Please check them and try again.',
 };
+
+const RELATION_WORD_LABELS = {
+  mother: 'Mother',
+  father: 'Father',
+  sister: 'Sister',
+  brother: 'Brother',
+  daughter: 'Daughter',
+  son: 'Son',
+} as const;
 
 const CATEGORY_LABELS: Readonly<Record<ConditionCategory, string>> = {
   'colorectal-cancer': 'Bowel cancer (colon or rectum)',
@@ -121,15 +130,20 @@ export const familyRecordCopy = {
     saved: 'Saved in this browser',
     saveFailed: 'Could not save in this browser. Your latest change may be lost when you close this page.',
     unavailable:
-      'This browser would not open its storage, so your family record cannot be saved here. It may be in a private ' +
-      'window, or storage may be turned off. You can still look around, and export your record before you leave.',
+      'This browser cannot save here (for example, in a private window). You can still use this page, then save a ' +
+      'backup file before you close it.',
+    undo: 'Undo',
+    redo: 'Redo',
+    // W asks for "Your family record is safe."; the banned-phrase rule forbids "safe" (design.md, contract issue 2).
+    viewFailed: 'This page could not be opened. Your family record has not changed.',
+    reload: 'Reload',
   },
 
   broken: {
     heading: 'Your saved family record could not be read',
     text:
-      'The family record saved in this browser is damaged or was made by a different version of this page. Nothing ' +
-      'has been deleted. You can download it as it is, then start over with an empty record.',
+      'The family record saved in this browser could not be opened. Nothing has been deleted. Download a copy first, ' +
+      'then start over with an empty record.',
     download: 'Download the damaged record',
     startOver: 'Start over',
     startOverTitle: 'Start over with an empty family record?',
@@ -142,6 +156,7 @@ export const familyRecordCopy = {
     cancel: 'Cancel',
     optional: 'optional',
     close: 'Close',
+    keep: 'Keep',
   },
 
   sexOptions: { female: 'Female', male: 'Male', unknown: 'Not known' } satisfies Record<Sex, string>,
@@ -155,15 +170,18 @@ export const familyRecordCopy = {
     birthplace: 'Place of birth',
     yearHint: 'A year such as 1923.',
     nameRequired: 'Please write a name.',
-    yearInvalid: 'Please write the year as a number, such as 1923.',
-    ageInvalid: 'Please write the age as a number of years, such as 52.',
+    yearInvalid: 'Please write the year in numbers, such as 1923.',
+    ageInvalid: 'Please write the age in numbers, such as 52.',
+    life: 'Are they living?',
+    living: 'Living',
+    died: 'Has died',
+    lifeRequired: 'Please choose: living, or has died.',
   },
 
   start: {
     heading: 'Start with yourself',
-    intro:
-      'Your family record is built around you: every relative is shown by how they are related to you. Start by ' +
-      'writing your own name. Only the name is needed.',
+    intro: 'Everything here is arranged around you. Start with your name. The rest is optional.',
+    openBackup: 'Open a saved backup',
     submit: 'Start my family record',
     started: (name: unknown = ''): string =>
       `Welcome, ${nameOr(name, 'friend')}. Your family record has started. Now add your relatives.`,
@@ -172,14 +190,15 @@ export const familyRecordCopy = {
   add: {
     heading: 'Add a relative',
     intro: 'Choose how the new person is related to someone already in your family.',
-    relation: 'The new person is the',
+    relation: 'Who are they?',
+    words: RELATION_WORD_LABELS,
     of: 'of',
     relations: RELATIONS,
     relationOf: (relation: unknown = '', name: unknown = ''): string =>
       `${text(relation)} of ${nameOr(name, 'this person')}`,
     siblingNote:
-      'When the shared parents are not recorded yet, “Unknown father” and “Unknown mother” are added so that the ' +
-      'brothers and sisters stay linked. You can fill them in later.',
+      'If their parents are not recorded yet, “Unknown father” and “Unknown mother” are added so the brothers and ' +
+      'sisters stay together. You can fill in their names later.',
     submit: 'Add to my family',
     added: (name: unknown = ''): string => `${nameOr(name, 'The new person')} was added to your family record.`,
   },
@@ -193,7 +212,7 @@ export const familyRecordCopy = {
     living: 'living',
     born: (year: unknown = ''): string => `born ${text(year)}`,
     died: (year: unknown = ''): string => `died ${text(year)}`,
-    deceased: 'died',
+    deceased: 'has died',
     yearsUnknown: 'years not recorded',
     placeholderNote: 'Not recorded yet. Edit their details when you know who they are.',
     edit: 'Edit details',
@@ -213,6 +232,15 @@ export const familyRecordCopy = {
     deleteCancel: 'Keep',
     deleted: (name: unknown = ''): string => `${nameOr(name, 'The person')} was deleted.`,
     saved: (name: unknown = ''): string => `The details of ${nameOr(name, 'this person')} were saved.`,
+    readCertificate: 'Read a certificate',
+    connect: 'Connect to the family',
+    connectHeading: (name: unknown = ''): string => `How is ${nameOr(name, 'this person')} related?`,
+    deletedLinks: (name: unknown = '', list: unknown = []): string => {
+      const names = typeof list === 'string' ? list : listOf(list);
+      return names === ''
+        ? `${nameOr(name, 'The person')} was deleted.`
+        : `${nameOr(name, 'The person')} was deleted, with the links to ${names}.`;
+    },
   },
 
   conditions: {
@@ -230,15 +258,15 @@ export const familyRecordCopy = {
     removeText: 'It will be removed from this person’s record.',
     fromCertificate: 'From a certificate',
     modern: (term: unknown = ''): string => `today: ${text(term)}`,
-    textLabel: 'What was written or remembered',
-    textHint: 'In the words of the record or of the family, for example “dropsy” or “sugar diabetes”.',
+    textLabel: 'Illness or cause of death',
+    textHint: 'Use the words of the record or of the family, such as “dropsy” or “sugar diabetes”.',
     textRequired: 'Please write what was written or remembered.',
     category: 'What kind of illness',
     notSure: 'Not sure',
     categories: CATEGORY_LABELS,
     ageAtDiagnosis: 'Age when it started',
     ageAtDeath: 'Age at death',
-    certainty: 'How sure',
+    certainty: 'How do you know?',
     certaintyOptions: {
       confirmed: 'On a record (certificate or doctor’s letter)',
       probable: 'A doctor told the family',
@@ -273,12 +301,13 @@ export const familyRecordCopy = {
 
   data: {
     heading: 'Your data',
-    export: 'Export my family record',
-    exportNote: 'Downloads one file that you can keep, or import again in another browser.',
+    export: 'Save a backup file',
+    exportNote: 'Saves one file to your device. You can open it again on this or another computer.',
+    savedFile: 'Saved',
     exported: (fileName: unknown = ''): string => `Downloaded ${nameOr(fileName, 'your family record')}.`,
     fileName: (date: unknown = ''): string => `family-record-${text(date)}.json`,
-    import: 'Import a family record',
-    importInvalid: 'This file is not a family record that this page can read. Nothing was changed.',
+    import: 'Open a saved backup',
+    importInvalid: 'This file is not a backup that this page can read. Nothing was changed.',
     importTitle: 'Replace your family record?',
     importText: (count: unknown = 0): string => {
       const n = typeof count === 'number' && Number.isFinite(count) ? count : 0;
@@ -300,9 +329,9 @@ export const familyRecordCopy = {
     addButton: 'Add to my family',
     heading: 'Add this certificate to your family',
     intro:
-      'Check who this certificate is about, and how they fit into your family. Only the answers you confirmed are ' +
+      'Check who this certificate is about, and how they fit into your family. Only the details you checked are ' +
       'used. The image itself is not kept.',
-    whoDied: 'Who died',
+    whoDied: 'Who is this certificate for?',
     newPerson: 'Add as a new person',
     existingPerson: 'Already in my family',
     dontAdd: 'Don’t add',
@@ -311,17 +340,23 @@ export const familyRecordCopy = {
     relationQuestion: 'How are they related to your family?',
     relation: 'They are the',
     of: 'of',
-    notConnectedOption: 'Not connected yet',
+    notConnectedOption: 'Not sure yet',
+    chooseWord: 'Choose how they are related',
+    yourName: 'First, your name. The family is arranged around you.',
+    continue: 'Continue',
+    addFather: 'Add the father',
+    addMother: 'Add the mother',
+    backToAnswers: 'Back to the details',
     parentsHeading: 'Father and mother',
     father: 'Father',
     mother: 'Mother',
-    notOnCertificate: 'Not read on the certificate.',
+    notOnCertificate: 'Not found on this certificate.',
     causesHeading: 'Causes of death',
-    noCauses: 'No cause of death was read. You can add one later on “My family”.',
+    noCauses: 'No cause of death was found. You can add one later on “My family”.',
     include: (original: unknown = ''): string => `Add “${text(original)}”`,
     fromField: { causeOfDeath: 'Cause of death', contributoryCause: 'Other causes (contributory)' },
     ageAtDeath: (age: unknown = ''): string => `Age at death: ${text(age)}`,
-    ageAtDeathUnknown: 'Age at death: not read',
+    ageAtDeathUnknown: 'Age at death: not found',
     save: 'Save to my family',
     cancel: 'Cancel',
     added: (name: unknown = ''): string => `${nameOr(name, 'The person')} was added to your family record.`,

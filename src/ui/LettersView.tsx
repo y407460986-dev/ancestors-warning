@@ -7,6 +7,8 @@ import { familyInsightsCopy as copy } from '../content/family-insights';
 import { familyRecordCopy as recordCopy } from '../content/family-record';
 import { isFictionalFamily } from '../demo/fictional-family';
 import { letterParts, letterPlainText } from './letter-text';
+import { AnswerButton } from './AnswerButton';
+import { Disclosure } from './motion';
 import type { LetterFinding, LetterParts } from './letter-text';
 import { alertClass, noticeClass, primaryButton, secondaryButton } from './ui-classes';
 
@@ -21,12 +23,14 @@ type PrintTarget = PersonId | 'all' | null;
 interface CopyResult {
   id: PersonId;
   ok: boolean;
+  /** Counts the copies, so a second copy fades its confirmation in again. */
+  count: number;
 }
 
 function FindingInLetter({ finding }: { finding: LetterFinding }) {
   return (
     <>
-      <p className="font-display text-lg leading-snug">{finding.question}</p>
+      <p className="text-lg leading-snug font-semibold">{finding.question}</p>
       <p className="mt-2 text-sm font-semibold">{recordCopy.questions.becauseOf}</p>
       <ul className="list-disc pl-6 text-sm">
         {finding.relatives.map((relative) => (
@@ -61,18 +65,18 @@ function Letter({
   className: string;
   copyResult: CopyResult | null;
   onPrint: () => void;
-  onCopy: () => void;
+  onCopy: () => Promise<boolean>;
 }) {
   const name = parts.recipientName;
   return (
     <article aria-label={copy.letters.letterLabel(name)} className={`letter-paper ${className}`}>
       {parts.fictional !== null && (
         <div className="register-fictional mx-auto mb-6 max-w-xl text-center">
-          <p className="font-display text-sm font-bold tracking-[0.3em]">{parts.fictional.mark}</p>
+          <p className="text-sm font-bold tracking-[0.3em]">{parts.fictional.mark}</p>
           <p className="mt-1 text-sm">{parts.fictional.sentence}</p>
         </div>
       )}
-      <p className="font-display text-xl">{parts.salutation}</p>
+      <p className="text-xl">{parts.salutation}</p>
       <p className="mt-4">{parts.opening}</p>
 
       <ol aria-label={copy.letters.questionsLabel} className="mt-6 list-decimal space-y-5 pl-6">
@@ -107,19 +111,15 @@ function Letter({
         <button type="button" className={secondaryButton} aria-label={copy.letters.printLabel(name)} onClick={onPrint}>
           {copy.letters.print}
         </button>
-        <button type="button" className={secondaryButton} aria-label={copy.letters.copyLabel(name)} onClick={onCopy}>
-          {copy.letters.copy}
-        </button>
+        {/* Step 12 B6: the button itself says "Copied" for two seconds; a failure expands in below (K). */}
+        <AnswerButton className={secondaryButton} ariaLabel={copy.letters.copyLabel(name)} label={copy.letters.copy} done={copy.letters.copied} onPress={onCopy} />
       </div>
       <div className="print:hidden">
-        <p role="status" aria-live="polite" className="mt-2 min-h-6 text-sm text-ink-soft">
-          {copyResult?.ok === true ? copy.letters.copied(name) : ''}
-        </p>
-        {copyResult?.ok === false && (
+        <Disclosure open={copyResult?.ok === false}>
           <p role="alert" className={`mt-2 ${alertClass}`}>
             {copy.letters.copyFailed}
           </p>
-        )}
+        </Disclosure>
       </div>
     </article>
   );
@@ -153,14 +153,16 @@ export function LettersView({ record, onBack }: LettersViewProps) {
     window.print();
   }
 
-  async function copyLetter(parts: LetterParts) {
+  async function copyLetter(parts: LetterParts): Promise<boolean> {
     try {
       if (typeof navigator.clipboard?.writeText !== 'function') throw new Error('The clipboard is not available.');
       await navigator.clipboard.writeText(letterPlainText(parts));
-      setCopyResult({ id: parts.recipientId, ok: true });
+      setCopyResult((current) => ({ id: parts.recipientId, ok: true, count: (current?.count ?? 0) + 1 }));
+      return true;
     } catch {
       // Nothing is logged: the letter holds health information.
-      setCopyResult({ id: parts.recipientId, ok: false });
+      setCopyResult((current) => ({ id: parts.recipientId, ok: false, count: (current?.count ?? 0) + 1 }));
+      return false;
     }
   }
 
@@ -173,7 +175,8 @@ export function LettersView({ record, onBack }: LettersViewProps) {
           <button type="button" className={secondaryButton} onClick={onBack}>
             {copy.letters.back}
           </button>
-          {letters.length > 0 && (
+          {/* H3: with one letter, its own print button is enough. */}
+          {letters.length > 1 && (
             <button type="button" className={primaryButton} onClick={() => print('all')}>
               {copy.letters.printAll}
             </button>
@@ -197,7 +200,7 @@ export function LettersView({ record, onBack }: LettersViewProps) {
             className={'mt-8 print:mt-0 ' + (hidden ? 'print:hidden ' : '') + (pageBreak ? 'letter-page-break' : '')}
             copyResult={copyResult?.id === parts.recipientId ? copyResult : null}
             onPrint={() => print(parts.recipientId)}
-            onCopy={() => void copyLetter(parts)}
+            onCopy={() => copyLetter(parts)}
           />
         );
       })}

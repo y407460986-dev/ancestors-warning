@@ -65,6 +65,20 @@ export function personOptions(family: Family, meId: PersonId | null): PersonOpti
   return peopleInOrder(family, meId).map(({ person, label }) => ({ id: person.id, label: `${person.name} (${label})` }));
 }
 
+/**
+ * Step 11: the people a change newly recorded as dead, in the order of `Object.keys(after.people)`: someone new who
+ * is neither living nor a placeholder, or a placeholder that now is a recorded person who died. The blackout reveals
+ * their faces.
+ */
+export function newlyRecordedDead(before: Family, after: Family): PersonId[] {
+  return Object.keys(after.people).filter((id) => {
+    const person = after.people[id];
+    if (person === undefined || person.living || person.placeholder === true) return false;
+    if (!Object.hasOwn(before.people, id)) return true;
+    return before.people[id]?.placeholder === true;
+  });
+}
+
 export function hasMe(family: Family): boolean {
   return family.meId !== null && Object.hasOwn(family.people, family.meId);
 }

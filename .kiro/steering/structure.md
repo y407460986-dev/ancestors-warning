@@ -22,7 +22,12 @@ inclusion: always
 │  ├─ demo/            the fictional example family (plain data, every person invented)
 │  ├─ ocr/             Web Worker wrapping PaddleOCR.js (model config, progress, crop re-read)
 │  ├─ ui/              React components and pages
+│  │  ├─ motion/       the motion language: tokens in numbers, pure helpers, Disclosure, ChangingText, CheckMark, Chevron, Fade, CrossFade, usePresence
+│  │  ├─ flow/         the pure flow of the app (Step 12): relation words, living or died from years, undo, view addresses, what is still to check, the ledger that holds the latest record
+│  │  └─ haunt/        the haunted house: pure face/cloth/paper maths, baking worker, the one WebGL renderer, the stage loop, Portrait, CoveredFace, PaperFace, LampSwitch
+│  ├─ motion.css       motion tokens and every transition/animation rule (imported by index.css)
 │  ├─ content/         all user-facing copy (so hooks can review it)
+│  │  └─ haunting.ts   the words of the haunted house (Step 11)
 │  └─ storage/         IndexedDB (Dexie) wrapper
 ├─ public/models/      PaddleOCR ONNX model archives (.tar), served as static files
 ├─ vercel.json         static hosting config incl. COOP/COEP headers

@@ -5,8 +5,9 @@ import type { TreeLayout, TreePosition } from '../core/tree';
 /**
  * Card size and spacing. All cards of a tree share one size so the connector lines meet them exactly (Step 07 D4);
  * `height` is the smallest card height, and Step 08 lets the whole tree's cards grow together (family-insights D3).
+ * Step 11: each card is a portrait (150 × 196) with its text beside it, straight on the dark wall.
  */
-export const CARD = { width: 192, height: 196, gapX: 24, gapY: 56, pad: 12 } as const;
+export const CARD = { width: 328, height: 214, gapX: 16, gapY: 56, pad: 12 } as const;
 
 export interface TreeBox {
   left: number;

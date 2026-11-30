@@ -45,13 +45,18 @@ describe('familyInsightsCopy: U6 strings', () => {
   it('has the nav label, headings and fixed sentences word for word', () => {
     expect(copy.nav).toBe('Ask your elders');
     expect(copy.elders.heading).toBe('Questions to ask your older relatives');
+    // Step 12 W.
     expect(copy.elders.intro).toBe(
-      'Older relatives often remember what no record says. These questions point to the gaps that matter most in your family record. Ask them while you can.',
+      'Older relatives often remember what no record says. These questions point to the gaps that matter most in your family record.',
     );
     expect(copy.elders.notePrefix).toBe('Note from our glossary:');
     expect(copy.elders.none).toBe(
-      'No gaps found in what is recorded so far. Add more relatives and more questions will appear here.',
+      'Nothing is missing in what is recorded so far. As you add relatives, questions to ask will appear here.',
     );
+    expect(copy.elders.writeAnswer).toBe('Write down the answer');
+    expect(copy.letters.copied).toBe('Copied');
+    expect(copy.letters.copyFailed).toBe('The letter could not be copied here. Please select its text and copy it yourself.');
+    expect(copy.letters.back).toBe('Back to Questions for your doctor');
     expect(copy.elders.print).toBe('Print these questions');
     expect(copy.letters.heading).toBe('Letters to your relatives');
     expect(copy.letters.open).toBe('Write to your relatives');
@@ -63,13 +68,13 @@ describe('familyInsightsCopy: U6 strings', () => {
     );
     expect(copy.timeline.heading).toBe('When to ask');
     expect(copy.timeline.now).toBe('At your next check-up');
-    expect(copy.groups.heading).toBe('Colour by illness');
+    expect(copy.groups.heading).toBe('Highlight by illness');
   });
 
   it('has the six why lines, one per question kind', () => {
     expect(copy.elders.why).toEqual({
       'missing-parents': 'A whole branch of the family is missing here. Illnesses on that side count too.',
-      'unknown-person': 'This person is only a placeholder in your family record.',
+      'unknown-person': 'This relative has no name or details in your family record yet.',
       'cause-unknown': 'Without a cause of death, this relative cannot count in your questions for the doctor.',
       'age-unknown': 'Some questions for your doctor depend on how young a relative was when an illness was found.',
       'unclear-term': 'This old term does not say exactly what the illness was.',

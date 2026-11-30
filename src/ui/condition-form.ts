@@ -1,5 +1,6 @@
 // The U6 rules for turning what the user typed and chose into a condition. Pure; no React.
-import type { Certainty, Condition } from '../core/graph';
+import { updatePerson } from '../core/graph';
+import type { Certainty, Condition, Family, PersonId, Result } from '../core/graph';
 import type { GlossaryEntry } from '../core/glossary';
 import type { ConditionDraft, NewCondition } from '../core/record';
 import { CONDITION_CATEGORIES } from '../core/rules';
@@ -78,6 +79,101 @@ export function conditionFormFrom(condition: Condition | null, drafts: readonly 
 /** The category to pre-select for these drafts: the glossary entry's, only for an exact or accepted fuzzy match. */
 export function preselectedCategory(drafts: readonly ConditionDraft[], chosenTerm: string | null): CategoryChoice {
   return entryFor(drafts, chosenTerm)?.category ?? '';
+}
+
+/**
+ * The fields of a recorded illness a form can hand over; a key set to `undefined` clears an optional field.
+ * `meaningFrom` (Step 12b, GPT review round 2): the text or the chosen term changed but the category did not, so the
+ * modern term and heritability are worked out again from this glossary entry against the latest category.
+ */
+export type ConditionChanges = Partial<NewCondition> & { meaningFrom?: GlossaryEntry | null };
+
+/**
+ * Step 12b R1: only the fields of one illness that the person changed in the form, compared with what it `opened`
+ * with, taken from the validated `read` condition. A changed category hands over the meaning as one group (category,
+ * modern term, heritability), because the modern term and heritability are kept only while the glossary entry's
+ * category is chosen. A changed text or chosen term alone keeps the latest category (it may have changed meanwhile,
+ * e.g. by Undo) and works the modern term and heritability out again against it (`meaningFrom`, from `entry`).
+ */
+export function conditionChanges(
+  opened: ConditionFormState,
+  now: ConditionFormState,
+  read: NewCondition,
+  entry?: GlossaryEntry,
+): ConditionChanges {
+  const changes: ConditionChanges = {};
+  const textChanged = now.text.trim() !== opened.text.trim();
+  if (textChanged) changes.originalText = read.originalText;
+  if (now.category !== opened.category) {
+    changes.category = read.category;
+    changes.modernTerm = read.modernTerm;
+    changes.heritability = read.heritability;
+  } else if (textChanged || now.chosenTerm !== opened.chosenTerm) {
+    changes.meaningFrom = entry ?? null;
+  }
+  if (now.ageAtDiagnosis.trim() !== opened.ageAtDiagnosis.trim()) changes.ageAtDiagnosis = read.ageAtDiagnosis;
+  if (now.ageAtDeath.trim() !== opened.ageAtDeath.trim()) changes.ageAtDeath = read.ageAtDeath;
+  if (now.certainty !== opened.certainty) changes.certainty = read.certainty;
+  return changes;
+}
+
+/**
+ * The latest illness with the changes applied; `undefined` removes a key. The id and the source stay. With
+ * `meaningFrom`, the latest category stays and the modern term and heritability follow it (U6, `withCategoryChoice`).
+ */
+export function patchCondition(latest: Condition, changes: ConditionChanges): Condition {
+  const next: Record<string, unknown> = { ...latest };
+  for (const [key, value] of Object.entries(changes)) {
+    if (key === 'id' || key === 'sourceId' || key === 'meaningFrom') continue;
+    if (value === undefined) delete next[key];
+    else next[key] = value;
+  }
+  if (Object.hasOwn(changes, 'meaningFrom') && !Object.hasOwn(changes, 'category')) {
+    const category: CategoryChoice = isCategory(latest.category) ? latest.category : '';
+    const meaning = withCategoryChoice({ originalText: String(next.originalText ?? ''), certainty: latest.certainty }, changes.meaningFrom ?? undefined, category);
+    for (const key of ['modernTerm', 'heritability'] as const) {
+      if (meaning[key] === undefined) delete next[key];
+      else next[key] = meaning[key];
+    }
+  }
+  return next as unknown as Condition;
+}
+
+/**
+ * The change that saves one illness of a person, run on the latest family (G1). A new illness (`changes === null`)
+ * is added whole. A recorded one is patched with only the fields the person changed (R1) and keeps its source. A
+ * person or an illness that is no longer there is refused; an illness is never added again by its edit form
+ * (design.md, contract issue 27).
+ */
+export function conditionChange(
+  personId: PersonId,
+  conditionId: string,
+  condition: NewCondition,
+  changes: ConditionChanges | null,
+): (family: Family) => Result<Family> {
+  return (family) => {
+    const person = Object.hasOwn(family.people, personId) ? family.people[personId] : undefined;
+    if (person === undefined) return updatePerson(family, personId, {}); // unknown-person
+    if (changes === null) return updatePerson(family, personId, { conditions: [...person.conditions, { ...condition, id: conditionId }] });
+    if (!person.conditions.some((c) => c.id === conditionId)) {
+      return { ok: false, error: { code: 'unknown-person', message: `No illness with id ${JSON.stringify(conditionId)} for this person.` } };
+    }
+    return updatePerson(family, personId, {
+      conditions: person.conditions.map((c) => (c.id === conditionId ? patchCondition(c, changes) : c)),
+    });
+  };
+}
+
+/** Step 12b R8: whether any field of the illness form differs from what it opened with (unsaved work, N3). */
+export function conditionFormChanged(opened: ConditionFormState, now: ConditionFormState): boolean {
+  return (
+    now.text.trim() !== opened.text.trim() ||
+    now.category !== opened.category ||
+    now.chosenTerm !== opened.chosenTerm ||
+    now.ageAtDiagnosis.trim() !== opened.ageAtDiagnosis.trim() ||
+    now.ageAtDeath.trim() !== opened.ageAtDeath.trim() ||
+    now.certainty !== opened.certainty
+  );
 }
 
 export type ConditionFormResult = { ok: true; condition: NewCondition } | { ok: false; errors: ConditionFormErrors };

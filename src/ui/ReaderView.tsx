@@ -1,21 +1,35 @@
+import type { GraphError } from '../core/graph';
 import type { FamilyRecord } from '../core/record';
 import { AddToFamily } from './AddToFamily';
 import { CertificateReader } from './CertificateReader';
+import type { ReaderActivity } from './CertificateReader';
+import type { RecordChange } from './changes';
+
+export type { ReaderActivity } from './CertificateReader';
 
 interface ReaderViewProps {
   record: FamilyRecord;
-  onSaved: (record: FamilyRecord, name: string) => void;
-  onGoToFamily: () => void;
+  /** False while the stored record is loading or could not be read: nothing may be saved over it. */
+  canSave: boolean;
+  /** G1: the certificate is applied to the latest record; `done` runs inside the app's view transition. */
+  onSave: (change: RecordChange, name: string, done: () => void) => GraphError | null;
+  /** D4: records "me" without leaving the reader. */
+  onStartMe: (name: string) => GraphError | null;
+  /** N2: what the nav shows about this reader. */
+  onActivity: (activity: ReaderActivity) => void;
 }
 
 /**
  * "Read a certificate", loaded on demand (React.lazy in App.tsx) so the reader and the certificate review stay out of
- * the main bundle. It renders exactly what App.tsx rendered before Step 07.
+ * the main bundle.
  */
-export default function ReaderView({ record, onSaved, onGoToFamily }: ReaderViewProps) {
+export default function ReaderView({ record, canSave, onSave, onStartMe, onActivity }: ReaderViewProps) {
   return (
     <CertificateReader
-      renderActions={(read) => <AddToFamily read={read} record={record} onSaved={onSaved} onGoToFamily={onGoToFamily} />}
+      onActivity={onActivity}
+      renderActions={(read, flow) => (
+        <AddToFamily read={read} record={record} canSave={canSave} flow={flow} onSave={onSave} onStartMe={onStartMe} />
+      )}
     />
   );
 }

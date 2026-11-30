@@ -15,14 +15,14 @@ function percent(loaded: number, total: number): number {
 export const certificateReaderCopy = {
   heading: 'Read an old death certificate',
   intro:
-    'Choose a photo or scan of a death certificate. This page reads the handwriting and suggests where each answer ' +
-    'is written. You check every answer before anything is kept.',
+    'Choose a photo or scan of a death certificate. This page reads it on your device, and you check every detail ' +
+    'before anything is kept.',
   privacy: 'Your certificate is read on this device. It is never uploaded.',
 
   picker: {
     chooseFile: 'Choose a photo or scan',
-    fileTypes: 'JPEG, PNG or WebP image',
-    dropHint: 'or drop an image here',
+    fileTypes: 'Phone photos or scans (JPEG, PNG, WebP)',
+    dropHint: 'or drop one here',
     dropActive: 'Drop the image to read it',
     chooseAnother: 'Read another certificate',
     wrongType: 'This page can read JPEG, PNG or WebP images. Please choose another file.',
@@ -32,6 +32,8 @@ export const certificateReaderCopy = {
     sampleSource: 'Where it comes from',
     sampleLicence: (licence: string = ''): string => `Licence: ${licence}`,
     samplesUnavailable: 'The sample certificates could not be loaded. You can still choose your own image.',
+    trySample: 'Try a sample',
+    backToLast: 'Back to the last certificate',
   },
 
   progress: {
@@ -43,13 +45,15 @@ export const certificateReaderCopy = {
     reading: 'Reading the certificate… This takes about half a minute.',
     rereading: 'Reading your box…',
     slowNote: 'A large scan can take a minute. Everything happens on this device.',
+    goOn: 'You can use the other pages while this finishes.',
+    cancel: 'Cancel',
+    ready: 'The certificate is ready to check.',
   },
 
   errors: {
     'download-failed': 'The reading tools could not be downloaded. Check your internet connection and try again.',
-    'file-check-failed':
-      'A reading-tool file did not match its expected fingerprint, so it was not used. Please try again. ' +
-      'If this keeps happening, this site needs an update.',
+    // W asks for "did not arrive safely"; the banned-phrase rule forbids "safe" (design.md, contract issue 1).
+    'file-check-failed': 'A reading tool did not arrive intact, so it was not used. Please try again.',
     'start-failed':
       'The reader could not start in this browser. Please try again, or use an up-to-date version of Chrome, Edge, ' +
       'Firefox or Safari.',
@@ -62,25 +66,25 @@ export const certificateReaderCopy = {
     heading: 'The certificate',
     alt: (name: string = ''): string =>
       name === ''
-        ? 'The death certificate you chose, with a box around each answer that was found'
-        : `The death certificate you chose (${name}), with a box around each answer that was found`,
-    legend:
-      'Solid boxes: answers that were found. Dashed boxes: answers to check, and words that were hard to read.',
-    drawing: (title: string = ''): string =>
-      `Drag across the image around the answer for “${title}”. Press Esc to cancel.`,
+        ? 'The death certificate you chose, with a box around each detail that was found'
+        : `The death certificate you chose (${name}), with a box around each detail that was found`,
+    legend: 'Solid boxes: read clearly. Dashed boxes: please check.',
+    drawing: (title: string = ''): string => `Drag across the image around “${title}”.`,
   },
 
   fields: {
     heading: 'What the certificate says',
     intro:
-      'Check each answer against the image. To fix one, type it, or draw a box around it on the image to read ' +
+      'Check each detail against the image. To fix one, type it, or draw a box around it on the image to read ' +
       'that part again.',
     needsCheckCount: (count: number = 0): string =>
       count === 0
-        ? 'Every answer was read clearly. Please still compare them with the image.'
+        ? 'Every detail was read clearly. Please still compare them with the image.'
         : count === 1
-          ? '1 answer needs checking.'
-          : `${count} answers need checking.`,
+          ? '1 detail needs checking.'
+          : `${count} details need checking.`,
+    looksRight: 'Looks right',
+    looksRightLabel: (title: string = ''): string => `Looks right: ${title}`,
     titles: {
       fullName: 'Full name',
       sex: 'Sex',
@@ -106,13 +110,14 @@ export const certificateReaderCopy = {
       'user-box': 'Re-read from your box',
       typed: 'Typed by you',
     },
-    notFound: 'Nothing was found for this answer. Type it, or draw a box around it on the image.',
+    notFound: 'Nothing was found here. Type it, or draw a box around it on the image.',
     drawBox: 'Draw a box to re-read',
     cancelDrawing: 'Cancel drawing',
     /** Accessible names of the draw button: the visible text plus the field it belongs to (U11). */
     drawBoxLabel: (title: string = ''): string => `Draw a box to re-read: ${title}`,
     cancelDrawingLabel: (title: string = ''): string => `Cancel drawing: ${title}`,
-    rereadFailed: 'That box could not be read. Try a slightly bigger box, or type the answer.',
+    // Step 12b Q4: details, never answers (C).
+    rereadFailed: 'That box could not be read. Try a slightly bigger box, or type what it says.',
   },
 
   glossary: {

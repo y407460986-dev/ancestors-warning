@@ -1,4 +1,4 @@
-// U2: where the tree's cards and connector lines go.
+// U2: where the tree's cards and connector lines go (Step 11: cards are 328 wide, 214 high at least, 16 apart).
 import { describe, expect, it } from 'vitest';
 import type { TreeLayout } from '../core/tree';
 import { CARD, treeGeometry } from './tree-geometry';
@@ -12,16 +12,16 @@ describe('treeGeometry', () => {
       others: [],
     };
     const g = treeGeometry(layout);
-    expect(CARD).toEqual({ width: 192, height: 196, gapX: 24, gapY: 56, pad: 12 });
-    expect(g.width).toBe(432);
-    expect(g.height).toBe(472);
-    expect(g.boxes.get('a')).toEqual({ left: 12, top: 12, centerX: 108, bottom: 208 });
-    expect(g.boxes.get('b')).toEqual({ left: 228, top: 12, centerX: 324, bottom: 208 });
-    expect(g.boxes.get('c')).toEqual({ left: 120, top: 264, centerX: 216, bottom: 460 });
+    expect(CARD).toEqual({ width: 328, height: 214, gapX: 16, gapY: 56, pad: 12 });
+    expect(g.width).toBe(12 + 328 + 16 + 328 + 12);
+    expect(g.height).toBe(12 + 214 + 56 + 214 + 12);
+    expect(g.boxes.get('a')).toEqual({ left: 12, top: 12, centerX: 176, bottom: 226 });
+    expect(g.boxes.get('b')).toEqual({ left: 356, top: 12, centerX: 520, bottom: 226 });
+    expect(g.boxes.get('c')).toEqual({ left: 184, top: 282, centerX: 348, bottom: 496 });
     expect(g.segments).toEqual([
-      { x1: 204, y1: 110, x2: 228, y2: 110 }, // between the parents
-      { x1: 216, y1: 110, x2: 216, y2: 236 }, // from their middle down to the bar
-      { x1: 216, y1: 236, x2: 216, y2: 264 }, // from the bar to the child (the bar has no width here)
+      { x1: 340, y1: 119, x2: 356, y2: 119 }, // between the parents
+      { x1: 348, y1: 119, x2: 348, y2: 254 }, // from their middle down to the bar
+      { x1: 348, y1: 254, x2: 348, y2: 282 }, // from the bar to the child (the bar has no width here)
     ]);
   });
 
@@ -33,10 +33,10 @@ describe('treeGeometry', () => {
       others: [],
     };
     expect(treeGeometry(layout).segments).toEqual([
-      { x1: 216, y1: 208, x2: 216, y2: 236 },
-      { x1: 108, y1: 236, x2: 324, y2: 236 },
-      { x1: 108, y1: 236, x2: 108, y2: 264 },
-      { x1: 324, y1: 236, x2: 324, y2: 264 },
+      { x1: 348, y1: 226, x2: 348, y2: 254 },
+      { x1: 176, y1: 254, x2: 520, y2: 254 },
+      { x1: 176, y1: 254, x2: 176, y2: 282 },
+      { x1: 520, y1: 254, x2: 520, y2: 282 },
     ]);
   });
 
@@ -48,8 +48,8 @@ describe('treeGeometry', () => {
       others: [],
     };
     expect(treeGeometry(layout).segments).toEqual([
-      { x1: 108, y1: 208, x2: 108, y2: 516 },
-      { x1: 108, y1: 460, x2: 108, y2: 516 },
+      { x1: 176, y1: 226, x2: 176, y2: 552 },
+      { x1: 176, y1: 496, x2: 176, y2: 552 },
     ]);
   });
 
@@ -62,12 +62,12 @@ describe('treeGeometry', () => {
     };
     const g = treeGeometry(layout, 260);
     expect(g.height).toBe(12 + 260 + 56 + 260 + 12);
-    expect(g.boxes.get('a')).toEqual({ left: 12, top: 12, centerX: 108, bottom: 272 });
-    expect(g.boxes.get('c')).toEqual({ left: 120, top: 328, centerX: 216, bottom: 588 });
+    expect(g.boxes.get('a')).toEqual({ left: 12, top: 12, centerX: 176, bottom: 272 });
+    expect(g.boxes.get('c')).toEqual({ left: 184, top: 328, centerX: 348, bottom: 588 });
     expect(g.segments).toEqual([
-      { x1: 204, y1: 142, x2: 228, y2: 142 }, // between the parents, at half the card height
-      { x1: 216, y1: 142, x2: 216, y2: 300 },
-      { x1: 216, y1: 300, x2: 216, y2: 328 }, // ends on the child's top edge
+      { x1: 340, y1: 142, x2: 356, y2: 142 }, // between the parents, at half the card height
+      { x1: 348, y1: 142, x2: 348, y2: 300 },
+      { x1: 348, y1: 300, x2: 348, y2: 328 }, // ends on the child's top edge
     ]);
     expect(treeGeometry(layout, Number.NaN)).toEqual(treeGeometry(layout));
   });

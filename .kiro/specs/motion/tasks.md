@@ -1,0 +1,55 @@
+# Implementation Plan
+The motion tokens and rules live in `src/motion.css` (imported by `src/index.css`); helpers and React pieces in `src/ui/motion/`. Screens use them through class names, `Disclosure`, `ChangingText`, `CheckMark` and `runViewTransition`. No new dependencies, no copy changes. Only the K6 paths change, and nothing is committed.
+- [x] 1. Build the motion module (R, C)
+  - [x] 1.1 Write `tokens.ts` (`MOTION`, `EASE`, `DISTANCE`, `SCALE`) and `helpers.ts` (`prefersReducedMotion`, `scrollBehavior`, `numberDirection`, `nextPresence`, `runViewTransition`, `createPrefetcher`, `freshPeople`, plus `transitionName`, `afterViewTransition`, `flashElement`, `toFreshMap`)
+    - _Requirements: 2.1–2.9_
+  - [x] 1.2 Write `usePresence`, `Disclosure`, `ChangingText` and `CheckMark`; re-export everything from `index.ts`
+    - _Requirements: 3.1–3.4_
+  - [x] 1.3 Write unit tests (`helpers.test.ts`) and markup tests (`components.test.ts`)
+    - _Requirements: 2.1–2.9, 3.2–3.4, 11.1_
+  - [x] 1.4 Write property tests in `helpers.property.test.ts`
+    - **Property 1: Number direction is consistent**
+    - **Property 2: Presence never skips its exit**
+    - **Property 3: View transitions run each update once and leave no mark**
+    - **Property 4: A prefetcher loads once per success and retries after a failure**
+    - **Property 5: Fresh people are exactly the new and changed ones**
+    - **Property 6: Transition names are valid and distinct**
+    - **Validates: Requirements 2.4–2.9, 3.1, 5.4, 9.1**
+- [x] 2. Write the motion CSS (M, S)
+  - [x] 2.1 Create `src/motion.css` with the twenty tokens and the reduced-motion tokens; import it from `src/index.css`; remove `.fade-in-photo`, its keyframes and the `0.01ms` rule
+    - _Requirements: 1.1, 1.2, 1.8_
+  - [x] 2.2 Write the rules for A–O: press and hover, selected colours, `.motion-appear`/`.motion-fade`/`.motion-swap`, `.disclosure`, `ChangingText`, `CheckMark`, dialogs, the progress bar and sweep, the marching outline, the stagger, `data-fresh`, tree states, view-transition pseudo-elements and names, print
+    - _Requirements: 1.3–1.6, 4.1–4.4, 5.1–5.4, 6.1–6.4, 7.1–7.7, 8.1–8.5_
+  - [x] 2.3 Write `motion-css.test.ts` (a small CSS reader) enforcing the M rules over every CSS file in `src/`
+    - **Property 7: The motion language holds in every CSS file**
+    - **Validates: Requirements 1.1–1.6, 1.8, 10.1**
+- [x] 3. Apply the language to the screens
+  - [x] 3.1 `App.tsx`: `tab`/`push`/`pop`/`change` transitions with every view change inside `update`, `commitChange` and `deleteAll` with fresh people (U1), the delayed save status with `CheckMark` (U5), `Disclosure`s for the unavailable alert, the fictional banner and the broken-record panel; `use-family-record.ts`: `deleteEverything(present?)`
+    - _Requirements: 6.1–6.3, 7.3, 9.1, 9.4_
+  - [x] 3.2 `lazy-view.tsx` and the prefetcher: nav buttons prefetch on `pointerenter`/`focus`, the tree (then the others) on idle; "Opening…" after `--motion-delay`
+    - _Requirements: 7.6, 9.3, 9.4_
+  - [x] 3.3 Family page and people: message and alerts as `Disclosure`s, `ChangingText` count, `data-fresh` and `--vt-name` on cards; "Add a relative", "Edit", "Add an illness" and an illness's "Edit" stay and expand their forms under them; `FieldError`
+    - _Requirements: 5.1, 5.2, 5.4, 7.1, 8.1, 9.1_
+  - [x] 3.4 Dialogs: `motion-dialog` on `ConfirmDialog` (all five uses)
+    - _Requirements: 6.4_
+  - [x] 3.5 Tree: `message` and `fresh` props, banner and details as `Disclosure`s with cross-faded content, `ChangingText` status, the group band, the highlight glow, resize once per frame, details scroll, U2 scroll after the transition
+    - _Requirements: 5.2, 5.3, 7.1, 8.2–8.4, 9.2_
+  - [x] 3.6 Reader: progress and errors as `Disclosure`s, the `scaleX` bar and the sweep, the marching outline, the staggered cards and boxes, the re-read flash, box click scroll, drawing once per frame, the draw instruction; "Add to my family" stays and the review expands under it; the review's parts, draft and glossary notes
+    - _Requirements: 5.1, 5.2, 7.2, 7.4, 7.5, 7.7, 8.2, 8.3_
+  - [x] 3.7 Questions and letters: "When to ask" links scroll, focus and flash; the copy confirmation with a `CheckMark`; copy failed as a `Disclosure`
+    - _Requirements: 7.7, 8.1, 8.3_
+  - [x] 3.8 Write `motion-sources.test.ts`
+    - **Property 8: Motion lives only in the motion module and CSS**
+    - **Validates: Requirements 1.7, 1.8, 9.1**
+- [x] 4. Update the steering
+  - [x] 4.1 Add `## Motion` to `.kiro/steering/visual-style.md` (tokens, A–O in one line each, the rules of P, reduced motion) and replace the old "fade in like old photographs" line with the develop-once rule
+    - _Requirements: 11.2_
+  - [x] 4.2 Add `src/ui/motion/` and `src/motion.css` to `.kiro/steering/structure.md`
+    - _Requirements: 11.2_
+- [x] 5. Write the state-change inventory in `design.md` (every state change with file:line, class and treatment)
+  - _Requirements: 11.4_
+- [x] 6. Final checkpoint
+  - Run `npm run typecheck`, `npm test -- --run`, `npm run build` (no 500 kB warning), `npm run validate:glossary`, `npm run check:copy` and `npm run check:repo`
+  - Check in headless Chrome: a tab switch, a dialog, a disclosure interrupted mid-way, the tree colour filter, reading a sample certificate, saving it to the family; reduced motion, print and 375 px
+  - Confirm `git status` lists only K6 paths; record everything under "Verification"; create the empty `STEP10_DONE` last
+  - _Requirements: 10.1–10.5, 11.3, 11.4_

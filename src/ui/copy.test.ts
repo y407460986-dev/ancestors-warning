@@ -48,6 +48,46 @@ describe('certificateReaderCopy', () => {
     });
   });
 
+  it('has the Step 12 W words', () => {
+    const c = certificateReaderCopy;
+    expect(c.intro).toBe(
+      'Choose a photo or scan of a death certificate. This page reads it on your device, and you check every detail before anything is kept.',
+    );
+    expect([c.picker.fileTypes, c.picker.dropHint, c.picker.trySample, c.picker.backToLast]).toEqual([
+      'Phone photos or scans (JPEG, PNG, WebP)',
+      'or drop one here',
+      'Try a sample',
+      'Back to the last certificate',
+    ]);
+    expect([c.progress.goOn, c.progress.cancel, c.progress.ready]).toEqual([
+      'You can use the other pages while this finishes.',
+      'Cancel',
+      'The certificate is ready to check.',
+    ]);
+    // W's "safely" breaks the banned-phrase rule (design.md, contract issue 1).
+    expect(c.errors['file-check-failed']).toBe('A reading tool did not arrive intact, so it was not used. Please try again.');
+    expect(c.image.legend).toBe('Solid boxes: read clearly. Dashed boxes: please check.');
+    expect(c.image.drawing('Full name')).toBe('Drag across the image around “Full name”.');
+    expect(c.image.alt()).toBe('The death certificate you chose, with a box around each detail that was found');
+    expect(c.fields.intro).toBe(
+      'Check each detail against the image. To fix one, type it, or draw a box around it on the image to read that part again.',
+    );
+    expect([0, 1, 3].map((n) => c.fields.needsCheckCount(n))).toEqual([
+      'Every detail was read clearly. Please still compare them with the image.',
+      '1 detail needs checking.',
+      '3 details need checking.',
+    ]);
+    expect(c.fields.looksRight).toBe('Looks right');
+    expect(c.fields.looksRightLabel('Cause of death')).toBe('Looks right: Cause of death');
+    expect(c.fields.notFound).toBe('Nothing was found here. Type it, or draw a box around it on the image.');
+  });
+
+  it('has the Step 12b Q4 words: details, never answers', () => {
+    expect(certificateReaderCopy.fields.rereadFailed).toBe('That box could not be read. Try a slightly bigger box, or type what it says.');
+    const strings = allStrings(certificateReaderCopy);
+    expect(strings.filter(([, text]) => /\banswers?\b/i.test(text)).map(([path]) => path)).toEqual([]);
+  });
+
   it('gives each draw button an accessible name with its field, starting with the visible text (U11)', () => {
     const { fields } = certificateReaderCopy;
     expect(fields.drawBoxLabel(fields.titles.fullName)).toBe('Draw a box to re-read: Full name');

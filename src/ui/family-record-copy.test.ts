@@ -171,6 +171,85 @@ describe('familyRecordCopy', () => {
     expect(familyRecordCopy.data.fileName('2026-11-23')).toBe('family-record-2026-11-23.json');
   });
 
+  it('has the Step 12 W words', () => {
+    const c = familyRecordCopy;
+    expect(c.status.unavailable).toBe(
+      'This browser cannot save here (for example, in a private window). You can still use this page, then save a backup file before you close it.',
+    );
+    expect([c.status.undo, c.status.redo, c.status.reload]).toEqual(['Undo', 'Redo', 'Reload']);
+    // W's "Your family record is safe." breaks the banned-phrase rule (design.md, contract issue 2).
+    expect(c.status.viewFailed).toBe('This page could not be opened. Your family record has not changed.');
+    expect(c.broken.text).toBe(
+      'The family record saved in this browser could not be opened. Nothing has been deleted. Download a copy first, then start over with an empty record.',
+    );
+    expect(c.errors['unknown-person']).toBe('That person is no longer in your family record. Please close this form and try again.');
+    expect(c.errors['invalid-schema']).toBe('Some details are missing. Please check them and try again.');
+    expect([c.personFields.life, c.personFields.living, c.personFields.died, c.personFields.lifeRequired]).toEqual([
+      'Are they living?',
+      'Living',
+      'Has died',
+      'Please choose: living, or has died.',
+    ]);
+    expect(c.personFields.yearInvalid).toBe('Please write the year in numbers, such as 1923.');
+    expect(c.personFields.ageInvalid).toBe('Please write the age in numbers, such as 52.');
+    expect(c.start.intro).toBe('Everything here is arranged around you. Start with your name. The rest is optional.');
+    expect(c.start.openBackup).toBe('Open a saved backup');
+    expect(c.add.relation).toBe('Who are they?');
+    expect(c.add.words).toEqual({ mother: 'Mother', father: 'Father', sister: 'Sister', brother: 'Brother', daughter: 'Daughter', son: 'Son' });
+    expect(c.add.siblingNote).toBe(
+      'If their parents are not recorded yet, “Unknown father” and “Unknown mother” are added so the brothers and sisters stay together. You can fill in their names later.',
+    );
+    expect(c.people.deceased).toBe('has died');
+    expect([c.people.readCertificate, c.people.connect, c.people.connectHeading('Ann')]).toEqual([
+      'Read a certificate',
+      'Connect to the family',
+      'How is Ann related?',
+    ]);
+    expect(c.people.deletedLinks('Ann', ['Bo', 'Cy'])).toBe('Ann was deleted, with the links to Bo and Cy.');
+    expect([c.conditions.textLabel, c.conditions.textHint, c.conditions.certainty]).toEqual([
+      'Illness or cause of death',
+      'Use the words of the record or of the family, such as “dropsy” or “sugar diabetes”.',
+      'How do you know?',
+    ]);
+    expect([c.data.export, c.data.exportNote, c.data.savedFile, c.data.import, c.data.importInvalid, c.data.importTitle, c.data.importConfirm]).toEqual([
+      'Save a backup file',
+      'Saves one file to your device. You can open it again on this or another computer.',
+      'Saved',
+      'Open a saved backup',
+      'This file is not a backup that this page can read. Nothing was changed.',
+      'Replace your family record?',
+      'Replace',
+    ]);
+    expect(c.common.keep).toBe('Keep');
+    expect([
+      c.review.whoDied,
+      c.review.notConnectedOption,
+      c.review.chooseWord,
+      c.review.yourName,
+      c.review.continue,
+      c.review.addFather,
+      c.review.addMother,
+      c.review.backToAnswers,
+    ]).toEqual([
+      'Who is this certificate for?',
+      'Not sure yet',
+      'Choose how they are related',
+      'First, your name. The family is arranged around you.',
+      'Continue',
+      'Add the father',
+      'Add the mother',
+      'Back to the details',
+    ]);
+    expect(c.review.intro).toBe(
+      'Check who this certificate is about, and how they fit into your family. Only the details you checked are used. The image itself is not kept.',
+    );
+    expect([c.review.notOnCertificate, c.review.noCauses, c.review.ageAtDeathUnknown]).toEqual([
+      'Not found on this certificate.',
+      'No cause of death was found. You can add one later on “My family”.',
+      'Age at death: not found',
+    ]);
+  });
+
   it('contains no banned phrase anywhere, including function results', () => {
     const found = allStrings(familyRecordCopy).flatMap(([path, value]) =>
       BANNED_PHRASES.filter((phrase) => value.toLowerCase().includes(phrase)).map((phrase) => `${path}: ${phrase}`),

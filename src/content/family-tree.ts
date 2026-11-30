@@ -12,6 +12,13 @@ function nameOr(value: unknown, fallback: string): string {
   return name === '' ? fallback : name;
 }
 
+/** Names joined as in `familyRecordCopy.people.deletedLinks`: "A", "A and B", "A, B and C". */
+function listOf(names: unknown): string {
+  const list = Array.isArray(names) ? names.map(text).filter((name) => name !== '') : [];
+  if (list.length <= 1) return list[0] ?? '';
+  return `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`;
+}
+
 function capitalised(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
@@ -49,10 +56,14 @@ export const familyTreeCopy = {
   example: {
     mark: 'FICTIONAL EXAMPLE',
     offer:
-      'Or look around first with an invented family of four generations, the Ashdowns. You can clear it at any ' +
-      'time and start your own.',
+      'Or look around first with a sample family of four generations, the Ashdowns. They are invented, and you can ' +
+      'clear them at any time.',
     shown: 'The fictional example family is shown. Clear it when you want to start your own family record.',
     clear: 'Clear the example',
+    // Step 12b R5: asked only when the person added someone to the example.
+    clearTitle: 'Clear the example and the people you added?',
+    clearText: (list: unknown = []): string =>
+      `The example also holds ${typeof list === 'string' ? list : listOf(list)}, added by you. Clearing it removes them too.`,
   },
 
   tree: {
@@ -71,9 +82,11 @@ export const familyTreeCopy = {
     notRecorded: 'Not recorded yet',
     behind: 'Behind this question',
     highlightIntro: 'Showing the relatives behind this question:',
-    stopHighlighting: 'Stop highlighting',
-    openRecord: 'Open the Family Record Page',
+    stopHighlighting: 'Clear the highlight',
+    openRecord: 'Printable family record',
     othersHeading: 'Not connected to you yet',
+    editHere: (name: unknown = ''): string => `Edit ${nameOr(name, 'this person')}`,
+    backToQuestions: 'Back to Questions for your doctor',
   },
 
   details: {
@@ -91,7 +104,8 @@ export const familyTreeCopy = {
 
   record: {
     print: 'Print this page',
-    back: 'Back',
+    // W, "Ways back": every way back names its place (design.md, contract issue 4).
+    back: 'Back to Family tree',
     noMe: 'Start with yourself on “My family”. Then your Family Record Page can be made.',
     /** "Edna Ashdown, great-aunt (father's side): Carcinoma of corpus uteri". */
     relative: (name: unknown = '', label: unknown = '', original: unknown = ''): string => {

@@ -59,9 +59,19 @@ describe('familyTreeCopy', () => {
     expect(familyTreeCopy.nav).toBe('Family tree');
     expect(familyTreeCopy.tree.behind).toBe('Behind this question');
     expect(familyTreeCopy.questions.showInTree).toBe('Show these relatives in the tree');
-    expect(familyTreeCopy.tree.openRecord).toBe('Open the Family Record Page');
-    expect(familyTreeCopy.tree.stopHighlighting).toBe('Stop highlighting');
+    // Step 12 W.
+    expect(familyTreeCopy.tree.openRecord).toBe('Printable family record');
+    expect(familyTreeCopy.tree.stopHighlighting).toBe('Clear the highlight');
+    expect(familyTreeCopy.tree.editHere('Walter Ashdown')).toBe('Edit Walter Ashdown');
+    expect(familyTreeCopy.tree.backToQuestions).toBe('Back to Questions for your doctor');
+    expect(familyTreeCopy.record.back).toBe('Back to Family tree');
+    expect(familyTreeCopy.example.offer).toBe(
+      'Or look around first with a sample family of four generations, the Ashdowns. They are invented, and you can clear them at any time.',
+    );
     expect(familyTreeCopy.example.clear).toBe('Clear the example');
+    // Step 12b R5.
+    expect(familyTreeCopy.example.clearTitle).toBe('Clear the example and the people you added?');
+    expect(familyTreeCopy.example.clearText(['Ann', 'Bo'])).toBe('The example also holds Ann and Bo, added by you. Clearing it removes them too.');
     expect(familyTreeCopy.example.mark).toBe('FICTIONAL EXAMPLE');
     expect(familyTreeCopy.tree.notRecorded).toBe('Not recorded yet');
     expect(familyTreeCopy.tree.moreConditions(3)).toBe('and 3 more');

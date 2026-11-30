@@ -23,6 +23,11 @@ export interface OcrReadResult {
 export interface OcrEngine {
   readonly variantId: OcrVariantId;
   read(image: Blob | ImageBitmap | HTMLCanvasElement | ImageData): Promise<OcrReadResult>;
+  /**
+   * Step 12 N2: stops the read that is running now (its promise rejects) by stopping the reading worker. The next read
+   * starts a new worker from the archives already checked, so nothing is downloaded again.
+   */
+  cancel(): void;
   dispose(): Promise<void>;
 }
 
@@ -132,57 +137,75 @@ export async function createOcrEngine(
   }
 
   // Start the SDK in its worker on the verified archive bytes (the SDK only accepts a URL: blob: URLs of them).
-  report({ stage: 'starting' });
-  const [detUrl, recUrl] = archives.map((bytes) =>
-    URL.createObjectURL(new Blob([bytes], { type: 'application/x-tar' })),
-  ) as [string, string];
-  let sdk: SdkInstance;
-  try {
-    sdk = await PaddleOCR.create({
-      worker: true,
-      ortOptions: { backend: ORT_BACKEND, wasmPaths: ortWasmPaths() },
-      textDetectionModelName: variant.det.modelName,
-      textDetectionModelAsset: { url: detUrl },
-      textRecognitionModelName: variant.rec.modelName,
-      textRecognitionModelAsset: { url: recUrl },
-    });
-  } catch (error) {
-    throw new OcrEngineError('start-failed', String(error), { cause: error });
-  } finally {
-    URL.revokeObjectURL(detUrl);
-    URL.revokeObjectURL(recUrl);
+  async function start(): Promise<SdkInstance> {
+    report({ stage: 'starting' });
+    const [detUrl, recUrl] = archives.map((bytes) =>
+      URL.createObjectURL(new Blob([bytes], { type: 'application/x-tar' })),
+    ) as [string, string];
+    try {
+      return await PaddleOCR.create({
+        worker: true,
+        ortOptions: { backend: ORT_BACKEND, wasmPaths: ortWasmPaths() },
+        textDetectionModelName: variant.det.modelName,
+        textDetectionModelAsset: { url: detUrl },
+        textRecognitionModelName: variant.rec.modelName,
+        textRecognitionModelAsset: { url: recUrl },
+      });
+    } catch (error) {
+      throw new OcrEngineError('start-failed', String(error), { cause: error });
+    } finally {
+      URL.revokeObjectURL(detUrl);
+      URL.revokeObjectURL(recUrl);
+    }
   }
+
+  let sdk: SdkInstance | null = await start();
   report({ stage: 'ready' });
 
-  async function predict(image: ImageInput): Promise<SdkResult> {
-    const [result] = await sdk.predict(image, detectionParams(await sizeOf(image)));
+  async function predict(instance: SdkInstance, image: ImageInput): Promise<SdkResult> {
+    const [result] = await instance.predict(image, detectionParams(await sizeOf(image)));
     if (result === undefined) throw new Error('The OCR returned no result.');
     return result;
   }
 
   // One read at a time: the SDK worker is not safe to share between overlapping reads.
   let queue: Promise<unknown> = Promise.resolve();
+  /** The worker of the read that is running now (N2: cancel stops it). */
+  let running: SdkInstance | null = null;
 
   return {
     variantId,
     read(image) {
       const run = queue.then(async (): Promise<OcrReadResult> => {
+        if (sdk === null) sdk = await start();
+        const instance = sdk;
+        running = instance;
         report({ stage: 'reading' });
         try {
-          const result = await predict(image);
+          const result = await predict(instance, image);
           return { width: result.image.width, height: result.image.height, lines: toOcrLines(result.items) };
         } catch (error) {
           throw new OcrEngineError('read-failed', String(error), { cause: error });
         } finally {
+          if (running === instance) running = null;
           report({ stage: 'ready' });
         }
       });
       queue = run.catch(() => {});
       return run;
     },
+    cancel() {
+      const instance = running;
+      if (instance === null) return;
+      running = null;
+      if (sdk === instance) sdk = null;
+      // Stopping the worker rejects the pending call; the next read starts a new worker.
+      (instance as unknown as { transportClient?: { dispose(): void } }).transportClient?.dispose();
+      void stop(instance);
+    },
     async dispose() {
       await queue;
-      await stop(sdk);
+      if (sdk !== null) await stop(sdk);
     },
   };
 }

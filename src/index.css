@@ -1,55 +1,72 @@
 @import 'tailwindcss';
+/* The motion language (Step 10): tokens and every transition and animation of the app. */
+@import './motion.css';
 
 /*
- * Visual style (.kiro/steering/visual-style.md): a family record page found in an attic.
- * Parchment and iron-gall ink by day; candle-light (warm dark brown, cream text) at night.
- * Faded red marks what needs checking; a cool "ghost" accent marks what the reader found.
- * All pairs below meet WCAG 2.2 AA contrast for normal text. System serif fonts only: no web fonts are loaded,
- * because every request must stay on this site.
+ * Visual style (.kiro/steering/visual-style.md): the haunted house (Step 11). Night is a dark house lit by one
+ * candle: near-black walls, cream ink, a faded red for what needs checking and a cool "ghost" accent for what the
+ * reader found. Daylight (`<html data-lamp="day">`, the lamp switch) is grey paper and dark ink. All text pairs meet
+ * WCAG 2.2 AA (4.5:1) in both lamps, lines and the focus ring 3:1; src/ui/haunt/colours.test.ts checks them.
+ * The one web font, IM Fell English, is served from this site (public/fonts/im-fell-english/, SIL OFL 1.1).
  */
-:root {
-  --page: #f4ead3;
-  --card: #fbf5e6;
-  --ink: #2a1f16;
-  --ink-soft: #5b4a39;
-  --rule: #b9a27d;
-  --warning: #93302a;
-  --warning-soft: #f3dcd3;
-  --ghost: #3f6474;
-  --ghost-soft: #dce8eb;
-  --focus: #1f4f63;
-  /*
-   * Step 08 tree colours by illness, inks of an old register: wine, plum, ochre, sage, warm grey. Each is at least
-   * 4.9:1 on the card colour, so the marks are easy to see; chip text itself is always ink (or soft ink).
-   */
-  --group-heart: #8a2846;
-  --group-cancer: #5b3f86;
-  --group-diabetes: #8a6414;
-  --group-not-inherited: #3f6b4a;
-  --group-other: #6b6259;
-  color-scheme: light;
+@font-face {
+  font-family: 'IM Fell English';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/im-fell-english/IMFeENrm28P.ttf') format('truetype');
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #221810;
-    --card: #2d2117;
-    --ink: #f3e6c8;
-    --ink-soft: #d7c4a0;
-    --rule: #6e5a41;
-    --warning: #f0a596;
-    --warning-soft: #4a2620;
-    --ghost: #9fc3d1;
-    --ghost-soft: #23343b;
-    --focus: #f6d58c;
-    /* Candle-light versions of the tree colours, each at least 7:1 on the dark card colour. */
-    --group-heart: #e79bb1;
-    --group-cancer: #c3a8eb;
-    --group-diabetes: #e3bd5f;
-    --group-not-inherited: #9fcf9f;
-    --group-other: #c9bfb2;
-    color-scheme: dark;
-  }
+@font-face {
+  font-family: 'IM Fell English';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/im-fell-english/IMFeENit28P.ttf') format('truetype');
+}
+
+:root {
+  --page: #0b090a;
+  --card: #191214;
+  --ink: #efe4d3;
+  --ink-soft: #bfb09b;
+  --rule: #7d6a4f;
+  --warning: #f0a596;
+  --warning-soft: #3a1a17;
+  --ghost: #a5c6d3;
+  --ghost-soft: #17262c;
+  --focus: #ffcf87;
+  /* Step 08 tree colours by illness, candle-lit: each at least 4.5:1 on the card colour (chip text is ink). */
+  --group-heart: #e79bb1;
+  --group-cancer: #c3a8eb;
+  --group-diabetes: #e3bd5f;
+  --group-not-inherited: #9fcf9f;
+  --group-other: #c9bfb2;
+  /* The portrait frames: dark wood with a thin brass line. */
+  --brass: #a9803f;
+  --wood: #2a1d12;
+  color-scheme: dark;
+}
+
+:root[data-lamp='day'] {
+  --page: #dcd8d1;
+  --card: #ebe8e2;
+  --ink: #211912;
+  --ink-soft: #4f4338;
+  --rule: #7c6c57;
+  --warning: #8a2a24;
+  --warning-soft: #efdcd5;
+  --ghost: #2c5263;
+  --ghost-soft: #d0dde2;
+  --focus: #1f4f63;
+  --group-heart: #8a2846;
+  --group-cancer: #5b3f86;
+  --group-diabetes: #7a560c;
+  --group-not-inherited: #35603f;
+  --group-other: #5f564d;
+  --brass: #7d5c17;
+  --wood: #4a3524;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -68,7 +85,9 @@
   --color-group-diabetes: var(--group-diabetes);
   --color-group-not-inherited: var(--group-not-inherited);
   --color-group-other: var(--group-other);
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --color-brass: var(--brass);
+  --color-wood: var(--wood);
+  --font-display: 'IM Fell English', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --font-body: Georgia, Cambria, 'Times New Roman', serif;
 }
 
@@ -76,6 +95,22 @@ html {
   background-color: var(--page);
   color: var(--ink);
   font-family: var(--font-body);
+  /* Ages and years in lining figures, easy to read in both fonts. */
+  font-variant-numeric: lining-nums;
+}
+
+/*
+ * F: the display font is only for headings (h1–h3), the tagline and people's names, at 18 px or more and weight 400:
+ * the font has no bold, and none is faked ("me" is marked by the portrait frame). Headings have a fixed line height,
+ * so nothing moves when the font arrives (`font-display: swap`).
+ */
+.font-display {
+  font-weight: 400;
+  font-synthesis-weight: none;
+}
+
+:where(h1, h2, h3) {
+  line-height: 1.2;
 }
 
 :focus-visible {
@@ -83,24 +118,15 @@ html {
   outline-offset: 2px;
 }
 
-/* Ancestors fade in like old photographs (visual-style.md); the reduced-motion rule below turns it off. */
-@keyframes old-photo {
-  from {
-    opacity: 0;
-    filter: sepia(1) contrast(0.8);
-  }
-  to {
-    opacity: 1;
-    filter: none;
-  }
-}
-
-.fade-in-photo {
-  animation: old-photo 900ms ease-out both;
-}
-
-/* The native <dialog> used for confirmations sits on a dimmed, candle-lit page. */
+/*
+ * The native <dialog> used for confirmations (its motion: src/motion.css, G). At night the house goes darker behind
+ * it; by day it sits on a dimmed page.
+ */
 dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.78);
+}
+
+:root[data-lamp='day'] dialog::backdrop {
   background-color: rgb(20 12 6 / 0.6);
 }
 
@@ -253,9 +279,208 @@ dialog::backdrop {
   page-break-inside: avoid;
 }
 
+/*
+ * ---------- Step 11: the haunted house (src/ui/haunt). Layout only; the motion is in src/motion.css. ----------
+ * Every piece has the class `.haunt`, which print hides. Text never sits over a lit face (E5): portraits stand beside
+ * their text, the header's scene is dimmed under its text, and the tall header's title stands on the page colour.
+ */
+
+/* A portrait: an oval in a dark wooden frame with a thin brass line, at its final size from the start. */
+.haunt-portrait {
+  position: relative;
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  border-radius: 50%;
+  padding: 6px;
+  background-color: var(--wood);
+  /* No blurred shadows: a list change captures the cards near the middle of the view, and blur makes that slow. */
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.55),
+    0 3px 0 rgb(0 0 0 / 0.35);
+}
+
+.haunt-portrait[data-size='tree'] {
+  width: 150px;
+  height: 196px;
+}
+
+.haunt-portrait[data-size='list'] {
+  width: 76px;
+  height: 99px;
+  padding: 4px;
+}
+
+@media (max-width: 419.98px) {
+  .haunt-portrait[data-size='list'] {
+    width: 60px;
+    height: 78px;
+    padding: 3px;
+  }
+}
+
+.haunt-portrait > .haunt-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #050405;
+  /* the thin brass line between the wood and the picture */
+  box-shadow: 0 0 0 1px var(--brass);
+}
+
+/* "Me" in the tree: a wider frame line in the focus colour (the display font has no bold to mark it). */
+.tree-card[data-me] .haunt-portrait > .haunt-canvas {
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+/* The breathing cloth behind the header: centred, melting into the page at its sides and bottom. */
+.haunt-scene {
+  position: absolute;
+  inset: -1.5rem 0 0;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.haunt-scene-fade {
+  height: 100%;
+  aspect-ratio: 400 / 220;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 45%, transparent 100%);
+}
+
+.haunt-scene .haunt-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+}
+
+.haunt-header-content {
+  position: relative;
+  z-index: 1;
+}
+
+/*
+ * The tall scene's negative margin stays inside the header, so the header's box does not move when it changes.
+ * Step 12 P2: only on screen. Unlayered CSS beats Tailwind's `print:hidden` on the same element, so any `display`
+ * set here on a class that also carries `print:hidden` must stay inside `@media screen` (src/ui/print-css.test.ts).
+ */
+@media screen {
+  .site-header {
+    display: flow-root;
+  }
+
+  /*
+   * Step 12b Q3: the scrollbar's room is kept from the first frame, so the centred header does not move sideways when
+   * the page grows taller than the window (the header no longer waits unseen on a first visit).
+   */
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
+/* With no people recorded the header is tall: the face above, the title below it on the page colour (the scrim). */
+.site-header[data-tall] {
+  min-height: 30rem;
+}
+
+.haunt-scene[data-tall] {
+  position: relative;
+  inset: auto;
+  height: min(22rem, 58vw);
+  margin: -2.5rem auto -4rem;
+}
+
+.haunt-scene[data-tall] .haunt-scene-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 40%, transparent 78%);
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 40%, transparent 78%);
+}
+
+
+/* The sheet of paper of the reader, with a face pressing through it. */
+.haunt-paper {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: #1d160f;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.35);
+}
+
+@media (min-width: 640px) {
+  .haunt-paper {
+    height: 260px;
+  }
+}
+
+.haunt-paper .haunt-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The family tree is the dark wall the portraits hang on. */
+.tree-wall {
+  background-color: var(--page);
+  background-image: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--card) 80%, transparent), transparent 75%);
+}
+
+/* The one flame: a small candle flame at the pointer, over the header scene and the tree, at night only. */
+.haunt-flame {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 12px;
+  height: 20px;
+  margin: -22px 0 0 -6px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 72%, #fffbea 0 16%, #ffd98a 36%, rgb(255 150 60 / 0.75) 60%, rgb(255 120 40 / 0) 74%);
+  /*
+   * Step 12 P4: hidden, but still painted (0.01, not 0) and off screen above the top edge until the first move, so
+   * the GPU builds its gradients before the candle is first used (FLAME_HIDDEN in src/ui/haunt/stage.ts).
+   */
+  opacity: 0.01;
+  pointer-events: none;
+}
+
+.haunt-flame::before {
+  content: '';
+  position: absolute;
+  inset: -12px -14px -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 60%, rgb(255 200 120 / 0.32), rgb(255 200 120 / 0) 70%);
+}
+
+:root[data-lamp='day'] .haunt-flame {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haunt-flame {
+    display: none;
+  }
+}
+
+/* The blackout's veil: the page behind the portraits dims (the tree's cards, z-index 10, stay above it). */
+.haunt-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background-color: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
 @media print {
-  /* Dark ink on white, whatever the screen's colour scheme. */
-  :root {
+  /* Dark ink on white, whatever the lamp on screen. */
+  :root,
+  :root[data-lamp='day'] {
     --page: #ffffff;
     --card: #ffffff;
     --ink: #1c140c;
@@ -265,12 +490,28 @@ dialog::backdrop {
     --warning-soft: #ffffff;
     --ghost: #2f4b57;
     --ghost-soft: #ffffff;
+    --focus: #1f4f63;
+    --group-heart: #8a2846;
+    --group-cancer: #5b3f86;
+    --group-diabetes: #8a6414;
+    --group-not-inherited: #3f6b4a;
+    --group-other: #6b6259;
     color-scheme: light;
   }
 
   html,
   body {
     background-color: #ffffff;
+  }
+
+  /* Step 11: no portraits, scenes, flame or veil on paper; the printed pages look as before. */
+  .haunt {
+    display: none !important;
+  }
+
+  /* Step 12 P2: the header (title, nav, lamp switch, status) is never printed. */
+  .site-header {
+    display: none;
   }
 
   .elder-question {
@@ -308,14 +549,4 @@ dialog::backdrop {
 
 @page {
   margin: 14mm;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
 }

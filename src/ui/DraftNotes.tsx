@@ -2,6 +2,7 @@ import type { GlossaryEntry } from '../core/glossary';
 import type { ConditionDraft } from '../core/record';
 import { familyRecordCopy as copy } from '../content/family-record';
 import { entryFor } from './condition-form';
+import { Disclosure } from './motion';
 
 interface DraftNotesProps {
   drafts: readonly ConditionDraft[];
@@ -10,6 +11,8 @@ interface DraftNotesProps {
   onChoose: (entry: GlossaryEntry) => void;
   /** Read by screen readers as the notes change. */
   live?: boolean;
+  /** Step 12 N5: false while the person is still typing, so "Unknown term" waits; matches show at once. */
+  unknownReady?: boolean;
 }
 
 function EntryNote({ entry }: { entry: GlossaryEntry }) {
@@ -23,14 +26,19 @@ function EntryNote({ entry }: { entry: GlossaryEntry }) {
 }
 
 /** What the glossary says about the text: exact matches, a fuzzy "Did you mean …?", or "Unknown term — please check". */
-export function DraftNotes({ drafts, chosenTerm, onChoose, live = false }: DraftNotesProps) {
-  if (drafts.length === 0) return null;
+export function DraftNotes({ drafts, chosenTerm, onChoose, live = false, unknownReady = true }: DraftNotesProps) {
+  const shown = unknownReady ? drafts : drafts.filter((draft) => draft.status !== 'unknown' && draft.entry !== undefined);
+  return <Disclosure open={shown.length > 0}>{shown.length > 0 && <Notes drafts={shown} chosenTerm={chosenTerm} onChoose={onChoose} live={live} />}</Disclosure>;
+}
+
+/** The notes themselves; they expand in under the text as you type (Step 10, C). */
+function Notes({ drafts, chosenTerm, onChoose, live = false }: DraftNotesProps) {
   const used = entryFor(drafts, chosenTerm);
   const exact = drafts.filter((draft) => draft.status === 'exact');
 
   return (
     <div className="mt-3 rounded-md border border-rule bg-page p-3 text-sm" aria-live={live ? 'polite' : undefined}>
-      <p className="font-display text-base">{copy.glossary.heading}</p>
+      <p className="text-base font-semibold">{copy.glossary.heading}</p>
       <ul className="mt-1 space-y-3">
         {drafts.map((draft, index) => {
           const entry = draft.entry;

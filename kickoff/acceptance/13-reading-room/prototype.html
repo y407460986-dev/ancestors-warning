@@ -1,0 +1,831 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style></head><body><title>The Reading Room</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+<style>
+/* Layout: a dark reading room. One sheet lit by the candle; its details written out beside it; below, the family hung as cased plates joined by threads of ink. */
+:root {
+  color-scheme: dark;
+  --night: #0c0a0b;
+  --ink: #eee4d2;
+  --ink-soft: #b9ad99;
+  --hair: rgba(238, 228, 210, 0.17);
+  --hair-strong: rgba(238, 228, 210, 0.32);
+  --flame: #f0a860;
+  --ghost: #96d6e0;
+  --brass: #c4a36b;
+  --velvet: #22161b;
+  --cancer: #c9aaee;
+  --heart: #f095a8;
+  --sugar: #eac56f;
+  --display: 'IM Fell English', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --caps: 'IM Fell English SC', 'IM Fell English', 'Palatino Linotype', Georgia, serif;
+  --body: Georgia, Cambria, 'Times New Roman', serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+}
+html, body { background: var(--night); color: var(--ink); }
+body { font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.page { position: relative; overflow-x: clip; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* top line */
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 22px 8px; }
+.mark { font-family: var(--caps); font-size: 1.15rem; letter-spacing: 0.04em; }
+.proto { font-family: var(--caps); font-size: 0.9rem; letter-spacing: 0.08em; color: var(--ink-soft); }
+
+/* the reading room */
+.hero { display: grid; gap: 22px; padding-block: 18px 64px; grid-template-areas: "copy" "act" "stage" "fields"; }
+.copy { grid-area: copy; }
+.stage { grid-area: stage; position: relative; }
+.act { grid-area: act; }
+.fields-wrap { grid-area: fields; }
+@media (min-width: 920px) {
+  .hero { grid-template-columns: minmax(330px, 0.82fr) minmax(0, 1.18fr); grid-template-areas: "copy stage" "act stage" "fields stage"; column-gap: 56px; row-gap: 26px; align-content: start; padding-block: 34px 88px; }
+  .stage { align-self: center; }
+}
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 5.6vw, 4.5rem); line-height: 1.02; letter-spacing: -0.012em; margin: 0; text-wrap: balance; }
+h1 em { display: block; font-style: italic; color: var(--ink-soft); }
+.lede { margin: 16px 0 0; max-width: 34em; color: var(--ink-soft); }
+.lede strong { color: var(--ink); font-weight: 400; }
+
+.stage canvas, .stage img { display: block; width: 100%; aspect-ratio: 1600 / 1486; max-width: 100%; touch-action: pan-y; }
+.stage img, .stage .shade { display: none; }
+.stage.flat img { display: block; filter: sepia(0.45) brightness(0.82) contrast(1.05); }
+.stage.flat .shade { display: block; position: absolute; inset: 0; background: radial-gradient(circle at var(--lx, 42%) var(--ly, 30%), rgba(12, 10, 11, 0) 0, rgba(12, 10, 11, 0.2) 16%, rgba(12, 10, 11, 0.94) 44%); pointer-events: none; }
+@media (pointer: fine) { .stage canvas { cursor: none; } }
+.hint { margin: 10px 0 0; font-size: 0.86rem; color: var(--ink-soft); text-align: center; font-style: italic; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button, .btn { font: inherit; font-size: 1rem; border-radius: 3px; padding: 11px 20px; min-height: 46px; cursor: pointer; border: 1px solid var(--hair-strong); background: transparent; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; transition: background-color 160ms ease, border-color 160ms ease, transform 90ms ease; }
+button.primary { background: var(--ink); color: #15100d; border-color: var(--ink); }
+@media (hover: hover) { button:hover, .btn:hover { border-color: var(--ink); } button.primary:hover { background: #fff6e6; } }
+button:active, .btn:active { transform: scale(0.97); }
+button:focus-visible, .btn:focus-visible, .chip:focus-visible { outline: 2px solid var(--ghost); outline-offset: 3px; }
+.privacy { margin: 12px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+.status { min-height: 1.6em; margin: 14px 0 0; font-size: 0.95rem; color: var(--ghost); }
+
+/* the details, written on dotted lines like the certificate's own */
+.fields-head { font-family: var(--caps); letter-spacing: 0.06em; font-size: 0.95rem; color: var(--ink-soft); margin: 0 0 6px; }
+dl.fields { margin: 0; display: grid; gap: 2px; }
+.row { display: grid; grid-template-columns: 8.6em minmax(0, 1fr); align-items: start; column-gap: 12px; }
+.row dt { font-family: var(--caps); font-size: 0.95rem; letter-spacing: 0.03em; color: var(--ink-soft); padding-top: 0.62em; }
+.row dd { margin: 0; min-height: 2.15em; padding-top: 0.35em; border-bottom: 1px dotted var(--hair-strong); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; }
+.val { font-size: 1.06rem; color: var(--ink); transition: color 1.2s ease; }
+.val.name { font-family: var(--display); font-size: 1.32rem; line-height: 1.2; }
+.val.fresh { color: var(--ghost); }
+.chk { font-size: 0.78rem; letter-spacing: 0.02em; color: var(--ghost); border: 1px dashed var(--ghost); border-radius: 2px; padding: 0 6px; line-height: 1.6; }
+.today { flex-basis: 100%; font-size: 0.98rem; color: var(--ink); padding-bottom: 6px; }
+.today .lbl { color: var(--ink-soft); font-style: italic; }
+.today .tw { display: inline-block; -webkit-mask-image: linear-gradient(90deg, #000 46%, transparent 54%); mask-image: linear-gradient(90deg, #000 46%, transparent 54%); -webkit-mask-size: 240% 100%; mask-size: 240% 100%; -webkit-mask-position: 0 0; mask-position: 0 0; }
+.today .src { display: block; font-size: 0.8rem; color: var(--ink-soft); }
+
+#fly { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 20; pointer-events: none; }
+.fly { position: absolute; white-space: nowrap; transform-origin: 0 0; color: var(--ghost); text-shadow: 0 0 14px rgba(150, 214, 224, 0.6), 0 0 2px rgba(150, 214, 224, 0.9); will-change: transform, opacity; line-height: 1.2; }
+
+/* the family */
+.family { padding-block: 72px 56px; border-top: 1px solid var(--hair); }
+h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.05; margin: 0; text-wrap: balance; }
+.family .lede { margin-top: 12px; }
+.controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 28px; margin: 26px 0 34px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips.look .chip { font-size: 0.88rem; min-height: 40px; }
+.chips.look::before { content: 'Portraits'; font-family: var(--caps); letter-spacing: 0.05em; color: var(--ink-soft); align-self: center; margin-right: 2px; }
+.chip { font: inherit; font-size: 0.95rem; min-height: 44px; padding: 8px 16px; border-radius: 3px; border: 1px solid var(--hair-strong); background: transparent; color: var(--ink); display: inline-flex; gap: 9px; align-items: center; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--ink-soft)); }
+.chip[aria-pressed="true"] { background: var(--ink); color: #15100d; border-color: var(--ink); }
+
+.tree { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; row-gap: 44px; max-width: 820px; margin: 0 auto; --pw: clamp(76px, 19vw, 112px); }
+.tree svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.base { fill: none; stroke: var(--hair-strong); stroke-width: 1.2; }
+.thread { fill: none; stroke: var(--c); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.thread.glow { stroke-width: 7; opacity: 0.35; filter: blur(3px); }
+.node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; transition: opacity 400ms ease; min-width: 0; }
+.tree.filtering .node.off { opacity: 0.4; }
+.case { position: relative; width: var(--pw); aspect-ratio: 4 / 5; padding: 6px; border-radius: 7px; background: radial-gradient(120% 90% at 28% 18%, #3a2630, var(--velvet) 72%); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 225, 185, 0.06); margin-bottom: 6px; transition: box-shadow 600ms ease; }
+.mat { position: relative; height: 100%; border-radius: 4px; padding: 5px; background: linear-gradient(135deg, #5f4a2a 0%, #c9aa70 28%, #8b6c3d 52%, #dcc085 74%, #6a5230 100%); }
+.me .mat { background: linear-gradient(135deg, #7a6036 0%, #ecd197 28%, #a8844a 52%, #f6dda0 74%, #846638 100%); }
+.plate { position: relative; height: 100%; border-radius: 50%; box-shadow: 0 0 0 1.5px #3d2f19, 0 0 0 3px rgba(255, 236, 196, 0.32); overflow: hidden; background: #0a0a0b; }
+.plate canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.node.lit .case { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), 0 0 0 2px var(--c), 0 0 26px color-mix(in srgb, var(--c) 50%, transparent); }
+.nm { font-family: var(--display); font-size: 1.12rem; line-height: 1.15; overflow-wrap: anywhere; }
+.rl { font-style: italic; color: var(--ink-soft); font-size: 0.86rem; }
+.yr { font-size: 0.82rem; color: var(--ink-soft); font-variant-numeric: lining-nums tabular-nums; }
+.il { font-size: 0.82rem; display: inline-flex; gap: 6px; align-items: baseline; }
+.il i { width: 7px; height: 7px; border-radius: 50%; background: var(--ic); flex: none; transform: translateY(-1px); }
+
+.q { max-width: 820px; margin: 44px auto 0; padding: 22px 24px; border: 1px solid var(--hair); border-left: 3px solid var(--c, var(--hair)); border-radius: 3px; background: rgba(238, 228, 210, 0.03); transition: border-color 400ms ease, opacity 500ms var(--ease-out), transform 500ms var(--ease-out); }
+.q.waiting { opacity: 0.35; transform: translateY(6px); }
+.q .eyebrow { font-family: var(--caps); letter-spacing: 0.06em; color: var(--ink-soft); font-size: 0.92rem; margin: 0; }
+.q .ask { font-size: 1.3rem; margin: 6px 0 4px; }
+.q .why { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+.q .note { margin: 12px 0 0; font-size: 0.88rem; color: var(--ink-soft); font-style: italic; }
+
+.foot { padding-block: 26px 46px; border-top: 1px solid var(--hair); font-size: 0.86rem; color: var(--ink-soft); }
+.foot p { max-width: 62em; margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  button:active, .btn:active { transform: none; }
+  .node, .case, .q { transition-duration: 1ms; }
+}
+</style>
+
+<div class="page" id="page">
+  <div class="wrap">
+    <header class="top">
+      <span class="mark">Ancestors’ Warning</span>
+      <span class="proto">Prototype</span>
+    </header>
+
+    <section class="hero" aria-labelledby="h1">
+      <div class="copy">
+        <h1 id="h1">The dead left us warnings. <em>We help families read them.</em></h1>
+        <p class="lede">This is <strong>Margaret Burke’s death certificate</strong>, written by hand in Pennsylvania in 1912. Move your candle across it: the folds, the pen strokes and the pressed type rise where the light falls low.</p>
+      </div>
+
+      <div class="stage" id="stage">
+        <canvas id="paper" role="img" aria-label="A 1912 death certificate for Margaret Burke on a dark desk, lit by a candle"></canvas>
+        <img src="kane.jpg" alt="A 1912 death certificate for Margaret Burke" id="flatImg">
+        <div class="shade"></div>
+        <p class="hint" id="hint">Move the pointer, or drag a finger, to carry the candle.</p>
+      </div>
+
+      <div class="act">
+        <div class="buttons">
+          <button class="primary" id="read" type="button">Read this certificate</button>
+          <a class="btn" href="#family" id="toFamily">See a family</a>
+        </div>
+        <p class="privacy">Read on this device. It is never uploaded.</p>
+        <p class="status" id="status" aria-live="polite"></p>
+      </div>
+
+      <div class="fields-wrap">
+        <p class="fields-head">What the certificate says</p>
+        <dl class="fields" id="fields"></dl>
+      </div>
+    </section>
+  </div>
+
+  <section class="family" id="family" aria-labelledby="h2">
+    <div class="wrap">
+      <h2 id="h2">What came down to you</h2>
+      <p class="lede">The Ashdowns are an invented example family. Choose an illness and its thread runs from the relatives who had it, through the family, to you.</p>
+      <div class="controls">
+        <div class="chips" id="chips" role="group" aria-label="Show an illness"></div>
+        <div class="chips look" id="look" role="group" aria-label="Portraits"></div>
+      </div>
+      <div class="tree" id="tree">
+        <svg id="lines" aria-hidden="true"></svg>
+      </div>
+      <div class="q waiting" id="q" aria-live="polite">
+        <p class="eyebrow">A question for your doctor</p>
+        <p class="ask" id="qAsk"></p>
+        <p class="why" id="qWhy"></p>
+        <p class="note">This is not medical advice. Bring these questions to a doctor.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap foot">
+    <p>A prototype for Ancestors’ Warning. The certificate is the 1912 death certificate of Margaret W. Kane, Commonwealth of Pennsylvania, from Wikimedia Commons, in the public domain. The Ashdowns are invented; their portraits are drawn, not photographs.</p>
+  </footer>
+  <div id="fly" aria-hidden="true"></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = () => motionQuery.matches;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const ramp = (t, a, b) => { const x = clamp((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+  const $ = (id) => document.getElementById(id);
+
+  // ---------------------------------------------------------------- the details on the certificate
+  // Boxes are where the handwriting sits on the sheet, as fractions of the image.
+  const FIELDS = [
+    { k: 'name', label: 'Name', text: 'Margaret Burke', box: [0.254, 0.222, 0.555, 0.265], cls: 'name' },
+    { k: 'sex', label: 'Sex', text: 'Female', box: [0.044, 0.314, 0.132, 0.354] },
+    { k: 'born', label: 'Born', text: 'March 15th, 1832', box: [0.181, 0.361, 0.482, 0.398], check: true },
+    { k: 'died', label: 'Died', text: 'June 11th, 1912', box: [0.583, 0.311, 0.922, 0.351] },
+    { k: 'age', label: 'Age', text: '80 years, 2 months', box: [0.118, 0.414, 0.304, 0.457] },
+    { k: 'cause', label: 'Cause of death', text: 'Acute cardiac dilitation', box: [0.505, 0.470, 0.814, 0.504], check: true },
+    { k: 'birthplace', label: 'Birthplace', text: 'Ireland', box: [0.171, 0.565, 0.322, 0.602] },
+    { k: 'father', label: 'Father', text: 'John Kane', box: [0.181, 0.605, 0.382, 0.643] },
+  ];
+  const TODAY = 'an enlarged, weakened heart';
+  const fieldsEl = $('fields');
+  const vals = {};
+  for (const f of FIELDS) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = `<dt>${f.label}</dt><dd><span class="val ${f.cls || ''}"></span></dd>`;
+    fieldsEl.appendChild(row);
+    vals[f.k] = row.querySelector('.val');
+    f.dd = row.querySelector('dd');
+  }
+
+  // ---------------------------------------------------------------- the lit sheet (WebGL2)
+  const VS = `#version 300 es
+in vec2 aPos; out vec2 vUv;
+void main(){ vUv = vec2(aPos.x*0.5+0.5, 0.5-aPos.y*0.5); gl_Position = vec4(aPos,0.0,1.0); }`;
+  const COMMON = `
+float luma(vec3 c){ return dot(c, vec3(0.299,0.587,0.114)); }
+float hash(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
+float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+float fbm(vec2 p){ float s=0.0, a=0.5; for(int i=0;i<4;i++){ s+=a*vnoise(p); p=p*2.03+17.1; a*=0.5; } return s; }`;
+  // Pass 1, once: the relief of the sheet. Ink and pressed type sink in, the paper cockles, two folds cross it.
+  const RELIEF = `#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 o;
+uniform sampler2D uTex; uniform vec2 uTexel;
+${COMMON}
+float inkAt(vec2 uv, float lod){ return 1.0 - smoothstep(0.22, 0.70, luma(textureLod(uTex, uv, lod).rgb)); }
+float heightAt(vec2 uv){
+  float h = -0.10*inkAt(uv, 1.0);
+  h += 3.0*fbm(uv*vec2(2.2,2.4));
+  h += 0.012*vnoise(uv*300.0);
+  float fx = uv.x-0.497; h += -0.40*exp(-fx*fx/0.000012) + 0.18*exp(-fx*fx/0.0004);
+  float fy = uv.y-0.497; h += -0.30*exp(-fy*fy/0.000012) + 0.12*exp(-fy*fy/0.0004);
+  return h;
+}
+void main(){
+  vec2 e = uTexel*1.5;
+  float hx = heightAt(vUv+vec2(e.x,0.0)) - heightAt(vUv-vec2(e.x,0.0));
+  float hy = heightAt(vUv+vec2(0.0,e.y)) - heightAt(vUv-vec2(0.0,e.y));
+  vec2 g = vec2(hx/(2.0*e.x), hy/(2.0*e.y))*0.0035;
+  vec3 n = normalize(vec3(-g, 1.0));
+  float m = smoothstep(0.16, 0.30, luma(textureLod(uTex, vUv, 5.0).rgb));
+  n = normalize(mix(vec3(0.0,0.0,1.0), n, m));
+  o = vec4(n.xy*0.5+0.5, inkAt(vUv,0.0), m);
+}`;
+  // Pass 2, every frame: one candle, low over the paper.
+  const LIGHT = `#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 o;
+uniform sampler2D uTex, uNrm;
+uniform vec2 uRes;
+uniform float uAspect, uGain, uAmbient, uScan, uTime, uFlame;
+uniform vec3 uLight;
+uniform vec4 uBox[8]; uniform float uLit[8]; uniform float uLift[8]; uniform float uCheck[8];
+const vec3 FLAME = vec3(1.0,0.69,0.40);
+const vec3 GHOST = vec3(0.58,0.84,0.88);
+const vec3 NIGHT = vec3(0.047,0.039,0.043);
+${COMMON}
+void main(){
+  vec2 uv = vUv;
+  vec4 nt = texture(uNrm, vec2(uv.x, 1.0-uv.y));
+  vec2 nxy = nt.xy*2.0-1.0;
+  vec3 N = vec3(nxy, sqrt(max(0.0, 1.0-dot(nxy,nxy))));
+  float ink = nt.z, sheet = nt.w;
+  vec3 base = texture(uTex, uv).rgb;
+  vec3 aged = mix(vec3(0.075,0.055,0.045), vec3(0.95,0.86,0.70), smoothstep(0.05,0.90,luma(base)));
+  vec3 albedo = mix(aged, base*vec3(1.02,0.95,0.84), 0.28);
+  float grain = vnoise(vec2(uv.x*3.0, uv.y*90.0))*0.6 + vnoise(vec2(uv.x*9.0, uv.y*260.0))*0.4;
+  albedo = mix(vec3(0.060,0.040,0.030)*(0.75+0.5*grain), albedo, sheet);
+
+  vec2 px = 1.0/uRes;
+  float glow = 0.0, lift = 0.0, line = 0.0;
+  for (int i=0;i<8;i++){
+    vec4 b = uBox[i];
+    vec2 pad = vec2(0.005);
+    vec2 a = smoothstep(b.xy-pad, b.xy, uv)*(1.0-smoothstep(b.zw, b.zw+pad, uv));
+    float inside = a.x*a.y;
+    glow = max(glow, inside*uLit[i]);
+    lift = max(lift, inside*uLift[i]);
+    vec2 lo = b.xy-px*4.0, hi = b.zw+px*4.0;
+    vec2 ob = step(lo,uv)*step(uv,hi); vec2 ib = step(lo+px*1.4,uv)*step(uv,hi-px*1.4);
+    float edge = ob.x*ob.y - ib.x*ib.y;
+    float dash = mix(1.0, step(0.45, fract((uv.x*uAspect+uv.y)*150.0)), uCheck[i]);
+    line = max(line, edge*dash*clamp(uLit[i]*1.6, 0.0, 1.0)*mix(0.55, 1.0, uCheck[i]));
+  }
+  albedo = mix(albedo, mix(albedo, vec3(0.95,0.86,0.70), 0.85), lift*ink);
+
+  vec3 P = vec3(uv.x*uAspect, uv.y, 0.0);
+  vec3 Lv = vec3(uLight.x*uAspect, uLight.y, uLight.z) - P;
+  float d = length(Lv); vec3 Ln = Lv/d;
+  float diff = max(dot(N, Ln), 0.0);
+  float att = 1.0/(1.0+14.0*d*d)*(1.0-smoothstep(0.2, 1.2, d));
+  vec3 H = normalize(Ln+vec3(0.0,0.0,1.0));
+  float spec = pow(max(dot(N,H),0.0), 36.0)*ink*0.55*sheet;
+  vec3 col = albedo*(uAmbient*vec3(0.80,0.86,1.0) + FLAME*diff*att*uGain*2.1) + FLAME*spec*att*uGain;
+
+  col += GHOST*glow*(0.65*ink*(1.0-lift)+0.05)*(0.4+0.6*sheet);
+  col += GHOST*line*0.75;
+  if (uScan >= 0.0) {
+    float band = exp(-pow((uv.y-uScan)/0.0045, 2.0));
+    float trail = smoothstep(uScan-0.22, uScan, uv.y)*step(uv.y, uScan);
+    col += GHOST*(band*0.55+trail*0.05)*sheet;
+  }
+  vec2 fd = (uv-uLight.xy)*vec2(uAspect,1.0);
+  float f2 = dot(fd,fd);
+  col += FLAME*uFlame*uGain*(0.16*exp(-f2/0.0012) + 0.5*exp(-f2/0.00006));
+  col = 1.0-exp(-col*1.25);
+  vec2 q = vUv-0.5; float r = length(q*vec2(1.0,1.08));
+  float edge = min(min(vUv.x, 1.0-vUv.x), min(vUv.y, 1.0-vUv.y));
+  float room = (1.0 - smoothstep(0.50, 0.80, r)*(1.0-clamp(uAmbient*2.2,0.0,0.7))) * smoothstep(0.0, 0.05, edge);
+  col = mix(NIGHT, col, room);
+  col += (hash(gl_FragCoord.xy+fract(uTime)*91.0)-0.5)*0.022;
+  o = vec4(col, 1.0);
+}`;
+
+  const stage = $('stage'), canvas = $('paper');
+  const L = { x: 0.40, y: 0.28, z: 0.115 };          // the candle now
+  const pointer = { x: 0.40, y: 0.28, at: -1e9 };   // where the person holds it
+  let ambient = 0.035, gain = 1, flame = 1;
+  let gl = null, prog = null, uni = {}, texImg = null, texNrm = null, imgAspect = 1600 / 1486;
+  let running = false, visible = true, lastT = performance.now();
+
+  function compile(type, src) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  function link(fs) {
+    const p = gl.createProgram();
+    gl.attachShader(p, compile(gl.VERTEX_SHADER, VS)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+    gl.bindAttribLocation(p, 0, 'aPos'); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return p;
+  }
+
+  async function startPaper() {
+    const img = $('flatImg');
+    try { await img.decode(); } catch (e) { /* drawn when it arrives */ }
+    gl = canvas.getContext('webgl2', { antialias: false, alpha: false, premultipliedAlpha: false });
+    if (!gl || !img.naturalWidth) throw new Error('no webgl2');
+    imgAspect = img.naturalWidth / img.naturalHeight;
+    const quad = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+    texImg = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texImg);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+    // the relief, baked once
+    const w = img.naturalWidth, h = img.naturalHeight;
+    texNrm = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texNrm);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texNrm, 0);
+    const relief = link(RELIEF);
+    gl.useProgram(relief);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texImg);
+    gl.uniform1i(gl.getUniformLocation(relief, 'uTex'), 0);
+    gl.uniform2f(gl.getUniformLocation(relief, 'uTexel'), 1 / w, 1 / h);
+    gl.viewport(0, 0, w, h);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.deleteFramebuffer(fbo);
+
+    prog = link(LIGHT);
+    gl.useProgram(prog);
+    for (const n of ['uTex', 'uNrm', 'uRes', 'uAspect', 'uGain', 'uAmbient', 'uScan', 'uTime', 'uFlame', 'uLight', 'uBox', 'uLit', 'uLift', 'uCheck']) uni[n] = gl.getUniformLocation(prog, n);
+    gl.uniform1i(uni.uTex, 0); gl.uniform1i(uni.uNrm, 1);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texImg);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texNrm);
+    const boxes = new Float32Array(32);
+    FIELDS.forEach((f, i) => boxes.set(f.box, i * 4));
+    gl.uniform4fv(uni.uBox, boxes);
+    gl.uniform1fv(uni.uCheck, new Float32Array(FIELDS.map((f) => (f.check ? 1 : 0))));
+    sizeCanvas();
+    new ResizeObserver(() => { sizeCanvas(); if (!running) draw(performance.now()); }).observe(canvas);
+  }
+
+  function sizeCanvas() {
+    if (!gl) return;
+    const r = canvas.getBoundingClientRect();
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (r.width * r.height * dpr * dpr > 1.8e6) dpr = Math.sqrt(1.8e6 / (r.width * r.height));
+    const w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  }
+
+  // ---------------------------------------------------------------- reading
+  const SCAN_FROM = 0.17, SCAN_TO = 0.68, SCAN_MS = 2100, FLIGHT_MS = 950;
+  let reading = null;    // { t0, launched[], landed[], done }
+  let readOnce = false;
+  const lit = new Float32Array(8), lift = new Float32Array(8);
+  FIELDS.forEach((f) => { f.yc = (f.box[1] + f.box[3]) / 2; f.at = ((f.yc - SCAN_FROM) / (SCAN_TO - SCAN_FROM)) * SCAN_MS; });
+
+  function stepReading(now) {
+    if (!reading) return;
+    const t = now - reading.t0;
+    FIELDS.forEach((f, i) => {
+      const land = f.at + 300 + FLIGHT_MS;
+      const rest = f.check ? 0.85 : 0.14;
+      lit[i] = t < land + 300 ? ramp(t, f.at, f.at + 250) : 1 - (1 - rest) * ramp(t, land + 300, land + 1100);
+      lift[i] = ramp(t, f.at + 280, f.at + 540) * (1 - ramp(t, land, land + 600));
+      if (!reading.launched[i] && t >= f.at + 300) { reading.launched[i] = true; launch(f); }
+    });
+    const lastLand = Math.max(...FIELDS.map((f) => f.at)) + 300 + FLIGHT_MS;
+    if (!reading.done && t > lastLand + 250) { reading.done = true; finishReading(); }
+    if (t > lastLand + 1400) reading = null;
+  }
+
+  function launch(f) {
+    const page = $('page').getBoundingClientRect();
+    const s = canvas.getBoundingClientRect();
+    const slot = vals[f.k];
+    const tr = slot.getBoundingClientRect();
+    const dd = f.dd.getBoundingClientRect();
+    const bx = s.left + f.box[0] * s.width - page.left;
+    const bh = (f.box[3] - f.box[1]) * s.height;
+    const by = s.top + f.box[1] * s.height - page.top + bh * 0.08;
+    const cs = getComputedStyle(slot);
+    const fs0 = Math.max(12, bh * 0.62), fs1 = parseFloat(cs.fontSize);
+    const el = document.createElement('span');
+    el.className = 'fly';
+    el.textContent = f.text;
+    el.style.left = bx + 'px'; el.style.top = by + 'px';
+    el.style.fontSize = fs0 + 'px'; el.style.fontFamily = cs.fontFamily;
+    $('fly').appendChild(el);
+    const tx = (slot.textContent ? tr.left : dd.left) - page.left;
+    const ty = dd.top - page.top + parseFloat(getComputedStyle(f.dd).paddingTop);
+    const dx = tx - bx, dy = ty - by, sc = fs1 / fs0;
+    const lift = Math.min(70, Math.abs(dy) * 0.25 + 30);
+    const anim = el.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 0, filter: 'blur(3px)' },
+      { transform: `translate(0px,${-bh * 0.35}px) scale(1.03)`, opacity: 1, filter: 'blur(0px)', offset: 0.2 },
+      { transform: `translate(${dx * 0.55}px,${dy * 0.55 - lift}px) scale(${(1 + sc) / 2})`, opacity: 1, filter: 'blur(0px)', offset: 0.62 },
+      { transform: `translate(${dx}px,${dy}px) scale(${sc})`, opacity: 1, filter: 'blur(0px)' },
+    ], { duration: FLIGHT_MS, easing: 'cubic-bezier(0.65,0,0.35,1)', fill: 'forwards' });
+    anim.onfinish = () => {
+      land(f);
+      el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).onfinish = () => el.remove();
+    };
+  }
+
+  function land(f, quiet) {
+    const v = vals[f.k];
+    v.textContent = f.text;
+    if (!quiet) { v.classList.add('fresh'); setTimeout(() => v.classList.remove('fresh'), 650); }
+    if (f.check && !f.dd.querySelector('.chk')) {
+      const c = document.createElement('span'); c.className = 'chk'; c.textContent = 'Check'; f.dd.appendChild(c);
+    }
+  }
+
+  function writeToday(quiet) {
+    const dd = FIELDS.find((f) => f.k === 'cause').dd;
+    let t = dd.querySelector('.today');
+    if (!t) {
+      t = document.createElement('div'); t.className = 'today';
+      t.innerHTML = `<span class="lbl">Today: </span><span class="tw"></span><span class="src">A Dictionary of Medical Science, 1903</span>`;
+      dd.appendChild(t);
+    }
+    const tw = t.querySelector('.tw');
+    tw.textContent = TODAY;
+    if (quiet) { tw.style.maskPosition = tw.style.webkitMaskPosition = '0 0'; return; }
+    const frames = [{ maskPosition: '100% 0', webkitMaskPosition: '100% 0' }, { maskPosition: '0% 0', webkitMaskPosition: '0% 0' }];
+    tw.animate(frames, { duration: 1300, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
+  }
+
+  function finishReading() {
+    writeToday(false);
+    $('status').textContent = 'Read on this device. 2 of 8 details need checking.';
+    $('read').textContent = 'Read it again';
+  }
+
+  function clearDetails() {
+    for (const f of FIELDS) {
+      vals[f.k].textContent = '';
+      f.dd.querySelector('.chk')?.remove();
+      f.dd.querySelector('.today')?.remove();
+    }
+    $('fly').replaceChildren();
+  }
+
+  $('read').addEventListener('click', () => {
+    clearDetails();
+    readOnce = true;
+    if (still()) {
+      FIELDS.forEach((f, i) => { lit[i] = f.check ? 0.85 : 0.14; lift[i] = 0; land(f, true); });
+      writeToday(true);
+      finishReading();
+      ambient = 0.15;
+      draw(performance.now());
+      return;
+    }
+    $('status').textContent = 'Reading on this device…';
+    const go = () => { reading = { t0: performance.now(), launched: [], done: false }; wake(); };
+    const top = stage.getBoundingClientRect().top;
+    if (innerWidth < 920 && (top < 0 || top > innerHeight * 0.3)) {
+      scrollTo({ top: scrollY + top - 12, behavior: 'smooth' });
+      setTimeout(go, 520);
+    } else go();
+  });
+
+  // ---------------------------------------------------------------- the candle
+  function vn(t) { const i = Math.floor(t), f = t - i, u = f * f * (3 - 2 * f); const h = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); }; return h(i) * (1 - u) + h(i + 1) * u; }
+
+  function aim(e) {
+    const r = canvas.getBoundingClientRect();
+    pointer.x = clamp((e.clientX - r.left) / r.width, 0, 1);
+    pointer.y = clamp((e.clientY - r.top) / r.height, 0, 1);
+    pointer.at = performance.now();
+    if (stage.classList.contains('flat')) { stage.style.setProperty('--lx', pointer.x * 100 + '%'); stage.style.setProperty('--ly', pointer.y * 100 + '%'); }
+    if (still() && gl) { L.x = pointer.x; L.y = pointer.y; draw(performance.now()); }
+  }
+  stage.addEventListener('pointermove', aim);
+  stage.addEventListener('pointerdown', aim);
+  stage.addEventListener('pointerleave', () => { pointer.at = -1e9; });
+
+  function draw(now) {
+    if (!gl) return;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(uni.uRes, canvas.width, canvas.height);
+    gl.uniform1f(uni.uAspect, imgAspect);
+    gl.uniform1f(uni.uGain, gain);
+    gl.uniform1f(uni.uAmbient, ambient);
+    gl.uniform1f(uni.uFlame, flame);
+    gl.uniform1f(uni.uTime, now / 1000);
+    gl.uniform3f(uni.uLight, L.x, L.y, L.z);
+    gl.uniform1fv(uni.uLit, lit);
+    gl.uniform1fv(uni.uLift, lift);
+    let scan = -1;
+    if (reading) { const t = now - reading.t0; if (t <= SCAN_MS) scan = SCAN_FROM + (SCAN_TO - SCAN_FROM) * (t / SCAN_MS); }
+    gl.uniform1f(uni.uScan, scan);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  function frame(now) {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+    stepReading(now);
+    let tx, ty, tz, ta, k;
+    const s = now / 1000;
+    if (reading && now - reading.t0 <= SCAN_MS + 200) {
+      const t = (now - reading.t0) / 1000;
+      tx = 0.5 + 0.22 * Math.sin(t * 2.4); ty = Math.min(SCAN_TO, SCAN_FROM + (SCAN_TO - SCAN_FROM) * (t * 1000 / SCAN_MS)) + 0.03; tz = 0.30; ta = 0.20; k = 1 - Math.exp(-dt * 6);
+    } else {
+      const idle = now - pointer.at > 2600;
+      if (idle) { tx = 0.50 + 0.30 * Math.sin(s * 0.21); ty = 0.44 + 0.22 * Math.sin(s * 0.29 + 1.3); k = 1 - Math.exp(-dt * 1.4); }
+      else { tx = pointer.x; ty = pointer.y; k = 1 - Math.exp(-dt * 10); }
+      tz = readOnce ? 0.16 : 0.115; ta = readOnce ? 0.15 : 0.035;
+    }
+    L.x += (tx - L.x) * k; L.y += (ty - L.y) * k; L.z += (tz - L.z) * (1 - Math.exp(-dt * 2.5));
+    ambient += (ta - ambient) * (1 - Math.exp(-dt * 2.2));
+    gain = 1 + 0.045 * (vn(s * 2.1) * 2 - 1) + 0.015 * Math.sin(s * 13);
+    draw(now);
+    requestAnimationFrame(frame);
+  }
+
+  function wake() {
+    if (still() || !gl) { draw(performance.now()); return; }
+    if (running || !visible || document.hidden) return;
+    running = true; lastT = performance.now(); requestAnimationFrame(frame);
+  }
+  function sleep() { running = false; }
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? wake() : sleep(); }, { threshold: 0.01 }).observe(stage);
+  document.addEventListener('visibilitychange', () => (document.hidden ? sleep() : wake()));
+  motionQuery.addEventListener('change', () => { sleep(); gain = 1; wake(); });
+
+  startPaper().then(() => { if (still()) draw(performance.now()); else wake(); }).catch(() => {
+    stage.classList.add('flat');
+    gl = null;
+  });
+
+  // ---------------------------------------------------------------- the family, as cased plates
+  const PEOPLE = [
+    { id: 'josiah', name: 'Josiah Ashdown', role: 'great-grandfather', years: '1871 – 1923', ill: 'Dropsy', ic: 'var(--ink-soft)', sex: 'male', living: false, born: 1871, col: 2, row: 1 },
+    { id: 'hannah', name: 'Hannah Ashdown', role: 'great-grandmother', years: '1874 – 1931', ill: 'Consumption', ic: '#8fcf9a', sex: 'female', living: false, born: 1874, col: 3, row: 1 },
+    { id: 'ruth', name: 'Ruth Ashdown', role: 'grandmother', years: '1919 – 1990', ill: 'Apoplexy', group: 'heart', sex: 'female', living: false, born: 1919, col: 1, row: 2 },
+    { id: 'walter', name: 'Walter Ashdown', role: 'grandfather', years: '1916 – 1968', ill: 'Carcinoma of colon', group: 'cancer', sex: 'male', living: false, born: 1916, col: 2, row: 2 },
+    { id: 'edna', name: 'Edna Ashdown', role: 'great-aunt', years: '1924 – 1971', ill: 'Carcinoma of corpus uteri', group: 'cancer', sex: 'female', living: false, born: 1924, col: 3, row: 2 },
+    { id: 'margaret', name: 'Margaret Ashdown', role: 'mother', years: 'born 1948', ill: 'Sugar diabetes', group: 'sugar', sex: 'female', living: true, born: 1948, col: 1, row: 3 },
+    { id: 'arthur', name: 'Arthur Ashdown', role: 'father', years: 'born 1946', ill: 'Cancer of colon', group: 'cancer', sex: 'male', living: true, born: 1946, col: 2, row: 3 },
+    { id: 'thomas', name: 'Thomas Ashdown', role: 'uncle', years: '1950 – 1984', ill: 'Sudden heart failure', group: 'heart', sex: 'male', living: false, born: 1950, col: 3, row: 3 },
+    { id: 'alex', name: 'Alex Ashdown', role: 'you', years: 'born 1990', sex: 'female', living: true, born: 1990, col: 1, row: 4, me: true },
+    { id: 'lily', name: 'Lily Ashdown', role: 'sister', years: 'born 1993', sex: 'female', living: true, born: 1993, col: 2, row: 4 },
+  ];
+  const COUPLES = [['josiah', 'hannah', ['walter', 'edna']], ['ruth', 'walter', ['arthur', 'thomas']], ['margaret', 'arthur', ['alex', 'lily']]];
+  const GROUPS = {
+    cancer: { label: 'Cancer and growths', c: 'var(--cancer)', from: ['walter', 'edna', 'arthur'], ask: 'Ask about genetic counseling for Lynch syndrome', why: 'Because of Walter Ashdown, grandfather, bowel cancer at 51; Edna Ashdown, great-aunt, womb cancer; and Arthur Ashdown, father, bowel cancer at 49.' },
+    heart: { label: 'Heart and blood vessels', c: 'var(--heart)', from: ['thomas'], ask: 'Ask about checks for inherited heart conditions', why: 'Because of Thomas Ashdown, uncle, who died suddenly of a heart cause at 34.' },
+    sugar: { label: 'Diabetes', c: 'var(--sugar)', from: ['margaret'], ask: 'Ask about diabetes screening', why: 'Because of Margaret Ashdown, mother, diabetes at 55.' },
+  };
+  // How each thread reaches "you": up to a sibling's line, or down from a couple to a child.
+  const ROUTES = {
+    walter: [['down', 'walter', 'arthur'], ['down', 'arthur', 'alex']],
+    edna: [['across', 'edna', 'walter'], ['down', 'walter', 'arthur'], ['down', 'arthur', 'alex']],
+    arthur: [['down', 'arthur', 'alex']],
+    thomas: [['across', 'thomas', 'arthur'], ['down', 'arthur', 'alex']],
+    margaret: [['down', 'margaret', 'alex']],
+  };
+  const byId = Object.fromEntries(PEOPLE.map((p) => [p.id, p]));
+  const tree = $('tree'), svg = $('lines');
+
+  // ---- portraits: the app's own drawn faces, shown as old plates (a long exposure, silver or albumen, an aged rim)
+  function hashStr(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { let s = seed >>> 0; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
+  let plateMode = 'plate';
+  const faceImgs = {};
+
+  function paintFace(cv, p) {
+    const img = faceImgs[p.id];
+    const W = cv.width, H = cv.height, x = cv.getContext('2d', { willReadFrequently: true });
+    x.save();
+    x.clearRect(0, 0, W, H);
+    x.fillStyle = '#0a0a0b'; x.fillRect(0, 0, W, H);
+    if (!img || !img.naturalWidth) { x.restore(); return; }
+    if (plateMode === 'today') {
+      const s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+      x.drawImage(img, (W - img.naturalWidth * s) / 2, (H - img.naturalHeight * s) / 2, img.naturalWidth * s, img.naturalHeight * s);
+      x.restore();
+      return;
+    }
+    const R = rng(hashStr(p.id));
+    const sx = 18, sy = 18, sw = img.naturalWidth - 36, sh = img.naturalHeight - 36;
+    const s = Math.max(W / sw, H / sh), dw = sw * s, dh = sh * s;
+    x.clearRect(0, 0, W, H);
+    x.beginPath(); x.ellipse(W / 2, H / 2, W / 2, H / 2, 0, 0, Math.PI * 2); x.clip();
+    x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+    x.filter = `blur(${(W * 0.008).toFixed(2)}px) brightness(1.35)`;
+    x.drawImage(img, sx, sy, sw, sh, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    x.filter = `blur(${(W * 0.05).toFixed(2)}px)`;
+    x.globalCompositeOperation = 'screen'; x.globalAlpha = 0.3;
+    x.drawImage(cv, 0, 0);
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.filter = 'none';
+    const dark = p.living ? [40, 27, 17] : [15, 17, 23];
+    const mid = p.living ? [146, 112, 78] : [112, 120, 131];
+    const light = p.living ? [244, 220, 180] : [229, 235, 239];
+    const im = x.getImageData(0, 0, W, H), d = im.data, n = rng(hashStr(p.id + 'g'));
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      const o = (j * W + i) * 4;
+      let l = (0.299 * d[o] + 0.587 * d[o + 1] + 0.114 * d[o + 2]) / 255;
+      l = 0.06 + 0.92 * Math.pow(l, 0.74);
+      const ux = (i / W - 0.5) * 2, uy = (j / H - 0.5) * 2, r = Math.sqrt(ux * ux + uy * uy);
+      l *= 1 - 0.6 * clamp((r - 0.48) / 0.52, 0, 1);
+      l = clamp(l + (n() - 0.5) * 0.085, 0, 1);
+      const a = l < 0.5 ? l * 2 : (l - 0.5) * 2, c0 = l < 0.5 ? dark : mid, c1 = l < 0.5 ? mid : light;
+      d[o] = c0[0] + (c1[0] - c0[0]) * a; d[o + 1] = c0[1] + (c1[1] - c0[1]) * a; d[o + 2] = c0[2] + (c1[2] - c0[2]) * a;
+    }
+    x.putImageData(im, 0, 0);
+    let g;
+    if (!p.living) {
+      x.save(); x.globalCompositeOperation = 'screen'; x.translate(W / 2, H / 2); x.scale(1, H / W);
+      for (let k = 0; k < 2; k++) {
+        g = x.createRadialGradient((R() - 0.5) * W * 0.07, (R() - 0.5) * W * 0.07, W * 0.30, 0, 0, W * 0.52);
+        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.45, 'rgba(70,110,190,0.20)'); g.addColorStop(0.68, 'rgba(176,84,152,0.18)'); g.addColorStop(0.86, 'rgba(214,160,70,0.16)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        x.fillStyle = g; x.fillRect(-W, -W, W * 2, W * 2);
+      }
+      x.restore();
+      x.strokeStyle = 'rgba(230,235,240,0.09)'; x.lineWidth = 1;
+      const s0 = W * (0.15 + R() * 0.3);
+      x.beginPath(); x.moveTo(s0, H * 0.08); x.quadraticCurveTo(s0 + W * 0.2, H * 0.4, s0 + W * 0.1 * R(), H * 0.92); x.stroke();
+    }
+    for (let k = 0; k < 9; k++) { x.fillStyle = `rgba(240,235,225,${0.07 + R() * 0.16})`; x.beginPath(); x.arc(R() * W, R() * H, 0.5 + R() * 1.1, 0, Math.PI * 2); x.fill(); }
+    x.save(); x.translate(W / 2, H / 2); x.scale(1, H / W);
+    g = x.createRadialGradient(0, 0, W * 0.40, 0, 0, W * 0.5); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.6)');
+    x.fillStyle = g; x.fillRect(-W, -W, W * 2, W * 2); x.restore();
+    x.restore();
+  }
+  const paintAll = () => { for (const p of PEOPLE) paintFace(p.canvas, p); };
+
+  for (const p of PEOPLE) {
+    const node = document.createElement('div');
+    node.className = 'node' + (p.me ? ' me' : '');
+    node.style.gridColumn = p.col; node.style.gridRow = p.row;
+    const ic = p.group ? `var(--${p.group})` : p.ic;
+    node.innerHTML = `<div class="case"><div class="mat"><div class="plate"><canvas width="216" height="270" role="img" aria-label="Drawn portrait of ${p.name}"></canvas></div></div></div>
+      <span class="nm">${p.name}</span><span class="rl">${p.role}</span><span class="yr">${p.years}</span>${p.ill ? `<span class="il" style="--ic:${ic}"><i></i>${p.ill}</span>` : ''}`;
+    tree.appendChild(node);
+    p.node = node;
+    p.canvas = node.querySelector('canvas');
+    const img = new Image();
+    img.src = `faces/${p.id}.jpg`;
+    faceImgs[p.id] = img;
+    img.decode().then(() => paintFace(p.canvas, p)).catch(() => {});
+  }
+
+  const look = $('look');
+  for (const [k, label] of [['plate', 'As old plates'], ['today', 'As they are today']]) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.dataset.mode = k; b.setAttribute('aria-pressed', String(k === plateMode));
+    b.textContent = label;
+    b.addEventListener('click', () => { plateMode = k; for (const c of look.querySelectorAll('.chip')) c.setAttribute('aria-pressed', String(c.dataset.mode === k)); paintAll(); });
+    look.appendChild(b);
+  }
+
+  // ---- geometry and lines
+  const NS = 'http://www.w3.org/2000/svg';
+  function geo() {
+    const t = tree.getBoundingClientRect(), out = {};
+    for (const p of PEOPLE) {
+      const r = p.node.querySelector('.case').getBoundingClientRect();
+      out[p.id] = { cx: r.left - t.left + r.width / 2, cy: r.top - t.top + r.height / 2, top: r.top - t.top, bottom: r.bottom - t.top, left: r.left - t.left, right: r.right - t.left };
+    }
+    return out;
+  }
+  function couplesOf(id) { return COUPLES.filter(([a, b]) => a === id || b === id); }
+  function junction(G, couple) { const [a, b] = couple; return { x: (G[a].right + G[b].left) / 2, y: G[a].cy }; }
+  function barY(G, couple) { return Math.min(...couple[2].map((c) => G[c].top)) - 18; }
+  function coupleFor(parent, child) { return COUPLES.find(([a, b, kids]) => (a === parent || b === parent) && kids.includes(child)); }
+  function coupleOfChildren(a, b) { return COUPLES.find(([, , kids]) => kids.includes(a) && kids.includes(b)); }
+
+  function routePoints(G, from) {
+    const pts = [[G[from].cx, G[from].cy]];
+    for (const [kind, a, b] of ROUTES[from]) {
+      if (kind === 'down') {
+        const c = coupleFor(a, b), J = junction(G, c), y = barY(G, c);
+        const sideX = J.x < G[a].cx ? G[a].left : G[a].right;
+        pts.push([sideX, G[a].cy], [J.x, J.y], [J.x, y], [G[b].cx, y], [G[b].cx, G[b].top], [G[b].cx, G[b].cy]);
+      } else {
+        const c = coupleOfChildren(a, b), y = barY(G, c);
+        pts.push([G[a].cx, G[a].top], [G[a].cx, y], [G[b].cx, y], [G[b].cx, G[b].top], [G[b].cx, G[b].cy]);
+      }
+    }
+    pts.pop();
+    pts.push([G.alex.cx, G.alex.top]);
+    return pts;
+  }
+  const toD = (pts) => 'M' + pts.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join(' L');
+
+  function drawBase(G) {
+    svg.replaceChildren();
+    for (const c of COUPLES) {
+      const [a, b, kids] = c, J = junction(G, c), y = barY(G, c);
+      const xs = [J.x, ...kids.map((k) => G[k].cx)];
+      let d = `M${G[a].right} ${J.y} L${G[b].left} ${J.y} M${J.x} ${J.y} L${J.x} ${y} M${Math.min(...xs)} ${y} L${Math.max(...xs)} ${y}`;
+      for (const k of kids) d += ` M${G[k].cx} ${y} L${G[k].cx} ${G[k].top}`;
+      const path = document.createElementNS(NS, 'path'); path.setAttribute('d', d); path.setAttribute('class', 'base');
+      svg.appendChild(path);
+    }
+  }
+
+  let active = null, threadAnims = [], threadTimer = 0;
+  function showGroup(key, animate) {
+    active = key;
+    for (const b of document.querySelectorAll('#chips .chip')) b.setAttribute('aria-pressed', String(b.dataset.k === (key || 'all')));
+    threadAnims.forEach((a) => a.cancel()); threadAnims = []; clearTimeout(threadTimer);
+    const G = geo();
+    drawBase(G);
+    tree.classList.toggle('filtering', !!key);
+    for (const p of PEOPLE) {
+      const g = key && GROUPS[key];
+      const inGroup = g && p.group === key;
+      const onPath = g && g.from.includes(p.id);
+      p.node.classList.toggle('off', !!g && !inGroup && !p.me);
+      p.node.classList.toggle('lit', !!inGroup);
+      p.node.style.setProperty('--c', g ? g.c : 'transparent');
+    }
+    const me = byId.alex.node, q = $('q');
+    me.classList.remove('lit');
+    if (!key) { q.classList.add('waiting'); $('qAsk').textContent = 'Choose an illness to see the question it leads to.'; $('qWhy').textContent = ''; q.style.removeProperty('--c'); return; }
+    const g = GROUPS[key];
+    q.style.setProperty('--c', g.c);
+    $('qAsk').textContent = g.ask; $('qWhy').textContent = g.why;
+    let longest = 0;
+    for (const from of g.from) {
+      const d = toD(routePoints(G, from));
+      for (const cls of ['thread glow', 'thread']) {
+        const path = document.createElementNS(NS, 'path');
+        path.setAttribute('d', d); path.setAttribute('class', cls); path.style.setProperty('--c', g.c);
+        svg.appendChild(path);
+        if (animate && !still()) {
+          const len = path.getTotalLength(), dur = Math.max(900, (len / 340) * 1000);
+          longest = Math.max(longest, dur);
+          path.style.strokeDasharray = `${len}`;
+          threadAnims.push(path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: dur, easing: 'cubic-bezier(0.45,0,0.25,1)', fill: 'both' }));
+        }
+      }
+    }
+    if (animate && !still()) {
+      q.classList.add('waiting');
+      threadTimer = setTimeout(() => { me.classList.add('lit'); q.classList.remove('waiting'); }, longest);
+    } else { me.classList.add('lit'); q.classList.remove('waiting'); }
+  }
+
+  const chips = $('chips');
+  for (const [k, label, c] of [['all', 'Everyone', ''], ['cancer', GROUPS.cancer.label, 'var(--cancer)'], ['heart', GROUPS.heart.label, 'var(--heart)'], ['sugar', GROUPS.sugar.label, 'var(--sugar)']]) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.dataset.k = k; b.setAttribute('aria-pressed', 'false');
+    if (c) b.style.setProperty('--c', c);
+    b.innerHTML = `${c ? '<i></i>' : ''}${label}`;
+    b.addEventListener('click', () => showGroup(k === 'all' ? null : k, true));
+    chips.appendChild(b);
+  }
+
+  const settle = () => showGroup(active, false);
+  document.fonts.ready.then(() => { showGroup('cancer', false); new ResizeObserver(settle).observe(tree); });
+  let shown = false;
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !shown && active) { shown = true; showGroup(active, true); } }, { threshold: 0.45 }).observe(tree);
+})();
+</script>
+</body></html>

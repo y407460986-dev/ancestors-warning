@@ -15,7 +15,10 @@ interface ConfirmDialogProps {
   onCancel: () => void;
 }
 
-/** A modal confirmation on the native <dialog> element: focus moves into it, Esc cancels, the page stays inert. */
+/**
+ * A modal confirmation on the native <dialog> element: focus moves into it, Esc cancels, the page stays inert.
+ * It grows in and fades out (`.motion-dialog` in src/motion.css, class G); busy buttons fade to disabled.
+ */
 export function ConfirmDialog({ open, title, children, confirmLabel, cancelLabel, danger = false, busy = false, onConfirm, onCancel }: ConfirmDialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -40,7 +43,7 @@ export function ConfirmDialog({ open, title, children, confirmLabel, cancelLabel
         event.preventDefault();
         if (!busy) onCancel();
       }}
-      className="m-auto w-[min(34rem,calc(100vw-2rem))] rounded-lg border-2 border-rule bg-card p-5 text-ink shadow-xl"
+      className="motion-dialog m-auto w-[min(34rem,calc(100vw-2rem))] rounded-lg border-2 border-rule bg-card p-5 text-ink shadow-xl"
     >
       <h2 id={titleId} className="font-display text-xl">
         {title}

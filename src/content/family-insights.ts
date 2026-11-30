@@ -47,7 +47,7 @@ export const familyInsightsCopy = {
     heading: 'Questions to ask your older relatives',
     intro:
       'Older relatives often remember what no record says. These questions point to the gaps that matter most in ' +
-      'your family record. Ask them while you can.',
+      'your family record.',
     ask: {
       missingParents: (name: unknown = '', isMe: unknown = false): string =>
         isMe === true
@@ -67,15 +67,16 @@ export const familyInsightsCopy = {
     },
     why: {
       'missing-parents': 'A whole branch of the family is missing here. Illnesses on that side count too.',
-      'unknown-person': 'This person is only a placeholder in your family record.',
+      'unknown-person': 'This relative has no name or details in your family record yet.',
       'cause-unknown': 'Without a cause of death, this relative cannot count in your questions for the doctor.',
       'age-unknown': 'Some questions for your doctor depend on how young a relative was when an illness was found.',
       'unclear-term': 'This old term does not say exactly what the illness was.',
       unconfirmed: 'This illness is marked as only possible. A record would make your questions more certain.',
     },
     notePrefix: 'Note from our glossary:',
-    none: 'No gaps found in what is recorded so far. Add more relatives and more questions will appear here.',
+    none: 'Nothing is missing in what is recorded so far. As you add relatives, questions to ask will appear here.',
     print: 'Print these questions',
+    writeAnswer: 'Write down the answer',
     // Extra keys (design.md D1).
     noMe: 'Start with yourself on “My family”. Then questions for your older relatives appear here.',
     goToFamily: 'Go to My family',
@@ -95,8 +96,8 @@ export const familyInsightsCopy = {
       const first = trimmed.split(/\s+/)[0] as string;
       return `Dear ${first},`;
     },
-    // Extra keys (design.md D1).
-    back: 'Back',
+    // Extra keys (design.md D1). Step 12 W: the way back names its place.
+    back: 'Back to Questions for your doctor',
     none:
       'No letters to write yet. A letter appears here for each living blood relative who has questions to bring to ' +
       'their own doctor.',
@@ -106,11 +107,9 @@ export const familyInsightsCopy = {
     printLabel: (name: unknown = ''): string => `Print this letter: ${nameOr(name, 'a relative')}`,
     copy: 'Copy the letter text',
     copyLabel: (name: unknown = ''): string => `Copy the letter text: ${nameOr(name, 'a relative')}`,
-    copied: (name: unknown = ''): string =>
-      `The letter to ${nameOr(name, 'your relative')} was copied. You can paste it into an email or a message.`,
-    copyFailed:
-      'The letter could not be copied here. Please select the text of the letter with your mouse or finger, then copy ' +
-      'it by hand.',
+    // Step 12 B6, W: shown on the button itself for two seconds.
+    copied: 'Copied',
+    copyFailed: 'The letter could not be copied here. Please select its text and copy it yourself.',
     letterLabel: (name: unknown = ''): string => `Letter to ${nameOr(name, 'a relative')}`,
     questionsLabel: 'Questions you could ask your doctor',
     closing: 'With love,',
@@ -131,7 +130,7 @@ export const familyInsightsCopy = {
   },
 
   groups: {
-    heading: 'Colour by illness',
+    heading: 'Highlight by illness',
     label: (group: unknown = ''): string => lookup(GROUP_LABELS, group),
     // Extra keys (design.md D1).
     legendLabel: 'Choose an illness group to see who in the tree had it.',

@@ -1,0 +1,825 @@
+/*
+ * The motion language (Step 10, kickoff/acceptance/10-motion.md; .kiro/steering/visual-style.md, "Motion").
+ * Motion explains what happened: where a thing came from, where it went, what it belongs to. One class of state
+ * change has one treatment everywhere. Only cheap properties move; colours come from the theme in src/index.css, so
+ * a later costume can restyle colours without touching motion.
+ *
+ * Rules for every transition and animation in src/ (checked by src/ui/motion/motion-css.test.ts):
+ * times and curves come from the tokens below only; only opacity, transform (and translate, scale, rotate), filter,
+ * colours, box-shadow, SVG paint, display/overlay/visibility move, and grid-template-rows only in .disclosure;
+ * loops and smooth scrolling only under `prefers-reduced-motion: no-preference`; print has no motion.
+ */
+:root {
+  --motion-press: 90ms;
+  --motion-quick: 160ms;
+  --motion-base: 240ms;
+  --motion-exit: 160ms;
+  --motion-tab: 160ms;
+  --motion-page: 280ms;
+  --motion-develop: 700ms;
+  --motion-flash: 900ms;
+  --motion-sweep: 1400ms;
+  --motion-delay: 200ms;
+  --motion-stagger: 30ms;
+  --motion-stagger-max: 300ms;
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --motion-linear: linear;
+  --motion-rise: 8px;
+  --motion-shift: 16px;
+  --motion-press-scale: 0.97;
+  --motion-zoom: 0.96;
+}
+
+/* Step 12 M5: the press of a big card, 0.99 with motion; unset (so 1) under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --motion-press-scale-large: 0.99;
+  }
+}
+
+/* Reduced motion: fades and colour changes stay; movement, zoom and staggering go. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-rise: 0px;
+    --motion-shift: 0px;
+    --motion-press-scale: 1;
+    --motion-zoom: 1;
+    --motion-stagger: 0ms;
+    --motion-stagger-max: 0ms;
+  }
+}
+
+/* ---------- A: hover and press. The focus ring (outline) is never animated. ---------- */
+:where(button, a[href], summary) {
+  transition-property: transform, opacity;
+  transition-duration: var(--motion-quick);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+/* B: a selected or pressed state changes colour on every kind of pointer. */
+:where(button[aria-pressed], button[aria-current], button[aria-expanded], .site-nav button) {
+  transition-property: transform, opacity, color, background-color, border-color, box-shadow;
+}
+
+/* Hover colours only where a pointer can hover, so a tap never leaves a control looking hovered. */
+@media (hover: hover) {
+  :where(button, a[href], summary) {
+    transition-property: transform, opacity, color, background-color, border-color, text-decoration-color, box-shadow;
+  }
+}
+
+:where(button:not(:disabled), summary):active {
+  transform: scale(var(--motion-press-scale));
+  transition-duration: var(--motion-press);
+}
+
+/* M5: a text link answers a press with opacity, never with scale (its underline would shake). */
+:where(a[href], .text-link):active {
+  opacity: 0.7;
+  transition-duration: var(--motion-press);
+}
+
+/* M5: the big cards press only a little: the tree's cards, and a person card when the press is on the card itself. */
+.tree-card:not(:disabled):active,
+.person-card:active:not(:has(:is(button, a, summary, input, select, textarea, label):active)) {
+  transform: scale(var(--motion-press-scale-large, 1));
+  transition-duration: var(--motion-press);
+}
+
+/* Colours of other things that turn on or off: a selected field card, the drop zone, chips. */
+.motion-colors {
+  transition-property: color, background-color, border-color, box-shadow, opacity;
+  transition-duration: var(--motion-quick);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+/* B: the selected box on the certificate changes its fill and stroke width. */
+.cert-field-box {
+  transition-property: fill, fill-opacity, stroke, stroke-width;
+  transition-duration: var(--motion-quick);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+/* K: an input's border moves to the warning colour; a re-read value flashes (H). */
+:where(input, select, textarea) {
+  transition-property: border-color, background-color, box-shadow;
+  transition-duration: var(--motion-quick);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+/* H and M: a value the machine replaced, or the card a link landed on, fades its highlight off. */
+.motion-flash-target {
+  transition-property: border-color, background-color;
+  transition-duration: var(--motion-quick), var(--motion-flash);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+.motion-flash-target[data-flash] {
+  background-color: var(--ghost-soft);
+  transition-duration: 0s;
+}
+
+/* ---------- C: a small thing appears in place. ---------- */
+.motion-appear {
+  transition-property: opacity, translate;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+@starting-style {
+  .motion-appear {
+    opacity: 0;
+    translate: 0 calc(var(--motion-rise) / -2);
+  }
+}
+
+/* A text in a reserved line only cross-fades; `data-delayed` waits first (U5: no flash for quick work). */
+.motion-fade {
+  transition-property: opacity;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+.motion-fade[data-delayed] {
+  transition-delay: var(--motion-delay);
+}
+
+@starting-style {
+  .motion-fade {
+    opacity: 0;
+  }
+}
+
+/* Content that replaces other content in place (the tree's person details). */
+.motion-swap {
+  transition-property: opacity;
+  transition-duration: var(--motion-quick);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+@starting-style {
+  .motion-swap {
+    opacity: 0;
+  }
+}
+
+/* ---------- D: a panel expands under its control (Disclosure in src/ui/motion). ---------- */
+.disclosure {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition-property: grid-template-rows, opacity;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+@starting-style {
+  .disclosure {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+.disclosure[data-state='closing'] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition-duration: var(--motion-exit);
+  transition-timing-function: var(--motion-ease-in);
+}
+
+/* Step 12b Q3: a panel the page restores as it arrives (a returning visit) is simply there, with no entrance. */
+.disclosure[data-appear='instant'] {
+  transition: none;
+}
+/* Clip only while animating, so focus rings are not cut off at rest. */
+.disclosure[data-animating] > .disclosure-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ---------- H: a value that changes in place (ChangingText). ---------- */
+.changing-text {
+  font-variant-numeric: tabular-nums;
+}
+
+.changing-text-value {
+  display: inline-block;
+  transition-property: opacity, translate;
+  transition-duration: var(--motion-quick);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+@starting-style {
+  .changing-text-value[data-direction] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    .changing-text-value[data-direction='up'] {
+      translate: 0 0.35em;
+    }
+
+    .changing-text-value[data-direction='down'] {
+      translate: 0 -0.35em;
+    }
+  }
+}
+
+/* A tick that draws in when it mounts (CheckMark). */
+.check-mark {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -0.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.check-mark path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition-property: stroke-dashoffset;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+@starting-style {
+  .check-mark path {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ---------- G: dialogs (ConfirmDialog, native <dialog>). ---------- */
+dialog.motion-dialog {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transition-property: opacity, translate, scale, display, overlay;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease-out);
+  transition-behavior: allow-discrete;
+}
+
+dialog.motion-dialog:not([open]) {
+  opacity: 0;
+  scale: 0.98;
+  transition-duration: var(--motion-exit);
+  transition-timing-function: var(--motion-ease-in);
+}
+
+@starting-style {
+  dialog.motion-dialog[open] {
+    opacity: 0;
+    translate: 0 var(--motion-rise);
+    scale: var(--motion-zoom);
+  }
+}
+
+dialog.motion-dialog::backdrop {
+  opacity: 1;
+  transition-property: opacity, display, overlay;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease-out);
+  transition-behavior: allow-discrete;
+}
+
+dialog.motion-dialog:not([open])::backdrop {
+  opacity: 0;
+  transition-duration: var(--motion-exit);
+  transition-timing-function: var(--motion-ease-in);
+}
+
+@starting-style {
+  dialog.motion-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.motion-dialog:not([open]) {
+    scale: 1;
+  }
+}
+
+/* ---------- I: loading and progress. ---------- */
+.motion-bar {
+  position: relative;
+  overflow: hidden;
+  height: 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 9999px;
+  background-color: var(--ghost-soft);
+}
+
+.motion-bar-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background-color: var(--ghost);
+  transition-property: transform, opacity;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-linear);
+}
+
+/* M8: one bar for every stage: the sweep (soft at both ends) and the fill cross-fade in it. */
+.motion-bar-sweep {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 40%;
+  background-image: linear-gradient(to right, transparent, var(--ghost) 35%, var(--ghost) 65%, transparent);
+  opacity: 0.7;
+  transform: translateX(-100%);
+  transition-property: opacity;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+.motion-bar[data-stage='download'] .motion-bar-sweep,
+.motion-bar[data-stage='work'] .motion-bar-fill {
+  opacity: 0;
+}
+
+/* Under reduced motion the bar stands still. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-bar-sweep {
+    width: 100%;
+    opacity: 0.35;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-bar-sweep {
+    animation: motion-sweep var(--motion-sweep) var(--motion-ease-in-out) infinite;
+  }
+
+  /* The box being re-read on the certificate: a dashed outline that keeps moving. */
+  .motion-marching {
+    animation: motion-march var(--motion-sweep) var(--motion-linear) infinite;
+  }
+}
+
+@keyframes motion-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes motion-march {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/*
+ * ---------- J: work completes. Items of a new read come in order, once. ----------
+ * One-shot entrances fill backwards only: an item waits hidden for its turn, and nothing is held once it is done.
+ */
+.motion-stagger {
+  animation: motion-enter var(--motion-base) var(--motion-ease-out) backwards;
+  animation-delay: min(calc(var(--motion-i) * var(--motion-stagger)), var(--motion-stagger-max));
+}
+
+.motion-stagger-fade {
+  animation: motion-fade-in var(--motion-base) var(--motion-ease-out) backwards;
+  animation-delay: min(calc(var(--motion-i) * var(--motion-stagger)), var(--motion-stagger-max));
+}
+
+@keyframes motion-enter {
+  from {
+    opacity: 0;
+    translate: 0 var(--motion-rise);
+  }
+}
+
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- U1: people a commit added or changed, once, on mount. ---------- */
+[data-fresh='new-dead'] {
+  animation: motion-develop var(--motion-develop) var(--motion-ease-out) backwards;
+}
+
+[data-fresh='new-living'] {
+  animation: motion-enter var(--motion-base) var(--motion-ease-out) backwards;
+}
+
+[data-fresh='changed'] {
+  animation: motion-flash-card var(--motion-flash) var(--motion-ease-out);
+}
+
+/* An old photograph developing: from nothing, through sepia, to the card. */
+@keyframes motion-develop {
+  from {
+    opacity: 0;
+    filter: sepia(1) contrast(0.8);
+  }
+
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@keyframes motion-flash-card {
+  from {
+    background-color: var(--ghost-soft);
+  }
+}
+
+/* ---------- N: tree states. ---------- */
+.tree-card {
+  transition-property: transform, color, background-color, border-color, box-shadow;
+  transition-duration: var(--motion-quick);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+.tree-card span {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: var(--motion-quick);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+/* The chosen group's band along the top of a card grows from the left. */
+.tree-card .tree-band {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition-property: transform, background-color;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+.tree-card .tree-band[data-on] {
+  transform: scaleX(1);
+}
+
+/* Cards behind a question: their warning ring arrives with one soft glow. */
+.tree-card[data-highlighted] {
+  animation: motion-glow var(--motion-develop) var(--motion-ease-out);
+}
+
+@keyframes motion-glow {
+  from {
+    box-shadow:
+      0 0 0 2px var(--page),
+      0 0 0 6px var(--warning),
+      0 0 12px 2px var(--warning);
+  }
+
+  to {
+    box-shadow:
+      0 0 0 2px var(--page),
+      0 0 0 6px var(--warning),
+      0 0 0 0 transparent;
+  }
+}
+
+/* ---------- E and F: view transitions (runViewTransition sets data-motion on <html>). ---------- */
+.site-header {
+  view-transition-name: site-header;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* B: the current tab's pill glides to the new tab. */
+  .site-nav .nav-pill {
+    view-transition-name: nav-current;
+  }
+
+  /*
+   * E: during a list change the cards near the middle of the view (marked `data-vt` by runViewTransition, Step 11
+   * P1) have their own name, so they slide to their new place; every other card cross-fades with the page.
+   */
+  :root[data-motion='change'] .person-card[data-vt],
+  :root[data-motion='change'] .tree-card[data-vt] {
+    view-transition-name: var(--vt-name);
+  }
+
+  :root[data-motion='change'] .tree-lines {
+    view-transition-name: tree-lines;
+  }
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--motion-base);
+  animation-timing-function: var(--motion-ease-out);
+}
+
+:root[data-motion='tab']::view-transition-group(*),
+:root[data-motion='tab']::view-transition-old(*),
+:root[data-motion='tab']::view-transition-new(*) {
+  animation-duration: var(--motion-tab);
+}
+
+:root[data-motion='tab']::view-transition-group(nav-current),
+:root[data-motion='change']::view-transition-group(*) {
+  animation-timing-function: var(--motion-ease-in-out);
+}
+
+/* A new card plays its own entrance (U1); a removed one fades out quickly. */
+:root[data-motion='change']::view-transition-new(*):only-child {
+  animation: none;
+}
+
+:root[data-motion='change']::view-transition-old(*):only-child {
+  animation-duration: var(--motion-exit);
+  animation-timing-function: var(--motion-ease-in);
+}
+
+/* F: push goes one level deeper, pop comes back. Only these pseudo-elements move sideways. */
+:root[data-motion='push']::view-transition-group(*),
+:root[data-motion='push']::view-transition-old(*),
+:root[data-motion='push']::view-transition-new(*),
+:root[data-motion='pop']::view-transition-group(*),
+:root[data-motion='pop']::view-transition-old(*),
+:root[data-motion='pop']::view-transition-new(*) {
+  animation-duration: var(--motion-page);
+}
+
+:root[data-motion='push']::view-transition-old(root) {
+  animation: motion-leave-to-start var(--motion-page) var(--motion-ease-out) both;
+}
+
+:root[data-motion='push']::view-transition-new(root) {
+  animation: motion-arrive-from-end var(--motion-page) var(--motion-ease-out) both;
+}
+
+:root[data-motion='pop']::view-transition-old(root) {
+  animation: motion-leave-to-end var(--motion-page) var(--motion-ease-out) both;
+}
+
+:root[data-motion='pop']::view-transition-new(root) {
+  animation: motion-arrive-from-start var(--motion-page) var(--motion-ease-out) both;
+}
+
+@keyframes motion-arrive-from-end {
+  from {
+    opacity: 0;
+    transform: translateX(var(--motion-shift));
+  }
+}
+
+@keyframes motion-leave-to-start {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--motion-shift) / -2));
+  }
+}
+
+@keyframes motion-arrive-from-start {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--motion-shift) / -2));
+  }
+}
+
+@keyframes motion-leave-to-end {
+  to {
+    opacity: 0;
+    transform: translateX(var(--motion-shift));
+  }
+}
+
+/*
+ * ---------- Step 11: the haunted house (.haunt*, src/ui/haunt). ----------
+ * The pictures are lit by the stage's own loop (eased with approach(), at most once per frame). Here: a picture fades
+ * in once it is ready (C), the flame shows and hides in --motion-quick, and its flicker loops slowly, by at most 10 %,
+ * only when motion is welcome (E2).
+ */
+.haunt-canvas {
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+.haunt-canvas[data-ready] {
+  opacity: 1;
+}
+
+.haunt-flame {
+  transition-property: opacity;
+  transition-duration: var(--motion-quick);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+/*
+ * While the record loads, the header waits unseen for at most --motion-delay (like "Loading…", U5), so it appears at
+ * its final height: tall with no people recorded, normal otherwise. No layout shift on the first visit.
+ */
+.haunt-wait[data-loading] > * {
+  animation: haunt-wait 0s var(--motion-delay) backwards;
+}
+
+@keyframes haunt-wait {
+  from {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .haunt-flame {
+    animation: haunt-flicker var(--motion-sweep) var(--motion-ease-in-out) infinite alternate;
+  }
+
+  .haunt-flame::before {
+    animation: haunt-glow var(--motion-sweep) var(--motion-ease-in-out) infinite alternate-reverse;
+  }
+}
+
+@keyframes haunt-flicker {
+  from {
+    scale: 1;
+  }
+
+  to {
+    scale: 0.95 1.04;
+  }
+}
+
+@keyframes haunt-glow {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.9;
+  }
+}
+
+/* ---------- O: print. Everything in its final state. ---------- */
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/*
+ * ---------- Step 12 (kickoff/acceptance/12-ease.md; .kiro/specs/ease/) ----------
+ */
+
+/* M1: the current tab's pill is an empty background behind the text (it carries `nav-current`), so letters are never
+   stretched while it glides. The button keeps its own border; the label sits above the pill. */
+.nav-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--ink);
+}
+
+.nav-count {
+  display: inline-flex;
+  min-width: 1.5rem;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 9999px;
+  padding: 0 0.4rem;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+/* N2: a small working mark while the reader reads, a dot when a read is ready for you. */
+.nav-working,
+.nav-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--ghost);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-working {
+    animation: nav-working var(--motion-sweep) var(--motion-ease-in-out) infinite alternate;
+  }
+}
+
+@keyframes nav-working {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* B1: Undo / Redo beside the save status. */
+.undo-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 0.375rem;
+  background-color: var(--card);
+  padding: 0.25rem 0.75rem;
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .undo-button:hover {
+    border-color: var(--ink);
+  }
+}
+
+/* B3: the chevron of a control that opens a panel turns when it is open; the open control has its own border colour. */
+.chevron {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  margin-inline-start: 0.5rem;
+  vertical-align: -0.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition-property: rotate;
+  transition-duration: var(--motion-quick);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+[aria-expanded='true'] > .chevron {
+  rotate: 180deg;
+}
+
+button[aria-expanded='true']:not(.site-nav button) {
+  border-color: var(--ghost);
+}
+
+/* M7: a label or note that leaves fades out (Fade); a first appearance fades in. */
+.motion-presence {
+  display: inline-block;
+  opacity: 1;
+  transition-property: opacity;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+.motion-presence[data-state='closing'] {
+  opacity: 0;
+  transition-duration: var(--motion-exit);
+  transition-timing-function: var(--motion-ease-in);
+}
+
+@starting-style {
+  .motion-presence {
+    opacity: 0;
+  }
+}
+
+/* M8: two texts in one place (CrossFade): the old one fades out while the new one fades in. */
+.cross-fade {
+  display: inline-grid;
+}
+
+.cross-fade-item {
+  grid-area: 1 / 1;
+  opacity: 1;
+  transition-property: opacity;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+.cross-fade-item[data-leaving] {
+  opacity: 0;
+  transition-duration: var(--motion-exit);
+  transition-timing-function: var(--motion-ease-in);
+}
+
+@starting-style {
+  .cross-fade-item {
+    opacity: 0;
+  }
+}
+
+/* M3: the fictional banner has its own name, so a deeper page that slides in or out leaves it still. */
+.fictional-banner {
+  view-transition-name: fictional-banner;
+}
+
+:root[data-motion='push']::view-transition-group(fictional-banner),
+:root[data-motion='pop']::view-transition-group(fictional-banner) {
+  animation-duration: 0s;
+}

@@ -34,7 +34,7 @@ export function BrokenRecordPanel({ json, onStartOver }: BrokenRecordPanelProps)
         open={confirming}
         title={copy.broken.startOverTitle}
         confirmLabel={copy.broken.startOverConfirm}
-        cancelLabel={copy.common.cancel}
+        cancelLabel={copy.common.keep}
         danger
         onConfirm={() => {
           setConfirming(false);

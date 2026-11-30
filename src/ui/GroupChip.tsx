@@ -23,7 +23,7 @@ export function GroupMark({ group, className = '' }: { group: ConditionGroup; cl
   return (
     <span
       aria-hidden="true"
-      className={`inline-block h-3 w-3 shrink-0 rounded-sm border border-card ${GROUP_MARK[group]} ${className}`}
+      className={`motion-colors inline-block h-3 w-3 shrink-0 rounded-sm border border-card ${GROUP_MARK[group]} ${className}`}
     />
   );
 }
@@ -36,7 +36,7 @@ export function GroupChip({ group, muted = false }: { group: ConditionGroup; mut
   return (
     <span
       className={
-        'flex w-full items-start gap-1.5 rounded border px-1.5 py-0.5 text-xs leading-4 ' +
+        'motion-colors flex w-full items-start gap-1.5 rounded border px-1.5 py-0.5 text-xs leading-4 ' +
         (muted ? 'border-rule' : GROUP_BORDER[group])
       }
     >

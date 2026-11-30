@@ -1,0 +1,79 @@
+# Implementation Plan
+Order (from the user): P1, then L and F, then the pure files of R, then C, then S. No new dependencies, no other copy changes, only the K6 paths, no commit. `STEP11_DONE` is created last.
+- [x] 1. P1: the long list
+  - [x] 1.1 Add `nearestInView` to `src/ui/motion/helpers.ts` and export it from `index.ts`
+    - _Requirements: 1.1, 1.2_
+  - [x] 1.2 `runViewTransition`: for `change`, mark the picked `.person-card`/`.tree-card` with `data-vt` before the capture and after `update`, remove the marks when it settles; skip without `querySelectorAll`
+    - _Requirements: 1.3, 1.4_
+  - [x] 1.3 `src/motion.css`: per-card names only for `[data-vt]` cards
+    - _Requirements: 1.5_
+  - [x] 1.4 Tests: `nearestInView` examples and property; marks with a fake document
+    - **Property 1: The cards that keep their names are the nearest visible ones**
+    - **Property 2: Marks come and go with their transition**
+    - **Validates: Requirements 1.1–1.4**
+- [x] 2. L and F: colours, lamp, font
+  - [x] 2.1 `src/index.css`: night tokens in `:root`, day tokens in `:root[data-lamp='day']`, `--brass`, `--wood`, `color-scheme`; remove `prefers-color-scheme`; night dialog backdrop; print hides `.haunt`
+    - _Requirements: 2.1, 11.10, 11.11_
+  - [x] 2.2 `src/ui/haunt/lamp.ts` (pure) and `lamp-store.ts`; `main.tsx` sets `data-lamp` before the first render
+    - _Requirements: 2.3, 2.5_
+  - [x] 2.3 `@font-face` ×2, `--font-display`, `lining-nums`, heading line height, the preload in `index.html`; take `font-display` out of buttons, labels, legends, h4, chips and medical text; names at 18 px, weight 400
+    - _Requirements: 3.1–3.4_
+  - [x] 2.4 `colours.test.ts` and `lamp.test.ts`
+    - **Property 9: Both lamps are readable**
+    - **Validates: Requirements 2.1, 2.2, 2.5, 12.5**
+- [x] 3. R: the pure files
+  - [x] 3.1 `heights.ts`
+    - _Requirements: 4.1–4.4_
+  - [x] 3.2 `look.ts`
+    - _Requirements: 5.1–5.5_
+  - [x] 3.3 `bake.ts`
+    - _Requirements: 6.1–6.3_
+  - [x] 3.4 `shade.ts` and `shader.ts`
+    - _Requirements: 7.1–7.4_
+  - [x] 3.5 `scene.ts`
+    - _Requirements: 8.1–8.6_
+  - [x] 3.6 Unit and property tests for every R function
+    - **Property 3: The shape maths is bounded and exact**
+    - **Property 4: A face never depends on illnesses, names or places**
+    - **Property 5: Baked bytes are the R pixel formula**
+    - **Property 6: The candle lights, never blinds**
+    - **Property 7: The shader only lights baked bytes**
+    - **Property 8: Scene maths behaves at its edges**
+    - **Validates: Requirements 4–8, 12.3**
+- [x] 4. C: the pieces
+  - [x] 4.1 `bake.worker.ts` and `bake-client.ts` (cache, main-thread fallback when idle)
+    - _Requirements: 9.3_
+  - [x] 4.2 `renderer.ts`: the only WebGL context, texture cache, `drawImage` copies, `shade()` fallback, context loss
+    - _Requirements: 9.1, 9.2_
+  - [x] 4.3 `stage.ts`: one loop, `needsFrame`, measuring once per frame, one passive pointer listener, drift, touch, reduced motion, blackout, flame and veil
+    - _Requirements: 9.4–9.7, 10.5, 11.8_
+  - [x] 4.4 `Portrait`, `CoveredFace`, `PaperFace`, `LampSwitch`, `HauntLayer`, `index.ts`; frame, scene, paper, flame and veil CSS (`.haunt*` motion in `motion.css`)
+    - _Requirements: 9.4, 10.1–10.5_
+  - [x] 4.5 `src/content/haunting.ts` (T) and `haunting-copy.test.ts`
+    - _Requirements: 13.1_
+- [x] 5. S: the places
+  - [x] 5.1 Header: `CoveredFace` (tall with no people; not on the medical pages), `LampSwitch`, `HauntLayer`
+    - _Requirements: 10.2, 10.4, 11.1, 12.4_
+  - [x] 5.2 My family and Ask your elders: `list` portraits
+    - _Requirements: 11.2_
+  - [x] 5.3 Tree: `CARD`, the wall, `TreePersonButton` with portrait and states, watchers, the legend
+    - _Requirements: 11.3–11.5_
+  - [x] 5.4 Person details: the findings and "Open Questions for your doctor" (scroll, focus, flash)
+    - _Requirements: 11.6_
+  - [x] 5.5 Reader: the paper sheets in the progress panel and above the answers
+    - _Requirements: 11.7_
+  - [x] 5.6 The blackout after saving a certificate (`newlyRecordedDead`, skip on key/press/wheel/touch, no develop on top), and the cross-fade otherwise
+    - _Requirements: 11.8, 11.9_
+  - [x] 5.7 `haunt-sources.test.ts` and the updated `tree-geometry.test.ts`, `family-view.test.ts`
+    - **Property 10: The house keeps its promises**
+    - **Validates: Requirements 9.1, 9.3, 11.11, 12.4, 13.1, 13.2**
+- [x] 6. Steering
+  - [x] 6.1 `visual-style.md`: the new theme, palette and type lines, keep "Spooky is the costume…" and `## Motion`
+    - _Requirements: 13.3_
+  - [x] 6.2 `structure.md`: `src/ui/haunt/` and `src/content/haunting.ts`
+    - _Requirements: 13.3_
+- [x] 7. Final checkpoint
+  - Run `npm run typecheck`, `npm test -- --run`, `npm run build` (no 500 kB warning), `npm run validate:glossary`, `npm run check:copy`, `npm run check:repo`
+  - Check in headless Chrome: P1 on 40 people; the path (tall header → example family → tree → Kane sample → answers → save → blackout → skip); daylight, 375 px, reduced motion, no WebGL, print
+  - Fill in "How each spooky element helps" (file:line) and "Verification" in `design.md`; confirm only K6 paths changed; create the empty `STEP11_DONE` last
+  - _Requirements: 13.4_
