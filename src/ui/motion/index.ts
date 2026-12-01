@@ -27,6 +27,8 @@ export type {
   FreshMap,
 } from './helpers';
 export { usePresence } from './use-presence';
+export { flyText } from './flight';
+export type { FlightEnd } from './flight';
 export { Disclosure } from './Disclosure';
 export { ChangingText } from './ChangingText';
 export { CheckMark } from './CheckMark';

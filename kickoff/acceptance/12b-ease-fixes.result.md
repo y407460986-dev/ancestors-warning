@@ -44,6 +44,9 @@ Five findings marked blocking, each checked by me against the code and real; all
 
 Of the five suggestions one is adopted: a corrected read kept behind *Back to the last certificate* and not added counts as unsaved work. Not adopted (none can lose or change a record): the certificate relation left blank by Redo ends in the parent-limit error; the highlight banner keeps its old text during its 160 ms exit; an untouched Add-a-relative form loses its shown default when typing starts after Redo; a returning visitor with no hint yet (the first visit after this release) sees the header settle once.
 
+## Live (2026-11-30, commit `767c385`, https://ancestors-warning.vercel.app)
+The live headers (COOP, COEP, CSP) as before; it serves the build of the commit. The Step 12 hand path by real clicks against the live site, 30 of 32: the two checks made 1.8 s after pressing the sample (the working mark and the Cancel line) came before this machine's slow connection had fetched the sample and the reading tools; the read then finished (263 s, the first download of the reading tools here) and every later check passed, Q1 and Q2 included.
+
 ## Contract issues accepted
 Kiro's 27–35 as written, and 36: with only a father recorded a second father may still be added, so R4's scenario needs both parents recorded first.
 

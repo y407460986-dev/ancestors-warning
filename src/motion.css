@@ -19,6 +19,7 @@
   --motion-develop: 700ms;
   --motion-flash: 900ms;
   --motion-sweep: 1400ms;
+  --motion-flight: 900ms;
   --motion-delay: 200ms;
   --motion-stagger: 30ms;
   --motion-stagger-max: 300ms;
@@ -665,6 +666,105 @@ dialog.motion-dialog:not([open])::backdrop {
 }
 
 /* ---------- O: print. Everything in its final state. ---------- */
+/* ---------- Step 13: the reading room ---------- */
+
+/* A: the lit desk fades in once it is ready (at least 500 ms, Step 11 E). */
+.reading-desk-sheet > canvas {
+  opacity: 0;
+  transition: opacity var(--motion-develop) var(--motion-ease-out);
+}
+
+.reading-desk[data-mode='lit'] .reading-desk-sheet > canvas {
+  opacity: 1;
+}
+
+/* W: the scan passes once; each box comes in and glows as it is reached; each word's place shows its text as the
+   word lands; the cause's modern words are written in after it. */
+.word-target {
+  transition: color var(--motion-base) var(--motion-ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise-scan {
+    animation: rise-scan var(--motion-sweep) var(--motion-linear) var(--rise-lead) both;
+  }
+
+  .cert-field-box.rise-box {
+    animation: motion-fade-in var(--motion-quick) var(--motion-ease-out) var(--rise-at) backwards;
+  }
+
+  .rise-glow {
+    animation: rise-glow var(--motion-flash) var(--motion-ease-out) var(--rise-at) both;
+  }
+
+  .pen-write::after {
+    animation: pen-write var(--motion-develop) var(--motion-ease-in-out) var(--pen-at) backwards;
+  }
+}
+
+@keyframes rise-scan {
+  0% {
+    transform: translateY(var(--scan-from));
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(var(--scan-to));
+    opacity: 0;
+  }
+}
+
+@keyframes rise-glow {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.32;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pen-write {
+  from {
+    transform: scaleX(1);
+  }
+}
+
+/* T: each piece of a thread draws in its turn, so every thread reaches me after --motion-sweep; then my ring. */
+@media (prefers-reduced-motion: no-preference) {
+  .tree-thread,
+  .tree-thread-glow {
+    stroke-dashoffset: var(--len);
+    animation: thread-draw calc(var(--motion-sweep) * var(--part)) var(--motion-linear) calc(var(--motion-sweep) * var(--from)) forwards;
+  }
+
+  .tree-wall[data-threads] .tree-card[data-me] .haunt-portrait {
+    animation: thread-arrive var(--motion-develop) var(--motion-ease-out) var(--motion-sweep) backwards;
+  }
+}
+
+@keyframes thread-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes thread-arrive {
+  from {
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.55),
+      0 3px 0 rgb(0 0 0 / 0.35),
+      0 0 0 0 var(--thread);
+  }
+}
+
 @media print {
   *,
   *::before,

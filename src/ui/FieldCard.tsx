@@ -19,6 +19,10 @@ interface FieldCardProps {
   rereadFailed: boolean;
   /** Step 12 B5: this detail needs checking and was not confirmed yet. */
   toCheck: boolean;
+  /** Step 13 W3: its word is still flying from the certificate; the text shows when it lands. */
+  awaiting?: boolean;
+  /** Step 13 W4: the glossary's modern words for this cause are written in, starting after this many ms. */
+  penAt?: number | null;
   onSelect: (key: FieldKey) => void;
   onType: (key: FieldKey, text: string) => void;
   onToggleDraw: (key: FieldKey) => void;
@@ -33,7 +37,7 @@ const smallButton =
   'inline-flex min-h-11 items-center rounded-md border px-4 py-2 border-rule bg-page text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-50';
 
 export function FieldCard(props: FieldCardProps) {
-  const { field, index, selected, drawing, busy, disabled, rereadFailed, toCheck, onSelect, onType, onToggleDraw, onLooksRight, cardRef } = props;
+  const { field, index, selected, drawing, busy, disabled, rereadFailed, toCheck, awaiting = false, penAt = null, onSelect, onType, onToggleDraw, onLooksRight, cardRef } = props;
   const id = useId();
   const key = field.key;
   const title = copy.fields.titles[key];
@@ -59,8 +63,9 @@ export function FieldCard(props: FieldCardProps) {
 
   const describedBy = [hint !== undefined ? `${id}-hint` : null, `${id}-source`].filter(Boolean).join(' ');
   const inputClass =
-    'motion-flash-target mt-2 block min-h-11 w-full rounded-md border bg-page px-3 py-2 text-base text-ink ' +
-    (toCheck ? 'border-warning' : 'border-rule');
+    'motion-flash-target word-target mt-2 block min-h-11 w-full rounded-md border bg-page px-3 py-2 text-base text-ink ' +
+    (toCheck ? 'border-warning' : 'border-rule') +
+    (awaiting ? ' word-awaiting' : '');
   // H4: "Draw a box" only on the selected card and on details that need checking.
   const showDraw = selected || field.needsReview || drawing;
   const change = (text: string) => {
@@ -152,7 +157,15 @@ export function FieldCard(props: FieldCardProps) {
         )}
       </div>
 
-      {isCause && <GlossaryNotes text={field.text} unknownReady={mayShowUnknown(draft, settled)} />}
+      {/* The same wrapper with or without the pen, so the notes are not opened again when the pen is put away. */}
+      {isCause && (
+        <div
+          className={penAt === null ? undefined : 'pen-write'}
+          style={penAt === null ? undefined : ({ '--pen-at': `${Math.round(penAt)}ms` } as CSSProperties)}
+        >
+          <GlossaryNotes text={field.text} unknownReady={mayShowUnknown(draft, settled)} />
+        </div>
+      )}
     </li>
   );
 }

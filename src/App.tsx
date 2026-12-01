@@ -12,6 +12,7 @@ import { certificateReaderCopy as readerCopy } from './content/certificate-reade
 import { familyInsightsCopy as insightsCopy } from './content/family-insights';
 import { familyRecordCopy as copy } from './content/family-record';
 import { familyTreeCopy as treeCopy } from './content/family-tree';
+import { hauntingCopy } from './content/haunting';
 import { createFictionalFamily, isFictionalFamily } from './demo/fictional-family';
 import { BrokenRecordPanel } from './ui/BrokenRecordPanel';
 import { DataPanel } from './ui/DataPanel';
@@ -30,6 +31,7 @@ import { hasMe, newlyRecordedDead } from './ui/family-view';
 import { afterCommit, hashOfView, navViews, pressUndo, reachable, viewOfHash } from './ui/flow';
 import type { ElderAction, NavView, UndoEntry, View } from './ui/flow';
 import { CoveredFace, HauntLayer, LampSwitch, useLamp } from './ui/haunt';
+import { ReadingDesk } from './ui/reading-room/ReadingDesk';
 import { highlightFor } from './ui/highlight';
 import type { TreeHighlight } from './ui/highlight';
 import { lazyView } from './ui/lazy-view';
@@ -47,6 +49,7 @@ import {
   toFreshMap,
 } from './ui/motion';
 import type { FreshMap, ViewTransitionKind } from './ui/motion';
+import { primaryButton } from './ui/ui-classes';
 import { hasUnsaved } from './ui/unsaved';
 import { useFamilyRecord } from './ui/use-family-record';
 
@@ -169,6 +172,8 @@ export default function App() {
   const [readerKey, setReaderKey] = useState(0);
   const readerFailed = useRef(false);
   const [readerActivity, setReaderActivity] = useState<ReaderActivity>('idle');
+  // Step 13 review fix: the reader holds work that is not saved; the desk's "Read this certificate" waits for none.
+  const [readerUnsaved, setReaderUnsaved] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   // Step 12b R2: only the rule id of "Show these relatives in the tree"; the highlight itself is rebuilt below.
   const [highlightRule, setHighlightRule] = useState<string | null>(null);
@@ -184,6 +189,8 @@ export default function App() {
   // S3, S4: a form on My family that another view asked to open.
   const [panelRequest, setPanelRequest] = useState<PanelRequest | null>(null);
   const lamp = useLamp();
+  // Step 13 A6: a sample the reader is asked to read when it opens (each press a new `n`).
+  const [deskSample, setDeskSample] = useState<{ id: string; n: number } | null>(null);
   // N1, Step 12b Q2: the history entries of this visit, and which one is shown.
   const [book] = useState(() =>
     createAddressBook({ history: () => window.history, hash: () => window.location.hash, scrollY: () => window.scrollY }),
@@ -379,6 +386,12 @@ export default function App() {
     }
   }
 
+  /** Step 13 A6: the desk's button opens the reader and reads the same certificate (the sample `kane-1912`). */
+  function readDeskCertificate() {
+    setDeskSample((current) => ({ id: 'kane-1912', n: (current?.n ?? 0) + 1 }));
+    go('reader');
+  }
+
   /** A view picked from the nav (F tab): a new history entry and a fresh visit. */
   function go(next: NavView) {
     address(latest.current.view === next ? 'replace' : 'push', { view: next });
@@ -565,7 +578,8 @@ export default function App() {
   function showExample() {
     if (!canChange()) return;
     address('push', { view: 'tree' });
-    replaceRecord(createFictionalFamily(), treeCopy.example.shown, () => {
+    // Step 13 X2: the fictional banner says it, with its own Clear button; no second line under it.
+    replaceRecord(createFictionalFamily(), null, () => {
       setHighlightRule(null);
       setTreeGroup(null);
       enter('tree');
@@ -636,6 +650,9 @@ export default function App() {
   // and the nav change once the record is known; a first visit shows it at once.
   const haunted = lamp === 'night' && !PLAIN_VIEWS.has(view);
   const tall = haunted && Object.keys(family.people).length === 0;
+  // Step 13 A1: a first visit (nobody recorded, the record known) lands on My family with the reading desk in place
+  // of the tall cloth; the other views keep their header, so the reader's certificate is in view when it rises.
+  const desk = view === 'family' && Object.keys(family.people).length === 0 && store.load !== 'broken' && !(store.load === 'loading' && mayHavePeople);
   const headerWaits = store.load === 'loading' && mayHavePeople;
 
   return (
@@ -646,13 +663,26 @@ export default function App() {
       <header
         className="site-header haunt-wait relative text-center print:hidden"
         data-haunted={haunted ? '' : undefined}
-        data-tall={tall ? '' : undefined}
+        data-tall={tall && !desk ? '' : undefined}
+        data-desk={desk ? '' : undefined}
         data-loading={headerWaits ? '' : undefined}
       >
-        {haunted && <CoveredFace tall={tall} />}
+        {haunted && !desk && <CoveredFace tall={tall} />}
         <div className="haunt-header-content">
           <h1 className="font-display text-4xl">{appShellCopy.title}</h1>
           <p className="mt-4 font-display text-lg">{appShellCopy.tagline}</p>
+          {desk && (
+            <>
+              <p className="desk-lede mt-3 text-ink-soft">{hauntingCopy.arrival.lede}</p>
+              {/* Step 13 A6: reads the desk's certificate, the public-domain sample `kane-1912`, at once. Not while the
+                  reader holds a read going on or one not added (review fix: it would push that read out). */}
+              {!readerUnsaved && (
+                <button type="button" className={`desk-read mt-4 ${primaryButton}`} onClick={readDeskCertificate}>
+                  {hauntingCopy.arrival.read}
+                </button>
+              )}
+            </>
+          )}
           <nav aria-label={copy.nav.label} className="site-nav mt-6">
             <ul className="flex flex-wrap justify-center gap-2 sm:gap-3">
               {navViews(meShown && !recordViews).map((name) => {
@@ -688,7 +718,7 @@ export default function App() {
               })}
             </ul>
           </nav>
-          <div className="mt-3 flex min-h-11 flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm">
+          <div className="header-status mt-3 flex min-h-11 flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm">
             <p role="status" aria-live="polite" className={'min-h-6 ' + (shownStatus === 'failed' ? 'font-semibold text-warning' : 'text-ink-soft')}>
               {statusText !== '' && (
                 <span key={shownStatus} className="motion-fade inline-flex items-center gap-1.5" data-delayed={shownStatus === 'loading' ? '' : undefined}>
@@ -722,6 +752,7 @@ export default function App() {
         <div className="relative z-[2] mt-2 flex justify-center lg:absolute lg:right-0 lg:top-0 lg:mt-0">
           <LampSwitch />
         </div>
+        {desk && <ReadingDesk lamp={lamp} />}
       </header>
 
       {/* Step 12b Q3: mounted once the record has loaded; a banner that is already there then (a returning visit with
@@ -839,11 +870,14 @@ export default function App() {
             >
               <Suspense fallback={<ViewLoading text={treeCopy.readerLoading} reader />}>
                 <ReaderView
+                  sample={deskSample}
                   record={store.record}
                   canSave={ready}
                   onSave={saveCertificate}
                   onStartMe={startWithMe}
                   onActivity={(activity) => setReaderActivity(activity === 'ready' && latest.current.view === 'reader' ? 'idle' : activity)}
+                  onUnsaved={setReaderUnsaved}
+                  shown={view === 'reader'}
                 />
               </Suspense>
             </ViewBoundary>

@@ -11,6 +11,8 @@ export const MOTION = Object.freeze({
   develop: 700,
   flash: 900,
   sweep: 1400,
+  /** Step 13 W3: a detail flying from the certificate to its place. */
+  flight: 900,
   delay: 200,
   stagger: 30,
   staggerMax: 300,

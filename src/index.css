@@ -45,6 +45,8 @@
   /* The portrait frames: dark wood with a thin brass line. */
   --brass: #a9803f;
   --wood: #2a1d12;
+  /* Step 13 F3: the velvet of a plate's case. */
+  --velvet: #2a1a20;
   color-scheme: dark;
 }
 
@@ -66,6 +68,7 @@
   --group-other: #5f564d;
   --brass: #7d5c17;
   --wood: #4a3524;
+  --velvet: #4a2f37;
   color-scheme: light;
 }
 
@@ -285,15 +288,19 @@ dialog::backdrop {
  * their text, the header's scene is dimmed under its text, and the tall header's title stands on the page colour.
  */
 
-/* A portrait: an oval in a dark wooden frame with a thin brass line, at its final size from the start. */
+/*
+ * A portrait: an oval at its final size from the start. Step 13 F3: an old plate in its case, a border of dark velvet
+ * round a brass mat with an oval opening.
+ */
 .haunt-portrait {
   position: relative;
   display: block;
   flex: none;
   box-sizing: border-box;
-  border-radius: 50%;
-  padding: 6px;
-  background-color: var(--wood);
+  border-radius: 7px;
+  border: 5px solid var(--velvet);
+  padding: 5px;
+  background: linear-gradient(135deg, #5f4a2a 0%, #c9aa70 28%, #8b6c3d 52%, #dcc085 74%, #6a5230 100%);
   /* No blurred shadows: a list change captures the cards near the middle of the view, and blur makes that slow. */
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.55),
@@ -308,14 +315,16 @@ dialog::backdrop {
 .haunt-portrait[data-size='list'] {
   width: 76px;
   height: 99px;
-  padding: 4px;
+  border-width: 3px;
+  padding: 3px;
 }
 
 @media (max-width: 419.98px) {
   .haunt-portrait[data-size='list'] {
     width: 60px;
     height: 78px;
-    padding: 3px;
+    border-width: 3px;
+    padding: 2px;
   }
 }
 
@@ -325,8 +334,15 @@ dialog::backdrop {
   height: 100%;
   border-radius: 50%;
   background-color: #050405;
-  /* the thin brass line between the wood and the picture */
-  box-shadow: 0 0 0 1px var(--brass);
+  /* the bevel of the mat's oval opening */
+  box-shadow:
+    0 0 0 1px #3d2f19,
+    0 0 0 2px rgb(255 236 196 / 0.35);
+}
+
+/* Step 13 F3: me in brighter brass. */
+.tree-card[data-me] .haunt-portrait {
+  background: linear-gradient(135deg, #7a6036 0%, #ecd197 28%, #a8844a 52%, #f6dda0 74%, #846638 100%);
 }
 
 /* "Me" in the tree: a wider frame line in the focus colour (the display font has no bold to mark it). */
@@ -401,6 +417,220 @@ dialog::backdrop {
   mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 40%, transparent 78%);
 }
 
+
+/*
+ * ---------- Step 13: the reading room (src/ui/reading-room). Layout and paint only; the motion is in src/motion.css.
+ */
+
+/* A: the first visit's reading desk. Its box is there from the first paint, so nothing moves when it lights up. */
+.reading-desk {
+  position: relative;
+  z-index: 1;
+  margin: 1.5rem auto 0;
+  max-width: 44rem;
+}
+
+.reading-desk-sheet {
+  position: relative;
+  aspect-ratio: 1600 / 1486;
+  max-width: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+  background-color: var(--page);
+}
+
+.reading-desk-sheet > canvas,
+.reading-desk-sheet > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.reading-desk[data-mode='flat'] .reading-desk-sheet > img {
+  filter: sepia(0.45) brightness(0.82) contrast(1.05);
+}
+
+.reading-desk[data-mode='plain'] .reading-desk-sheet {
+  border-radius: 3px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+}
+
+/* Without WebGL 2: the picture under a light that follows the pointer (A4). */
+.reading-desk-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--lx, 40%) var(--ly, 24%),
+    transparent 0,
+    color-mix(in srgb, var(--page) 20%, transparent) 16%,
+    color-mix(in srgb, var(--page) 94%, transparent) 44%
+  );
+}
+
+.reading-desk-hint {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+@media (pointer: fine) {
+  .reading-desk[data-mode='lit'] .reading-desk-sheet {
+    cursor: none;
+  }
+}
+
+.desk-lede {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+/* The first screen is the product's: its name larger beside the desk. */
+.site-header[data-desk] h1 {
+  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+  line-height: 1.05;
+}
+
+.site-header[data-desk] h1 + p {
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+}
+
+/* Wide screens: the words on the left, the desk on the right (A1). Only on screen (P2: the header never prints). */
+@media screen and (min-width: 1024px) {
+  .site-header[data-desk] {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    column-gap: 3rem;
+    align-items: center;
+    padding-top: 3.5rem;
+    text-align: left;
+  }
+
+  .site-header[data-desk] > .haunt-header-content {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .site-header[data-desk] > .reading-desk {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    max-width: none;
+  }
+
+  .site-header[data-desk] .site-nav ul,
+  .site-header[data-desk] .header-status {
+    justify-content: flex-start;
+  }
+
+  .site-header[data-desk] .desk-lede {
+    margin-inline: 0;
+  }
+}
+
+/* W: the words rise. The layer for the flying words sits at the document's top left, over everything. */
+.flight-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.flight-word {
+  position: absolute;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  line-height: 1.2;
+  color: var(--ghost);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--ghost) 60%, transparent);
+  pointer-events: none;
+}
+
+/* A detail's place waits, empty, for its word (only its colour; screen readers have the value at once). */
+/* A detail's text waits for its word; someone who clicks in to type sees it at once. On screen only: print shows every
+   value, and never a word in flight. */
+@media screen {
+  .word-awaiting:not(:focus) {
+    color: transparent;
+  }
+}
+
+@media print {
+  .flight-layer {
+    display: none;
+  }
+}
+
+/* The scan line over the certificate: a cool line at the top of a layer the size of the picture. */
+.rise-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.rise-scan::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background-color: var(--ghost);
+  box-shadow: 0 0 14px 4px color-mix(in srgb, var(--ghost) 55%, transparent);
+}
+
+/* The light that a box gives off as the scan reaches it. */
+.rise-glow {
+  fill: var(--ghost);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The cause's modern words are written in: a cover the colour of the card withdraws to the right. */
+.pen-write {
+  position: relative;
+}
+
+.pen-write::after {
+  content: '';
+  position: absolute;
+  inset: -2px -6px;
+  background: linear-gradient(90deg, transparent, var(--card) 1.5rem);
+  transform: scaleX(0);
+  transform-origin: right;
+  pointer-events: none;
+}
+
+/* T: the threads to me. Each piece is dashed to its own length, so it can draw in; the cards hide what passes them. */
+.tree-thread,
+.tree-thread-glow {
+  fill: none;
+  stroke: var(--thread);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--len) var(--len);
+}
+
+.tree-thread {
+  stroke-width: 3;
+}
+
+.tree-thread-glow {
+  stroke-width: 10;
+  stroke-opacity: 0.28;
+}
+
+/* Where the threads arrive: one ring round my portrait, in their colour (Step 10 N: one glow). */
+.tree-wall[data-threads] .tree-card[data-me] .haunt-portrait {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.55),
+    0 3px 0 rgb(0 0 0 / 0.35),
+    0 0 0 4px var(--thread);
+}
 
 /* The sheet of paper of the reader, with a face pressing through it. */
 .haunt-paper {

@@ -59,9 +59,10 @@ describe('the pure files (R)', () => {
 describe('one renderer, one worker (C)', () => {
   const all = sources(SRC).map((path) => ({ name: relative(SRC, path).replaceAll('\\', '/'), text: read(path) }));
 
-  it('has exactly one WebGL context in the app, in renderer.ts', () => {
+  it('has one WebGL context for the house, in renderer.ts (and Step 13 A2, the desk, its own in reading-room/desk.ts)', () => {
     const uses = all.flatMap((file) => [...file.text.matchAll(/getContext\(\s*['"](webgl2?|experimental-webgl)['"]/g)].map(() => file.name));
-    expect(uses).toEqual(['ui/haunt/renderer.ts']);
+    expect(uses.sort()).toEqual(['ui/haunt/renderer.ts', 'ui/reading-room/desk.ts']);
+    expect(read(join(SRC, 'ui', 'reading-room', 'desk.ts'))).toMatch(/preventDefault\(\)[\s\S]*'webglcontextlost'/);
     expect(read(join(HAUNT, 'renderer.ts'))).toMatch(/preserveDrawingBuffer:\s*true/);
     expect(read(join(HAUNT, 'renderer.ts'))).toMatch(/webglcontextlost[\s\S]*preventDefault\(\)/);
   });
@@ -88,7 +89,7 @@ describe('what must never happen (E) and print', () => {
     }
     const app = read(join(SRC, 'App.tsx'));
     expect(app).toMatch(/PLAIN_VIEWS[^;]*\['questions', 'record', 'letters'\]/);
-    expect(app).toMatch(/haunted && <CoveredFace/);
+    expect(app).toMatch(/haunted && !desk && <CoveredFace/); // Step 13 A1: the desk takes the tall cloth's place
   });
 
   it('hides every haunt piece in print', () => {
@@ -108,7 +109,10 @@ describe('what must never happen (E) and print', () => {
     const tree = read(join(SRC, 'ui', 'TreePersonButton.tsx'));
     expect(tree).toMatch(/hauntingCopy\.card\.watching/);
     expect(tree).toMatch(/treeCopy\.tree\.behind/);
-    expect(read(join(SRC, 'ui', 'FamilyTreeView.tsx'))).toMatch(/hauntingCopy\.tree\.watching[\s\S]*hauntingCopy\.tree\.covered[\s\S]*hauntingCopy\.tree\.drawn/);
+    // Step 13 X1: the cards say what the faces say; the tree keeps only the line that the faces are drawings.
+    const treeView = read(join(SRC, 'ui', 'FamilyTreeView.tsx'));
+    expect(treeView).toMatch(/hauntingCopy\.tree\.drawn/);
+    expect(treeView).not.toMatch(/hauntingCopy\.tree\.(watching|covered)/);
   });
 
   it('wires the places of S', () => {

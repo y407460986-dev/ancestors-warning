@@ -12,8 +12,10 @@ import { ImagePicker } from './ImagePicker';
 import type { ImagePickerHandle } from './ImagePicker';
 import { hauntingCopy } from '../content/haunting';
 import { PaperFace, faceAmount } from './haunt';
-import { ChangingText, CheckMark, Disclosure, scrollBehavior } from './motion';
+import { ChangingText, CheckMark, Disclosure, MOTION, flyText, scrollBehavior } from './motion';
+import { liftOrder } from './reading-room';
 import { ProgressPanel } from './ProgressPanel';
+import { loadSampleImage, loadSamples } from './samples';
 import { bringBack, isTheLast, leaveBehind, makeRoom } from './reader-slots';
 import type { SlotRules } from './reader-slots';
 import { secondaryButton } from './ui-classes';
@@ -100,10 +102,16 @@ export interface ReadFlow {
 }
 
 interface CertificateReaderProps {
+  /** Step 13 A6: a sample to read as soon as it is asked for (a new `n` for each request). */
+  sample?: { id: string; n: number } | null;
   /** Shown under the details once a read has finished (Step 06: "Add to my family"). Reset for each new read. */
   renderActions?: (read: CertificateReaderRead, flow: ReadFlow) => ReactNode;
   /** N2: what the nav shows about this reader. */
   onActivity?: (activity: ReaderActivity) => void;
+  /** Step 13 review fix: whether this reader holds work that is not saved (the desk's button waits for none). */
+  onUnsaved?: (unsaved: boolean) => void;
+  /** Step 13 review fix: the reader is the view on screen (N2 keeps it, hidden, while another view is open). */
+  shown?: boolean;
 }
 
 function fieldTexts(fields: CertificateFields): Record<FieldKey, string> {
@@ -117,8 +125,62 @@ function savesData(): boolean {
 
 const textButton = 'inline-flex min-h-11 items-center underline underline-offset-2';
 
+/** Step 13 W: one new read rising off the paper. */
+interface Rise {
+  run: number;
+  /** When each detail leaves the paper, in ms from the start of the scan (`liftOrder`). */
+  at: Partial<Record<FieldKey, number>>;
+  /** The scan's top and bottom, as fractions of the image's height. */
+  from: number;
+  to: number;
+  /** The details whose words are still on their way (their text waits). */
+  awaiting: ReadonlySet<FieldKey>;
+  /** Milliseconds before the scan starts: the certificate is first brought into view. */
+  lead: number;
+  /**
+   * Everything has landed and been written in. The rise's animations are then dropped, so they do not run again
+   * when the reader comes back into view (a hidden view restarts its CSS animations).
+   */
+  settled: boolean;
+}
+
+/**
+ * W1: the certificate is scrolled into view before the scan starts. The scroll waits for the progress panel above it
+ * to close (`--motion-exit`, the Disclosure's close), so the place it scrolls to does not move under it.
+ */
+const SCROLL_AFTER = MOTION.exit;
+const RISE_LEAD = SCROLL_AFTER + MOTION.page + MOTION.quick;
+
+const CAUSES: ReadonlySet<FieldKey> = new Set<FieldKey>(['causeOfDeath', 'contributoryCause']);
+/** W4: at most this many words fly. */
+const MAX_FLIGHTS = 12;
+
+/** The rise of a new read, or null under reduced motion or when no detail has a box (W1, W6). */
+function riseFor(fields: CertificateFields, image: { width: number; height: number }, run: number): Rise | null {
+  if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  const boxes: Partial<Record<FieldKey, Box>> = {};
+  for (const key of FIELD_KEYS) {
+    const field = fields[key];
+    if (field.box !== undefined && field.text.trim() !== '') boxes[key] = field.box;
+  }
+  const order = liftOrder(boxes, MOTION.sweep).slice(0, MAX_FLIGHTS);
+  if (order.length === 0 || image.height <= 0) return null;
+  const chosen = order.map(({ key }) => boxes[key] as Box);
+  const from = Math.min(...chosen.map((b) => b.y)) / image.height;
+  const to = Math.max(...chosen.map((b) => b.y + b.h)) / image.height;
+  return {
+    run,
+    at: Object.fromEntries(order.map(({ key, at }) => [key, at + RISE_LEAD])),
+    from,
+    to,
+    awaiting: new Set(order.map(({ key }) => key)),
+    lead: RISE_LEAD,
+    settled: false,
+  };
+}
+
 /** The main screen: pick a certificate, read it on this device, check and fix each detail. */
-export function CertificateReader({ renderActions, onActivity }: CertificateReaderProps = {}) {
+export function CertificateReader({ sample = null, renderActions, onActivity, onUnsaved, shown = true }: CertificateReaderProps = {}) {
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [image, setImage] = useState<LoadedImage | null>(null);
   const [lines, setLines] = useState<OcrLine[]>([]);
@@ -138,6 +200,9 @@ export function CertificateReader({ renderActions, onActivity }: CertificateRead
   const previousRef = useRef<Snapshot | null>(null);
   const snapshotRef = useRef<Snapshot>({ image: null, lines: [], fields: null, confirmed: new Set(), added: false });
   const fieldCards = useRef(new Map<FieldKey, HTMLLIElement>());
+  // Step 13 W: a new read rising off the paper. Kept (settled) until the next read, so the boxes never come in twice.
+  const [rise, setRise] = useState<Rise | null>(null);
+  const riseRun = useRef(0);
   const figureRef = useRef<HTMLDivElement>(null);
   const picker = useRef<ImagePickerHandle>(null);
   const activityRef = useRef(onActivity);
@@ -188,10 +253,20 @@ export function CertificateReader({ renderActions, onActivity }: CertificateRead
     activityRef.current?.(busyPage ? 'reading' : finished ? 'ready' : 'idle');
   }, [busyPage, finished]);
   // GPT review round 2: a corrected read kept behind "Back to the last certificate" and not added is unsaved work too.
-  useUnsaved(busyPage || finished || (hasPrevious && previousRef.current?.added === false));
+  const unsaved = busyPage || finished || (hasPrevious && previousRef.current?.added === false);
+  useUnsaved(unsaved);
+  const unsavedRef = useRef(unsaved);
+  unsavedRef.current = unsaved;
+  const unsavedReport = useRef(onUnsaved);
+  unsavedReport.current = onUnsaved;
+  useEffect(() => {
+    unsavedReport.current?.(unsaved);
+  }, [unsaved]);
+  useEffect(() => () => unsavedReport.current?.(false), []);
 
   /** Puts a finished read back (Back to the last certificate, or Cancel with a read behind). */
   const restore = useCallback((snapshot: Snapshot) => {
+    setRise(null);
     imageRef.current = snapshot.image;
     setImage(snapshot.image);
     setLines(snapshot.lines);
@@ -237,6 +312,7 @@ export function CertificateReader({ renderActions, onActivity }: CertificateRead
       leaveBehind(snapshotRef.current, previousRef.current, SLOTS);
       imageRef.current = loaded;
       setImage(loaded);
+      setRise(null);
       setFields(null);
       setLines([]);
       setSelected(null);
@@ -250,7 +326,19 @@ export function CertificateReader({ renderActions, onActivity }: CertificateRead
         const result = await engine.read(bitmap);
         if (run !== runRef.current) return;
         setLines(result.lines);
-        setFields(locateFields(result.lines));
+        const located = locateFields(result.lines);
+        setFields(located);
+        const rising = riseFor(located, loaded, ++riseRun.current);
+        setRise(rising);
+        // W1: the certificate comes into view first, so the eye can follow each detail to its place. Once the progress
+        // panel above it has closed (review: scrolling while it closed shifted the layout by up to 0.12), and in a frame
+        // of its own.
+        if (rising !== null) {
+          window.setTimeout(
+            () => requestAnimationFrame(() => figureRef.current?.scrollIntoView({ block: 'start', behavior: scrollBehavior() })),
+            SCROLL_AFTER,
+          );
+        }
         setReadCount((count) => count + 1);
         setStatus({ kind: 'idle' });
       } catch (error) {
@@ -261,6 +349,149 @@ export function CertificateReader({ renderActions, onActivity }: CertificateRead
     },
     [getEngine],
   );
+
+  // Step 13 W3: when the scan reaches a detail, its words fly from the box to its place; a detail whose box or place
+  // is not at least half in view simply shows (J). Timers and flights stop with the read.
+  const landed = useCallback((key: FieldKey) => {
+    setRise((current) =>
+      current === null || !current.awaiting.has(key) ? current : { ...current, awaiting: new Set([...current.awaiting].filter((k) => k !== key)) },
+    );
+  }, []);
+
+  /** Where one detail's word would fly, or null when it cannot be followed by the eye (W4). */
+  const flightOf = useCallback((key: FieldKey) => {
+    const picture = imageRef.current;
+    const field = snapshotRef.current.fields?.[key];
+    const img = figureRef.current?.querySelector('img');
+    const target = fieldCards.current.get(key)?.querySelector<HTMLElement>('input, textarea');
+    if (picture === null || field === undefined || field.box === undefined || img == null || target == null) return null;
+    const ir = img.getBoundingClientRect();
+    const tr = target.getBoundingClientRect();
+    // The reader is hidden (another view is open, N2): nothing to follow; the text simply shows.
+    if (ir.width === 0 || ir.height === 0 || tr.width === 0 || tr.height === 0) return null;
+    const sx = ir.width / picture.width;
+    const sy = ir.height / picture.height;
+    const box = { left: ir.left + field.box.x * sx, top: ir.top + field.box.y * sy, height: field.box.h * sy };
+    const halfInView = (top: number, height: number) => Math.min(top + height, window.innerHeight) - Math.max(top, 0) >= height / 2;
+    if (!halfInView(box.top, box.height) || !halfInView(tr.top, tr.height)) return null;
+    const style = getComputedStyle(target);
+    const size = Number.parseFloat(style.fontSize) || 16;
+    const fromSize = Math.min(40, Math.max(11, box.height * 0.6));
+    const inset = Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.borderLeftWidth);
+    const lineHeight = Number.parseFloat(style.lineHeight) || size * 1.5;
+    const toTop =
+      target.tagName === 'TEXTAREA'
+        ? tr.top + Number.parseFloat(style.paddingTop) + Number.parseFloat(style.borderTopWidth) + (lineHeight - size * 1.2) / 2
+        : tr.top + (tr.height - size * 1.2) / 2;
+    return {
+      text: field.text,
+      font: style.fontFamily,
+      from: { left: box.left + window.scrollX + 2, top: box.top + window.scrollY + Math.max(0, (box.height - fromSize * 1.2) / 2), fontSize: fromSize },
+      to: { left: tr.left + window.scrollX + inset, top: toTop + window.scrollY, fontSize: size },
+    };
+  }, []);
+
+  /** One detail's flight, or null when it cannot be followed by the eye (W4). */
+  const launchWord = useCallback(
+    (key: FieldKey, layer: HTMLElement): (() => void) | null => {
+      const flight = flightOf(key);
+      return flight === null ? null : flyText(layer, flight.text, flight.font, flight.from, flight.to, () => landed(key));
+    },
+    [flightOf, landed],
+  );
+
+  const riseKey = rise?.run ?? 0;
+  useEffect(() => {
+    const current = rise;
+    // Review fix: a read that finished while the reader was hidden rises when it is shown (its CSS starts then, too).
+    if (current === null || current.awaiting.size === 0 || !shown) return;
+    const layer = document.createElement('div');
+    layer.className = 'flight-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(layer);
+    const timers: number[] = [];
+    const stops: Array<() => void> = [];
+    // Review fix: once the certificate is in view, a detail that cannot be followed shows its text at once (not blank
+    // until the scan reaches it); the others are checked again as they leave (launchWord).
+    timers.push(
+      window.setTimeout(() => {
+        for (const key of current.awaiting) if (flightOf(key) === null) landed(key);
+      }, current.lead),
+    );
+    for (const key of current.awaiting) {
+      timers.push(
+        window.setTimeout(() => {
+          const stop = launchWord(key, layer);
+          if (stop === null) landed(key);
+          else stops.push(stop);
+        }, current.at[key] ?? 0),
+      );
+    }
+    // Whatever happens to a flight, every detail's text shows once all of them should have landed.
+    const last = Math.max(0, ...[...current.awaiting].map((key) => current.at[key] ?? 0));
+    timers.push(
+      window.setTimeout(() => {
+        setRise((now) => (now === null || now.run !== current.run || now.settled ? now : { ...now, awaiting: new Set(), settled: true }));
+      }, last + MOTION.flight + MOTION.develop),
+    );
+    // A read that stops rising (a new read, Back to the last certificate, review fix: the reader hidden, reduced motion
+    // turned on) never leaves a detail hidden, and nothing of it moves on: it is settled.
+    const halt = () => {
+      for (const timer of timers) window.clearTimeout(timer);
+      for (const stop of stops) stop();
+      layer.remove();
+      setRise((now) => (now === null || now.run !== current.run || now.settled ? now : { ...now, awaiting: new Set(), settled: true }));
+    };
+    const reduce = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const onReduce = () => {
+      if (reduce?.matches === true) halt();
+    };
+    reduce?.addEventListener('change', onReduce);
+    return () => {
+      reduce?.removeEventListener('change', onReduce);
+      halt();
+    };
+    // One set of flights per read: the effect follows the read (riseKey) and whether it is shown, not each landing.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [riseKey, shown]);
+
+  // Step 13 A6: "Read this certificate" on the desk: the same sample, read at once, as the sample button does.
+  const sampleRead = useRef<number | null>(null);
+  useEffect(() => {
+    if (sample === null || sampleRead.current === sample.n) return;
+    sampleRead.current = sample.n;
+    // Review fix: never over work that is not saved (a read going on, a read not added, a corrected read kept behind
+    // "Back to the last certificate"). The person sees their own read; the sample stays one click away in the picker.
+    // The same once the sample has loaded: a read the person started meanwhile wins.
+    const free = () => !unsavedRef.current;
+    const id = sample.id;
+    const attempt = () => {
+      if (!free()) return;
+      const run = runRef.current;
+      loadSamples()
+        .then(async (list) => {
+          const found = list.find((entry) => entry.id === id);
+          if (found === undefined) return;
+          const blob = await loadSampleImage(found);
+          if (run !== runRef.current || !free()) return;
+          await readPage(blob, found.title);
+        })
+        .catch(() => {
+          // Review fix: a read started meanwhile keeps its own status (readPage reports its own errors). Try again
+          // loads the sample again.
+          if (run !== runRef.current) return;
+          setStatus({
+            kind: 'error',
+            code: 'image-failed',
+            retry: () => {
+              setStatus({ kind: 'idle' });
+              attempt();
+            },
+          });
+        });
+    };
+    attempt();
+  }, [sample, readPage]);
 
   /** N2: stops this read and returns to the picker (or to the read that was behind it). */
   const cancelRead = useCallback(() => {
@@ -447,6 +678,7 @@ export function CertificateReader({ renderActions, onActivity }: CertificateRead
               selected={selected}
               drawingKey={drawingKey}
               rereadBox={status.kind === 'busy' && status.task === 'box' ? (status.box ?? null) : null}
+              rise={rise !== null && !rise.settled ? rise : null}
               onSelect={onSelectOnImage}
               onBoxDrawn={onBoxDrawn}
               onCancelDrawing={onCancelDrawing}
@@ -502,6 +734,8 @@ export function CertificateReader({ renderActions, onActivity }: CertificateRead
                         disabled={busy}
                         rereadFailed={rereadFailedKey === key}
                         toCheck={left.includes(key)}
+                        awaiting={rise?.awaiting.has(key) ?? false}
+                        penAt={rise !== null && !rise.settled && rise.at[key] !== undefined && CAUSES.has(key) ? (rise.at[key] as number) + MOTION.flight : null}
                         onSelect={setSelected}
                         onType={onType}
                         onToggleDraw={onToggleDraw}

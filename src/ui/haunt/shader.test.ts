@@ -41,6 +41,9 @@ describe('the WebGL program', () => {
     expect(code).toContain('(0.1 + 0.9 * s) * fall * 1.75');
     expect(code).toContain('uLit * fall * p * 1.1 + uDay * 0.34');
     expect(code).toContain('1.0 - exp(-1.55 * lum)');
+    // Step 13 F1: the old plate, as shade.ts's plateTone, and the tarnish ring of a silver picture (at most +0.12).
+    expect(code).toContain('k = 0.07 + 0.86 * mix(k, sqrt(max(k, 0.0)), 0.5);');
+    expect(code).toContain('c += tarnish * ring * 0.14;');
     expect(code).toContain('vec3(0.83, 0.92, 0.94)');
     expect(code).toContain('vec3(1.0, 0.84, 0.62)');
     expect(code).toContain('vec3(1.0, 0.83, 0.58), 1.15 * lum');

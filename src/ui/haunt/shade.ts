@@ -74,6 +74,15 @@ export function eyeLuminance(
   return value;
 }
 
+/**
+ * Step 13 F1: an old plate. The shadows are lifted and the range pressed, as on a long-exposed silver or albumen
+ * print: 0 → 0.07, 1 → 0.93. The shader does the same (`0.07 + 0.86 * mix(k, sqrt(k), 0.5)`).
+ */
+export function plateTone(k: number): number {
+  const v = Math.min(1, Math.max(0, k));
+  return 0.07 + 0.86 * (0.5 * v + 0.5 * Math.sqrt(v));
+}
+
 /** The colour of a brightness in a tone, 0..1 per channel. */
 export function toneColour(lum: number, tone: ShadeOptions['tone']): [number, number, number] {
   let dark: readonly number[];
@@ -86,7 +95,7 @@ export function toneColour(lum: number, tone: ShadeOptions['tone']): [number, nu
   } else {
     dark = tone === 'warm' ? WARM_DARK : SILVER_DARK;
     light = tone === 'warm' ? WARM_LIGHT : SILVER_LIGHT;
-    t = 1 - Math.exp(-1.55 * lum);
+    t = plateTone(1 - Math.exp(-1.55 * lum));
   }
   return [0, 1, 2].map((c) => (dark[c] as number) + ((light[c] as number) - (dark[c] as number)) * t) as [number, number, number];
 }
@@ -168,7 +177,7 @@ export function shade(baked: Uint8ClampedArray, options: ShadeOptions): Uint8Cla
       if (open !== null) lum = eyeLuminance(x, y, lum, direct + under, open, tone === 'silver', lit);
 
       // 5. the tone (the same mix as toneColour)
-      const t = paper ? 1.15 * lum : 1 - Math.exp(-1.55 * lum);
+      const t = paper ? 1.15 * lum : plateTone(1 - Math.exp(-1.55 * lum));
       out[o] = Math.round(clamp01(d0 + s0 * t) * 255);
       out[o + 1] = Math.round(clamp01(d1 + s1 * t) * 255);
       out[o + 2] = Math.round(clamp01(d2 + s2 * t) * 255);

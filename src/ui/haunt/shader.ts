@@ -1,7 +1,7 @@
 // The light on the GPU (kickoff/acceptance/11-haunting.md, R): one WebGL 1 program, lighting baked bytes exactly as
 // shade.ts does, plus what only a moving picture needs: two pictures mixed (`uMix`), the head turning towards the
 // candle, the oval mask with its darker rim, the eaten rim of silver pictures, and film grain that changes 12 times a
-// second. All the shape work was done when baking: the program only reads the baked bytes, with one loop of 6 steps
+// second, and (Step 13 F1) the old plate's tone and the tarnish ring of a silver picture. All the shape work was done when baking: the program only reads the baked bytes, with one loop of 6 steps
 // and one sampler line, and uses only plain arithmetic, `exp`, `sqrt` and `sin` (see R for what it must not use).
 
 export const VERTEX = `
@@ -127,6 +127,7 @@ void main() {
     c = mix(vec3(0.02, 0.012, 0.006), vec3(1.0, 0.83, 0.58), 1.15 * lum);
   } else {
     float k = 1.0 - exp(-1.55 * lum);
+    k = 0.07 + 0.86 * mix(k, sqrt(max(k, 0.0)), 0.5);
     c = uTone < 0.5
       ? mix(vec3(0.012, 0.016, 0.02), vec3(0.83, 0.92, 0.94), k)
       : mix(vec3(0.03, 0.016, 0.008), vec3(1.0, 0.84, 0.62), k);
@@ -137,6 +138,14 @@ void main() {
     c *= 1.0 - 0.75 * smoothstep(0.78, 1.0, rr);
     if (uRim > 0.5) {
       c *= 1.0 - 0.85 * smoothstep(0.86, 1.0, rr + (t.a - 0.5) * 0.25);
+    }
+    if (uTone < 0.5) {
+      float ring = smoothstep(0.72, 0.84, rr) * (1.0 - smoothstep(0.90, 0.98, rr));
+      float band = clamp((rr - 0.72) / 0.26, 0.0, 1.0);
+      vec3 tarnish = band < 0.5
+        ? mix(vec3(0.28, 0.43, 0.75), vec3(0.69, 0.33, 0.6), band * 2.0)
+        : mix(vec3(0.69, 0.33, 0.6), vec3(0.84, 0.63, 0.27), band * 2.0 - 1.0);
+      c += tarnish * ring * 0.14;
     }
   }
 

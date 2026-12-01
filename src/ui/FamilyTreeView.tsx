@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import type { Family, Person, PersonId } from '../core/graph';
 import { CONDITION_GROUPS, personGroups } from '../core/insights';
 import type { ConditionGroup } from '../core/insights';
@@ -21,6 +22,8 @@ import { canBlackout, useBlackout, watchersOf } from './haunt';
 import { ChangingText, Chevron, Disclosure, Fade, MOTION, scrollBehavior } from './motion';
 import type { FreshMap } from './motion';
 import { CARD, treeGeometry } from './tree-geometry';
+import { groupSendsThread, sendsThread, threadRoutes } from './reading-room';
+import { TreeThreads } from './reading-room/TreeThreads';
 import { noticeClass, primaryButton, secondaryButton } from './ui-classes';
 
 // Step 12b R2: the highlight is rebuilt from the shown family (src/ui/highlight.ts).
@@ -224,6 +227,22 @@ export function FamilyTreeView({
   const selected = selectedId !== null && Object.hasOwn(layout.position, selectedId) ? personOf(selectedId) : null;
   const chosen = group !== null && available.includes(group) ? group : null;
   const chosenCount = chosen === null ? 0 : treeIds.filter((id) => groupsOf.get(id)?.includes(chosen) === true).length;
+  // Step 13 T: threads to me from the relatives of a chosen group that can come down a family (T5), or from the
+  // relatives behind a highlighted question (none for R0: reassurance does not stare, Step 12 P5).
+  const threadGroup = chosen !== null && groupSendsThread(chosen) ? chosen : null;
+  // Review fix: only for an illness in the group that is not marked "not a family risk" (T5).
+  const threadFrom: PersonId[] =
+    highlight !== null
+      ? highlight.ruleId === 'R0'
+        ? []
+        : highlight.ids
+      : threadGroup !== null
+        ? treeIds.filter((id) => sendsThread(personOf(id), threadGroup))
+        : [];
+  // The threads that reach me; my ring is lit only when one does (T2).
+  const routes = threadFrom.length === 0 ? [] : threadRoutes(geometry, threadFrom, meId);
+  const threadColour = highlight !== null ? 'var(--ghost)' : threadGroup !== null ? `var(--group-${threadGroup})` : 'transparent';
+  const threadKey = highlight !== null ? `q-${highlight.ruleId}` : threadGroup !== null ? `g-${threadGroup}` : 'none';
   const groupStateOf = (id: PersonId): GroupState =>
     chosen === null ? { kind: 'none' } : groupsOf.get(id)?.includes(chosen) === true ? { kind: 'chosen', group: chosen } : { kind: 'faded' };
 
@@ -311,12 +330,8 @@ export function FamilyTreeView({
         </section>
       )}
 
-      {/* Step 11: what the faces say, also in words (E6). Not printed, like the faces. */}
-      <ul className="haunt mt-4 space-y-0.5 text-sm text-ink-soft">
-        <li>{hauntingCopy.tree.watching}</li>
-        <li>{hauntingCopy.tree.covered}</li>
-        <li>{hauntingCopy.tree.drawn}</li>
-      </ul>
+      {/* Step 11, Step 13 X1: each card says in words what its face says (E6); the drawings are named here. */}
+      <p className="haunt mt-4 text-sm text-ink-soft">{hauntingCopy.tree.drawn}</p>
 
       {/* H5: only when the tree is wider than its window. */}
       {overflowing && <p className="motion-appear mt-4 text-sm text-ink-soft">{treeCopy.tree.regionHint}</p>}
@@ -326,6 +341,8 @@ export function FamilyTreeView({
         aria-label={treeCopy.tree.regionLabel}
         tabIndex={0}
         className="tree-wall mt-2 max-w-full overflow-x-auto rounded-lg border border-rule"
+        data-threads={routes.length > 0 ? threadKey : undefined}
+        style={{ '--thread': threadColour } as CSSProperties}
       >
         <div className="relative mx-auto" style={{ width: geometry.width, height: geometry.height }}>
           <svg
@@ -339,6 +356,9 @@ export function FamilyTreeView({
             {geometry.segments.map((s, i) => (
               <line key={i} x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="currentColor" strokeWidth={2} strokeLinecap="square" />
             ))}
+            {/* A new choice draws its threads again (a new key); a change of the family only moves them: they stay mounted
+                while the cards are measured again (review fix: unmounted for that render, they started over). */}
+            <TreeThreads key={threadKey} geometry={geometry} routes={routes} colour={threadColour} />
           </svg>
           {treeIds.map((id) => {
             const box = geometry.boxes.get(id);

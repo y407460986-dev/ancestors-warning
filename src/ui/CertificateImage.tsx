@@ -17,6 +17,11 @@ interface CertificateImageProps {
   drawingKey: FieldKey | null;
   /** The box being re-read now: it gets a moving dashed outline (Step 10, I). */
   rereadBox?: Box | null;
+  /**
+   * Step 13 W2: a new read rising off the paper: each detail's time (ms) from the start of the scan, and the scan's
+   * top and bottom as fractions of the image. Null shows the boxes as Step 10's J.
+   */
+  rise?: { at: Partial<Record<FieldKey, number>>; from: number; to: number; lead: number } | null;
   onSelect: (key: FieldKey) => void;
   onBoxDrawn: (box: Box) => void;
   onCancelDrawing: () => void;
@@ -28,7 +33,7 @@ function clamp(value: number, min: number, max: number): number {
 
 /** The certificate with an outline around each answer; in draw mode, a drag draws the box to re-read. */
 export function CertificateImage(props: CertificateImageProps) {
-  const { url, width, height, name, fields, lines, selected, drawingKey, rereadBox = null, onSelect, onBoxDrawn, onCancelDrawing } = props;
+  const { url, width, height, name, fields, lines, selected, drawingKey, rereadBox = null, rise = null, onSelect, onBoxDrawn, onCancelDrawing } = props;
   const svgRef = useRef<SVGSVGElement>(null);
   const [drag, setDrag] = useState<{ start: Point; end: Point; pointerId: number } | null>(null);
   // L: pointer moves update the box at most once per animation frame, following the pointer 1:1.
@@ -105,6 +110,14 @@ export function CertificateImage(props: CertificateImageProps) {
       <figcaption className="mb-2 text-xl">{copy.image.heading}</figcaption>
       <div className="relative overflow-hidden rounded-md border border-rule bg-card">
         <img src={url} alt={copy.image.alt(name)} width={width} height={height} className="block h-auto w-full" />
+        {/* Step 13 W2: one cool line passes once over the details, top to bottom. */}
+        {rise !== null && (
+          <div
+            aria-hidden="true"
+            className="rise-scan"
+            style={{ '--scan-from': `${(rise.from * 100).toFixed(2)}%`, '--scan-to': `${(rise.to * 100).toFixed(2)}%`, '--rise-lead': `${rise.lead}ms` } as CSSProperties}
+          />
+        )}
         <svg
           ref={svgRef}
           viewBox={`0 0 ${width} ${height}`}
@@ -142,11 +155,23 @@ export function CertificateImage(props: CertificateImageProps) {
               const field = fields[key];
               if (field.box === undefined) return null;
               const isSelected = key === selected;
+              const at = rise?.at[key];
               // B: the selected box changes fill and stroke width in --motion-quick (`.motion-colors` + SVG paint).
+              // Step 13 W2: while a new read rises, each box comes in when the scan reaches it, with a short glow.
               return (
+                <g key={key}>
+                {at !== undefined && (
+                  <rect
+                    className="rise-glow"
+                    x={field.box.x}
+                    y={field.box.y}
+                    width={field.box.w}
+                    height={field.box.h}
+                    style={{ '--rise-at': `${Math.round(at)}ms` } as CSSProperties}
+                  />
+                )}
                 <rect
-                  key={key}
-                  className="cert-field-box motion-stagger-fade"
+                  className={at === undefined ? 'cert-field-box motion-stagger-fade' : 'cert-field-box rise-box'}
                   x={field.box.x}
                   y={field.box.y}
                   width={field.box.w}
@@ -157,6 +182,7 @@ export function CertificateImage(props: CertificateImageProps) {
                   style={
                     {
                       '--motion-i': index,
+                      ...(at === undefined ? {} : { '--rise-at': `${Math.round(at)}ms` }),
                       fill: isSelected ? 'var(--ghost)' : 'transparent',
                       fillOpacity: isSelected ? 0.18 : 0,
                       strokeWidth: isSelected ? 4 : 2,
@@ -165,6 +191,7 @@ export function CertificateImage(props: CertificateImageProps) {
                   }
                   onClick={() => drawingKey === null && onSelect(key)}
                 />
+                </g>
               );
             })}
           {rereadBox !== null && (

@@ -132,7 +132,7 @@ describe('motion tokens (M)', () => {
     expect(readFileSync(join(SRC, 'index.css'), 'utf8')).toMatch(/@import\s+['"]\.\/motion\.css['"]/);
   });
 
-  it('defines exactly the twenty tokens in a top-level :root rule, with the contract values', () => {
+  it('defines exactly the twenty-one tokens in a top-level :root rule, with the contract values (Step 13: flight)', () => {
     expect(Object.fromEntries(rootTokens)).toEqual({
       '--motion-press': '90ms',
       '--motion-quick': '160ms',
@@ -143,6 +143,7 @@ describe('motion tokens (M)', () => {
       '--motion-develop': '700ms',
       '--motion-flash': '900ms',
       '--motion-sweep': '1400ms',
+      '--motion-flight': '900ms',
       '--motion-delay': '200ms',
       '--motion-stagger': '30ms',
       '--motion-stagger-max': '300ms',
@@ -168,6 +169,7 @@ describe('motion tokens (M)', () => {
     expect(ms('--motion-develop')).toBe(MOTION.develop);
     expect(ms('--motion-flash')).toBe(MOTION.flash);
     expect(ms('--motion-sweep')).toBe(MOTION.sweep);
+    expect(ms('--motion-flight')).toBe(MOTION.flight);
     expect(ms('--motion-delay')).toBe(MOTION.delay);
     expect(ms('--motion-stagger')).toBe(MOTION.stagger);
     expect(ms('--motion-stagger-max')).toBe(MOTION.staggerMax);

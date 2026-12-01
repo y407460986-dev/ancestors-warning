@@ -27,7 +27,7 @@ afterEach(() => {
 describe('constants', () => {
   it('equal the contract', () => {
     expect(MOTION).toEqual({
-      press: 90, quick: 160, base: 240, exit: 160, tab: 160, page: 280, develop: 700, flash: 900, sweep: 1400,
+      press: 90, quick: 160, base: 240, exit: 160, tab: 160, page: 280, develop: 700, flash: 900, sweep: 1400, flight: 900,
       delay: 200, stagger: 30, staggerMax: 300,
     });
     expect(EASE).toEqual({
