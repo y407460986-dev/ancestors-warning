@@ -111,33 +111,37 @@ And keep it, like the record page of the old family Bible.
 By candlelight, or by daylight.
 
 29
-00:02:09,600 --> 00:02:11,756
+00:02:09,600 --> 00:02:11,586
 Built spec by spec in Kiro:
 
 30
-00:02:11,756 --> 00:02:16,868
-twelve specs, steering, seven agent hooks, twelve hundred tests.
+00:02:11,586 --> 00:02:14,641
+twelve specs with correctness properties,
 
 31
-00:02:16,868 --> 00:02:19,344
-Kiro wrote steps one to twelve.
+00:02:14,641 --> 00:02:17,619
+steering for medical safety and privacy,
 
 32
-00:02:19,344 --> 00:02:23,257
-Claude Code checked each one, and built the last.
+00:02:17,619 --> 00:02:21,209
+seven agent hooks that test and review the work,
 
 33
+00:02:21,209 --> 00:02:23,500
+and over twelve hundred tests.
+
+34
 00:02:23,600 --> 00:02:29,725
 On twenty real certificates, it gets forty-six percent at least half right.
 
-34
+35
 00:02:29,725 --> 00:02:31,522
 So it's a first draft:
 
-35
+36
 00:02:31,522 --> 00:02:33,400
 you check every detail.
 
-36
-00:02:33,800 --> 00:02:38,700
+37
+00:02:33,800 --> 00:02:38,500
 The dead left us warnings. Now we can read them.

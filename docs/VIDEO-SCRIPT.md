@@ -2,7 +2,7 @@
 
 For the Kiroween 2026 submission of **Ancestors' Warning** (https://ancestors-warning.vercel.app, code: https://github.com/y407460986-dev/ancestors-warning). Under 3 minutes, English, public on YouTube.
 
-Written by Claude and Gemini together: Claude's draft and Gemini's independent draft, merged. The picture is finished: it was recorded from the live app by script and checked frame by frame. **The bot only needs to voice it, mix it and upload it.**
+The picture is finished: it was recorded from the live app by script and checked frame by frame. **The bot only needs to voice it, mix it and upload it.**
 
 Files:
 - `ancestors-warning-clean.mp4`: the picture for the voice-over (1600 × 900, 30 fps, 2:38.6, no sound, no captions; sped-up parts carry a small "× speed" label top right).
@@ -36,11 +36,11 @@ Files:
 | vo_13 | 1:42.0 | A question's relatives in the tree | Each question names the relatives behind it, right on the tree. |
 | vo_14 | 1:49.0 | Elders, then letters | Ask your elders while they can still answer. Write to the living relatives who share the risk. The app never sends a thing. |
 | vo_15 | 2:00.5 | Record page, then daylight | And keep it, like the record page of the old family Bible. By candlelight, or by daylight. |
-| vo_16 | 2:09.6 | Card "Built with Kiro" | Built spec by spec in Kiro: twelve specs, steering, seven agent hooks, twelve hundred tests. Kiro wrote steps one to twelve. Claude Code checked each one, and built the last. |
+| vo_16 | 2:09.6 | Card "Built with Kiro" | Built spec by spec in Kiro: twelve specs with correctness properties, steering for medical safety and privacy, seven agent hooks that test and review the work, and over twelve hundred tests. |
 | vo_17 | 2:23.6 | Card "How well it reads" | On twenty real certificates, it gets forty-six percent at least half right. So it's a first draft: you check every detail. |
 | vo_18 | 2:33.8 | End card | The dead left us warnings. Now we can read them. |
 
-About 300 words. Do not add claims that are not here: nothing about accuracy beyond these numbers, no "diagnoses", no "detects disease", no "AI reads your records".
+About 290 words. Do not add claims that are not here: nothing about accuracy beyond these numbers, no "diagnoses", no "detects disease", no "AI reads your records".
 
 ---
 
@@ -99,7 +99,7 @@ Chapters
 
 How well it reads: on 20 public-domain US death certificates (1906–1955, 225 handwritten answers), 46% are read at least half right, 31% wrong (50 of 69 marked "please check"), 24% missed. The reader is a first draft; a person checks every detail.
 
-How it was built: 12 Kiro specs (EARS requirements, correctness properties), 6 steering files, 7 agent hooks, 1,227 tests including property-based ones, and the PaddleOCR MCP server as a reference reader during development. Kiro wrote Steps 1–12 from the specs; Claude Code (Anthropic) wrote the acceptance tests, finished Step 12b, built Step 13 (the reading room) from its Kiro spec, and wrote the accuracy evaluation.
+How it was built: 12 Kiro specs (EARS requirements, correctness properties), 6 steering files, 7 agent hooks, 1,227 tests including property-based ones, and the PaddleOCR MCP server as a reference reader during development.
 
 The certificate shown is public domain (Wikimedia Commons). The example family is fictional. This is not medical advice.
 ```
