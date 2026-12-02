@@ -19,7 +19,7 @@ See "Verification" below for the commands and the browser checks.
 | Command | Result |
 |---|---|
 | `npm run typecheck` | exit 0 |
-| `npm test -- --run` | 93 files, **1221 passed**, 1 skipped |
+| `npm test -- --run` | 94 files, **1227 passed**, 1 skipped |
 | `npm run build` | no 500 kB warning; `index` 396.1 kB (the reading room's pure helpers now share a lazy chunk with the tree and the reader) |
 | `npm run validate:glossary`, `check:copy`, `check:repo` | pass |
 | Hidden suites, Steps 02–13 | **508 of 508** (Step 13: R and V, 17 of 17); four older hidden tests updated for what Step 13 changes on purpose: the plate lifts the darkest shadow to 7 % (Step 11 "nearly black"), the desk's second WebGL context, the copy of V and X1, the `flight` token |
@@ -63,3 +63,11 @@ Tests: `src/ui/reading-room/review13.test.ts` and `sendsThread`, `threadRoutes` 
 
 ## Second round (2026-12-01, by Claude at the user's request, instead of a second GPT round)
 Read the changes since round 1 for the questions of round 1 and for new problems: no effect that loops (the reader's `onUnsaved` goes into App state once per change; the desk's canvas as state re-runs the build only when the canvas changes, and a fall back unmounts it and stops there); every timer, listener and flight is let go by the rise's `halt` or the desk's cleanup; a read that finished while the reader was hidden rises when it is shown, once. One more found and fixed: without WebGL 2 the decoded picture was not let go at once (`desk.ts`). Every check above was run again on the final build.
+
+## Live check, and a fix it led to (2026-12-02)
+On the live site (commit `3e19b5c`): the Step 12 hand path 30 of 32 (the two checks made 1.8 s after pressing the sample miss on this slow connection, as on 2026-11-30: each file takes about 3 s to arrive here, a first visit 6–9 s); the desk's button hidden over a corrected read not added, the read kept; the four fallbacks; the candle p95 16.7 ms and no draws out of view; 6 threads, longest frame 50 ms.
+
+One check found no word in flight on the live site. Measured locally to the millisecond, the reason was two of the review fixes together: the scroll to the certificate now waits for the progress panel to close, and a busy page (the read's details are first drawn in a frame of 150–230 ms) delayed it to about 0.8 s; but the check of which details can be followed ran at a fixed 0.6 s, before the scroll, so it found none in view and showed all of them, and the words then flew into text already shown. Now everything of the rise is timed from the certificate's arrival (the scroll's end; at once when there is nothing to scroll), and its CSS is paused until then (contract issue 5). A first version decided "nothing to scroll" by watching the scroll two frames later; a smooth scroll on this machine starts later than that, so it is decided before scrolling. Measured twice since: the scroll ends at 0.87–0.94 s, the nine details out of view show at once, the two in view (full name, sex) wait for their words, which land at 2.1 and 2.3 s.
+
+## Found while recording the demo (2026-12-02)
+A parent written on the certificate as "Not Known" (Kane 1912's mother) became a great-grandmother called "Not Known" in the tree. 4 of the 40 parents on the 20 test certificates say "Unknown" or "Not Known". `certificatePeople` now proposes no parent for a name that, letters only, is `unknown`, `notknown`, `dontknow`, `donotknow`, `notstated`, `nk` or `unk` (`PARENT_NOT_KNOWN`; family-record requirements R9.5–6; the Step 06 reference `ref06` changed the same way); a name that only contains such a word ("Unknown father") is still a name. Test: `certificate-people.test.ts`.

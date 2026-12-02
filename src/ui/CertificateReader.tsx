@@ -135,8 +135,13 @@ interface Rise {
   to: number;
   /** The details whose words are still on their way (their text waits). */
   awaiting: ReadonlySet<FieldKey>;
-  /** Milliseconds before the scan starts: the certificate is first brought into view. */
+  /** Milliseconds from the certificate arriving in view to the start of the scan. */
   lead: number;
+  /**
+   * The certificate is in view (the scroll to it has ended): the rise's CSS runs from here (until then it is paused,
+   * `data-rise="waiting"`), and so do the flights.
+   */
+  arrived: boolean;
   /**
    * Everything has landed and been written in. The rise's animations are then dropped, so they do not run again
    * when the reader comes back into view (a hidden view restarts its CSS animations).
@@ -145,11 +150,15 @@ interface Rise {
 }
 
 /**
- * W1: the certificate is scrolled into view before the scan starts. The scroll waits for the progress panel above it
- * to close (`--motion-exit`, the Disclosure's close), so the place it scrolls to does not move under it.
+ * W1: the certificate is scrolled into view before anything rises. The scroll waits for the progress panel above it
+ * to close (`--motion-exit`, the Disclosure's close), so the place it scrolls to does not move under it. Everything
+ * of the rise is timed from the moment the certificate has arrived (the scroll has ended), a beat later; not from a
+ * fixed time, which a busy page overran (review: the scroll came after the details were judged out of view).
  */
 const SCROLL_AFTER = MOTION.exit;
-const RISE_LEAD = SCROLL_AFTER + MOTION.page + MOTION.quick;
+const RISE_LEAD = MOTION.quick;
+/** If no scroll end is seen (nothing to scroll, or an old browser), the certificate counts as arrived by then. */
+const ARRIVE_BY = SCROLL_AFTER + 1200;
 
 const CAUSES: ReadonlySet<FieldKey> = new Set<FieldKey>(['causeOfDeath', 'contributoryCause']);
 /** W4: at most this many words fly. */
@@ -175,6 +184,7 @@ function riseFor(fields: CertificateFields, image: { width: number; height: numb
     to,
     awaiting: new Set(order.map(({ key }) => key)),
     lead: RISE_LEAD,
+    arrived: false,
     settled: false,
   };
 }
@@ -328,17 +338,8 @@ export function CertificateReader({ sample = null, renderActions, onActivity, on
         setLines(result.lines);
         const located = locateFields(result.lines);
         setFields(located);
-        const rising = riseFor(located, loaded, ++riseRun.current);
-        setRise(rising);
-        // W1: the certificate comes into view first, so the eye can follow each detail to its place. Once the progress
-        // panel above it has closed (review: scrolling while it closed shifted the layout by up to 0.12), and in a frame
-        // of its own.
-        if (rising !== null) {
-          window.setTimeout(
-            () => requestAnimationFrame(() => figureRef.current?.scrollIntoView({ block: 'start', behavior: scrollBehavior() })),
-            SCROLL_AFTER,
-          );
-        }
+        // W: the rise (its scroll and flights follow in the effect below).
+        setRise(riseFor(located, loaded, ++riseRun.current));
         setReadCount((count) => count + 1);
         setStatus({ kind: 'idle' });
       } catch (error) {
@@ -410,34 +411,64 @@ export function CertificateReader({ sample = null, renderActions, onActivity, on
     layer.setAttribute('aria-hidden', 'true');
     document.body.appendChild(layer);
     const timers: number[] = [];
+    const frames: number[] = [];
     const stops: Array<() => void> = [];
-    // Review fix: once the certificate is in view, a detail that cannot be followed shows its text at once (not blank
-    // until the scan reaches it); the others are checked again as they leave (launchWord).
-    timers.push(
-      window.setTimeout(() => {
-        for (const key of current.awaiting) if (flightOf(key) === null) landed(key);
-      }, current.lead),
-    );
-    for (const key of current.awaiting) {
+    const waiting = new Set(current.awaiting);
+    const show = (key: FieldKey) => {
+      waiting.delete(key);
+      landed(key);
+    };
+    const launch = (key: FieldKey) => {
+      if (!waiting.has(key)) return;
+      waiting.delete(key);
+      const stop = launchWord(key, layer);
+      if (stop === null) landed(key);
+      else stops.push(stop);
+    };
+    // The certificate is in view: the rise starts. A detail that cannot be followed shows its text at once (review
+    // fix); the others leave the paper as the scan reaches them, and are checked again as they leave (launchWord).
+    let arrived = false;
+    const arrive = () => {
+      if (arrived) return;
+      arrived = true;
+      window.removeEventListener('scrollend', arrive);
+      setRise((now) => (now === null || now.run !== current.run || now.arrived ? now : { ...now, arrived: true }));
+      for (const key of current.awaiting) if (flightOf(key) === null) show(key);
+      for (const key of current.awaiting) timers.push(window.setTimeout(() => launch(key), current.at[key] ?? 0));
+      // Whatever happens to a flight, every detail's text shows once all of them should have landed.
+      const last = Math.max(0, ...[...current.awaiting].map((key) => current.at[key] ?? 0));
       timers.push(
         window.setTimeout(() => {
-          const stop = launchWord(key, layer);
-          if (stop === null) landed(key);
-          else stops.push(stop);
-        }, current.at[key] ?? 0),
+          setRise((now) => (now === null || now.run !== current.run || now.settled ? now : { ...now, awaiting: new Set(), settled: true }));
+        }, last + MOTION.flight + MOTION.develop),
       );
-    }
-    // Whatever happens to a flight, every detail's text shows once all of them should have landed.
-    const last = Math.max(0, ...[...current.awaiting].map((key) => current.at[key] ?? 0));
+    };
+    // W1: the certificate comes into view first, once the progress panel above it has closed (review: scrolling while
+    // it closed shifted the layout by up to 0.12), in a frame of its own.
     timers.push(
       window.setTimeout(() => {
-        setRise((now) => (now === null || now.run !== current.run || now.settled ? now : { ...now, awaiting: new Set(), settled: true }));
-      }, last + MOTION.flight + MOTION.develop),
+        frames.push(
+          requestAnimationFrame(() => {
+            const figure = figureRef.current;
+            if (figure === null) return arrive();
+            // Where the scroll would end (the page may end first). Already there: no scroll, so no scroll end to wait for.
+            const end = document.documentElement.scrollHeight - window.innerHeight;
+            const target = Math.min(Math.max(0, window.scrollY + figure.getBoundingClientRect().top), Math.max(0, end));
+            if (Math.abs(target - window.scrollY) < 2) return arrive();
+            window.addEventListener('scrollend', arrive);
+            figure.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
+          }),
+        );
+      }, SCROLL_AFTER),
     );
+    timers.push(window.setTimeout(arrive, ARRIVE_BY));
     // A read that stops rising (a new read, Back to the last certificate, review fix: the reader hidden, reduced motion
     // turned on) never leaves a detail hidden, and nothing of it moves on: it is settled.
     const halt = () => {
+      arrived = true;
+      window.removeEventListener('scrollend', arrive);
       for (const timer of timers) window.clearTimeout(timer);
+      for (const frame of frames) cancelAnimationFrame(frame);
       for (const stop of stops) stop();
       layer.remove();
       setRise((now) => (now === null || now.run !== current.run || now.settled ? now : { ...now, awaiting: new Set(), settled: true }));
@@ -624,7 +655,11 @@ export function CertificateReader({ sample = null, renderActions, onActivity, on
   const countText = copy.fields.needsCheckCount(left.length);
 
   return (
-    <section aria-labelledby="reader-heading" className="mx-auto mt-10 max-w-6xl text-left">
+    <section
+      aria-labelledby="reader-heading"
+      className="mx-auto mt-10 max-w-6xl text-left"
+      data-rise={rise !== null && !rise.settled && !rise.arrived ? 'waiting' : undefined}
+    >
       <h2 id="reader-heading" className="font-display text-2xl sm:text-3xl">
         {copy.heading}
       </h2>

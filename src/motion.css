@@ -700,6 +700,14 @@ dialog.motion-dialog:not([open])::backdrop {
   .pen-write::after {
     animation: pen-write var(--motion-develop) var(--motion-ease-in-out) var(--pen-at) backwards;
   }
+
+  /* Until the certificate is in view, the rise waits (its delays count from there). */
+  [data-rise='waiting'] .rise-scan,
+  [data-rise='waiting'] .cert-field-box.rise-box,
+  [data-rise='waiting'] .rise-glow,
+  [data-rise='waiting'] .pen-write::after {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes rise-scan {

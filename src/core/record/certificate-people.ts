@@ -19,8 +19,14 @@ export function parseSex(text: string): Sex {
   return 'unknown';
 }
 
+/**
+ * What a certificate writes for a parent nobody knew ("Unknown", "Not known", "Don't know"): no one to add. Letters
+ * only, lower case. 4 of the 40 parents on the 20 test certificates say so (eval/truth.json).
+ */
+export const PARENT_NOT_KNOWN: ReadonlySet<string> = new Set(['unknown', 'notknown', 'dontknow', 'donotknow', 'notstated', 'nk', 'unk']);
+
 function parent(name: string, sex: Sex, birthplace: string): PersonInput | null {
-  if (name === '') return null;
+  if (name === '' || PARENT_NOT_KNOWN.has(lettersOnly(name))) return null;
   const person: PersonInput = { name, sex, living: false };
   if (birthplace !== '') person.birthplace = birthplace;
   return person;

@@ -82,15 +82,34 @@ describe('a settled rise (W)', () => {
 
   it('a detail that cannot be followed shows its text once the certificate is in view, not when the scan reaches it', () => {
     const reader = readFileSync(fileURLToPath(new URL('../CertificateReader.tsx', import.meta.url)), 'utf8');
-    expect(reader).toMatch(/for \(const key of current\.awaiting\) if \(flightOf\(key\) === null\) landed\(key\);\s*\}, current\.lead\)/);
+    const arrive = reader.slice(reader.indexOf('const arrive = () => {'), reader.indexOf('// W1: the certificate comes into view first'));
+    expect(arrive).toMatch(/for \(const key of current\.awaiting\) if \(flightOf\(key\) === null\) show\(key\);/);
+    // A detail already shown never flies over its own text.
+    expect(reader).toMatch(/const launch = \(key: FieldKey\) => \{\s*if \(!waiting\.has\(key\)\) return;/);
   });
 
-  it('scrolls to the certificate once the progress panel above it has closed, and scans after the scroll', () => {
+  it('scrolls to the certificate once the progress panel above it has closed, and times the rise from its arrival', () => {
     const reader = readFileSync(fileURLToPath(new URL('../CertificateReader.tsx', import.meta.url)), 'utf8');
-    expect(reader).toMatch(/const SCROLL_AFTER = MOTION\.exit;\s*const RISE_LEAD = SCROLL_AFTER \+ MOTION\.page \+ MOTION\.quick;/);
-    expect(reader).toMatch(/scrollIntoView\(\{ block: 'start', behavior: scrollBehavior\(\) \}\)\),\s*SCROLL_AFTER,/);
+    const css = readFileSync(fileURLToPath(new URL('../../motion.css', import.meta.url)), 'utf8');
+    expect(reader).toMatch(/const SCROLL_AFTER = MOTION\.exit;/);
     // The panel is a Disclosure, which closes in --motion-exit.
     expect(reader).toMatch(/<Disclosure open=\{busyPage\}>/);
+    // Review fix (round 2): the rise starts when the scroll has ended, not at a fixed time a busy page overran.
+    expect(reader).toMatch(/window\.addEventListener\('scrollend', arrive\);\s*figure\.scrollIntoView\(\{ block: 'start', behavior: scrollBehavior\(\) \}\);/);
+    // Nothing to scroll is decided before scrolling, not by watching the scroll (a smooth scroll starts late on a busy
+    // page: a check two frames later started the rise before it).
+    expect(reader).toMatch(/if \(Math\.abs\(target - window\.scrollY\) < 2\) return arrive\(\);/);
+    expect(reader).not.toMatch(/window\.scrollY === before/);
+    expect(reader).toMatch(/\}, SCROLL_AFTER\),\s*\);\s*timers\.push\(window\.setTimeout\(arrive, ARRIVE_BY\)\);/);
+    const arrive = reader.slice(reader.indexOf('const arrive = () => {'), reader.indexOf('// W1: the certificate comes into view first'));
+    expect(arrive).toMatch(/timers\.push\(window\.setTimeout\(\(\) => launch\(key\), current\.at\[key\] \?\? 0\)\)/);
+    // Its CSS waits too: paused until the certificate has arrived.
+    expect(reader).toMatch(/data-rise=\{rise !== null && !rise\.settled && !rise\.arrived \? 'waiting' : undefined\}/);
+    for (const part of ['.rise-scan', '.cert-field-box.rise-box', '.rise-glow', '.pen-write::after']) expect(css).toContain(`[data-rise='waiting'] ${part}`);
+    expect(css).toMatch(/\[data-rise='waiting'\] \.pen-write::after \{\s*animation-play-state: paused;/);
+    // No scroll is scheduled from the read itself any more.
+    const readPage = reader.slice(reader.indexOf('const readPage = useCallback('), reader.indexOf('const landed = useCallback('));
+    expect(readPage).not.toMatch(/scrollIntoView/);
   });
 
   it('nothing flies over another view or under reduced motion: the rise stops, shows every detail and is settled', () => {
@@ -98,7 +117,7 @@ describe('a settled rise (W)', () => {
     const app = readFileSync(fileURLToPath(new URL('../../App.tsx', import.meta.url)), 'utf8');
     expect(reader).toMatch(/if \(current === null \|\| current\.awaiting\.size === 0 \|\| !shown\) return;/);
     expect(reader).toMatch(/\}, \[riseKey, shown\]\);/);
-    expect(reader).toMatch(/const halt = \(\) => \{[\s\S]{0,300}awaiting: new Set\(\), settled: true/);
+    expect(reader).toMatch(/const halt = \(\) => \{[\s\S]{0,500}awaiting: new Set\(\), settled: true/);
     expect(reader).toMatch(/if \(reduce\?\.matches === true\) halt\(\);/);
     expect(app).toMatch(/shown=\{view === 'reader'\}/);
   });

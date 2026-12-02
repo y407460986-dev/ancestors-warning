@@ -15,7 +15,8 @@ inclusion: always
 - **Browser storage:** IndexedDB (Dexie). All family data is local. Provide JSON export/import.
 - **Hosting:** Vercel (static).
 - **Testing:** Vitest. Property-based tests with fast-check (or Kiro's correctness feature) for everything in `src/core/`.
-- **OCR reference (dev only):** Python PaddleOCR (PP-OCRv6) through the `paddleocr` MCP server, used by the eval harness as a reference reader — never in the shipped app.
+- **OCR reference (dev only):** Python PaddleOCR (PP-OCRv6) through the `paddleocr` MCP server (`.kiro/settings/mcp.json`, off by default), for comparing models during development — never in the shipped app.
+- **Eval:** `npm run eval` scores `locateFields` on the app's own OCR output of the 20 certificates (`eval/ocr/`) against what a person reads on them (`eval/truth.json`) and writes `eval/RESULTS.md` (`eval/accuracy.test.ts`; `npm test` checks the file is current).
 - **No LLM APIs in the shipped app.** (Kiro is our AI; the product itself is deterministic.)
 - Prefer small, well-known dependencies. Every new dependency needs a one-line reason in the commit message.
 - Commands: `npm run dev`, `npm test`, `npm run build`, `npm run validate:glossary`, `npm run eval`.

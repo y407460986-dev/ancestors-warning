@@ -59,10 +59,21 @@ describe('R9 certificatePeople', () => {
     expect(Object.hasOwn(people, 'ageAtDeath')).toBe(false);
   });
 
-  it('makes a parent null only when the name is empty after cleaning, and leaves out an empty birthplace', () => {
+  it('makes a parent null when the name is empty after cleaning, and leaves out an empty birthplace', () => {
     const people = certificatePeople(fieldsWith({ fatherName: ' \t ', fatherBirthplace: 'Ohio', motherMaidenName: 'Ann  Lee' }));
     expect(people.father).toBeNull();
     expect(people.mother).toStrictEqual({ name: 'Ann Lee', sex: 'female', living: false });
+  });
+
+  it('makes a parent null when the certificate says nobody knew the name ("Unknown", "Not Known", as on 4 of 40)', () => {
+    for (const written of ['Unknown', 'Not Known', 'not known.', "Don't know", 'Do not know', 'Not stated', 'N/K', 'UNK']) {
+      const people = certificatePeople(fieldsWith({ fatherName: written, fatherBirthplace: 'Ohio', motherMaidenName: written }));
+      expect(people.father, written).toBeNull();
+      expect(people.mother, written).toBeNull();
+    }
+    // A name that only contains such a word is still a name.
+    expect(certificatePeople(fieldsWith({ fatherName: 'Unknown father' })).father?.name).toBe('Unknown father');
+    expect(certificatePeople(fieldsWith({ motherMaidenName: 'Not Knoon' })).mother?.name).toBe('Not Knoon');
   });
 
   it('estimates nothing: no birth year from the age, no title-casing, no guessed sex', () => {

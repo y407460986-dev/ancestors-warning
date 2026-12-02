@@ -17,7 +17,7 @@
     "validate:glossary": "node --disable-warning=ExperimentalWarning scripts/validate-glossary.mjs",
     "check:copy": "node scripts/run-vitest.mjs run copy",
     "check:repo": "node scripts/check-repo.mjs",
-    "eval": "node -e \"console.log('eval: placeholder, the eval-harness spec adds the real evaluation.')\""
+    "eval": "node scripts/eval.mjs"
   },
   "overrides": {
     "onnxruntime-web": "1.24.3"
