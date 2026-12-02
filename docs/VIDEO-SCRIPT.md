@@ -5,7 +5,7 @@ For the Kiroween 2026 submission of **Ancestors' Warning** (https://ancestors-wa
 The picture is finished: it was recorded from the live app by script and checked frame by frame. **The bot only needs to voice it, mix it and upload it.**
 
 Files:
-- `ancestors-warning-clean.mp4`: the picture for the voice-over (1600 × 900, 30 fps, 2:38.6, no sound, no captions; sped-up parts carry a small "× speed" label top right).
+- `ancestors-warning-clean.mp4`: the picture for the voice-over (1600 × 900, 30 fps, 2:38.8, no sound, no captions; sped-up parts carry a small "× speed" label top right).
 - `ancestors-warning-demo-captioned.mp4`: the same story with burnt-in captions and no voice (2:39). Use it only if there is no voice-over.
 - `VIDEO-CAPTIONS.srt`: English captions for YouTube, timed to the voice-over.
 
@@ -51,7 +51,7 @@ About 290 words. Do not add claims that are not here: nothing about accuracy bey
 3. **Music track:** royalty-free only (YouTube Audio Library with "Attribution not required", Pixabay Music, or FreePD/CC0). Dark chamber or warm gothic minimal: slow cello drone and sparse felt piano, 62–72 BPM, minor key, no drums, no synth hits, no horror screams. Fade in over 2 s; under the voice keep it about 12–14 dB lower (−26 to −28 LUFS); let it rise 3–4 dB in the pauses at 1:02–1:03 (before the tree) and at the end; fade out over the last 2 s.
 4. **Sound effects (optional, CC0 only, very quiet, about −24 dBFS):** a paper rustle at 0:04 (the certificate), a soft low swell at 1:02 (the candle goes out, the ancestors look). Nothing else; no click sounds or whooshes.
 5. **Loudness:** whole mix −14 LUFS integrated (−14.5 to −13.5), true peak at most −1 dBTP.
-6. **Export:** MP4 with the index at the start ("faststart"); H.264 High, yuv420p, BT.709; 1920 × 1080 (scaled up from 1600 × 900) or 1600 × 900; 30 fps; CRF 18 or 12–15 Mbit/s; keyframe every 2 s; audio AAC-LC 48 kHz stereo 192–256 kbit/s. Length must stay under 3:00 (it is 2:38.6).
+6. **Export:** MP4 with the index at the start ("faststart"); H.264 High, yuv420p, BT.709; 1920 × 1080 (scaled up from 1600 × 900) or 1600 × 900; 30 fps; CRF 18 or 12–15 Mbit/s; keyframe every 2 s; audio AAC-LC 48 kHz stereo 192–256 kbit/s. Length must stay under 3:00 (it is 2:38.8).
 
 With FFmpeg, after mixing to `master.wav`:
 
