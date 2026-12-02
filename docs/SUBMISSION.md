@@ -17,7 +17,7 @@ Resurrection (main). Also entered: Costume Contest.
 ## Links
 
 - Try it: https://ancestors-warning.vercel.app
-- Code: (the public GitHub repository URL)
+- Code: https://github.com/y407460986-dev/ancestors-warning
 - Video: (the YouTube URL)
 
 ## About the project
