@@ -1,0 +1,143 @@
+1
+00:00:00,600 --> 00:00:03,543
+The dead left us warnings.
+
+2
+00:00:04,600 --> 00:00:07,833
+Almost everyone says family health matters.
+
+3
+00:00:07,833 --> 00:00:10,239
+Only three in ten write it down.
+
+4
+00:00:10,239 --> 00:00:14,900
+Yet the record often exists, like this 1912 death certificate.
+
+5
+00:00:15,000 --> 00:00:19,657
+Ancestors' Warning reads it in your browser, with PaddleOCR.
+
+6
+00:00:19,900 --> 00:00:24,557
+No server, no language model. Nothing leaves your device.
+
+7
+00:00:25,800 --> 00:00:30,457
+Each detail lifts off the paper, into its place.
+
+8
+00:00:31,200 --> 00:00:35,271
+Old handwriting is hard, so you check every detail.
+
+9
+00:00:35,271 --> 00:00:38,465
+Fix the cause, and the dead words speak:
+
+10
+00:00:38,465 --> 00:00:40,700
+an enlarged, weakened heart.
+
+11
+00:00:40,800 --> 00:00:45,029
+Her name. Her father. Her mother: not known.
+
+12
+00:00:45,900 --> 00:00:47,892
+Start with yourself.
+
+13
+00:00:47,892 --> 00:00:53,768
+Add the relatives you know, even if all you have is a name.
+
+14
+00:00:53,768 --> 00:00:56,557
+Then say who she was to you.
+
+15
+00:01:03,400 --> 00:01:10,200
+One certificate, and the family grows… and the ancestors turn to look at you.
+
+16
+00:01:13,900 --> 00:01:18,129
+Here is a fictional family, four generations deep.
+
+17
+00:01:19,700 --> 00:01:23,243
+Every ancestor is an old photographic plate;
+
+18
+00:01:23,243 --> 00:01:26,464
+those behind a question open their eyes.
+
+19
+00:01:26,464 --> 00:01:31,214
+Choose an illness, and threads run down the family, to you.
+
+20
+00:01:31,400 --> 00:01:36,761
+Seven cited guideline rules turn your family into questions for your doctor.
+
+21
+00:01:36,761 --> 00:01:38,031
+Never a diagnosis.
+
+22
+00:01:38,031 --> 00:01:41,629
+Consumption, an infection, even gets a reassurance.
+
+23
+00:01:42,000 --> 00:01:47,514
+Each question names the relatives behind it, right on the tree.
+
+24
+00:01:49,000 --> 00:01:52,875
+Ask your elders while they can still answer.
+
+25
+00:01:52,875 --> 00:01:57,191
+Write to the living relatives who share the risk.
+
+26
+00:01:57,191 --> 00:01:59,657
+The app never sends a thing.
+
+27
+00:02:00,500 --> 00:02:05,769
+And keep it, like the record page of the old family Bible.
+
+28
+00:02:05,769 --> 00:02:08,586
+By candlelight, or by daylight.
+
+29
+00:02:09,600 --> 00:02:11,756
+Built spec by spec in Kiro:
+
+30
+00:02:11,756 --> 00:02:16,868
+twelve specs, steering, seven agent hooks, twelve hundred tests.
+
+31
+00:02:16,868 --> 00:02:19,344
+Kiro wrote steps one to twelve.
+
+32
+00:02:19,344 --> 00:02:23,257
+Claude Code checked each one, and built the last.
+
+33
+00:02:23,600 --> 00:02:29,725
+On twenty real certificates, it gets forty-six percent at least half right.
+
+34
+00:02:29,725 --> 00:02:31,522
+So it's a first draft:
+
+35
+00:02:31,522 --> 00:02:33,400
+you check every detail.
+
+36
+00:02:33,800 --> 00:02:38,700
+The dead left us warnings. Now we can read them.
